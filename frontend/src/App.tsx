@@ -12,10 +12,11 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import RefundCancellationPolicy from "./pages/RefundCancellationPolicy";
 import DesignIdeas from "./pages/DesignIdeas";
 import Faqs from "./pages/Faqs";
+import { SmartQuotationBuilder } from "./components/SmartQuotationBuilder";
 import { Analytics } from "@vercel/analytics/react"
-import { ScrollProgress } from "./components/Reveal";
 import { MobileActionBar } from "./components/MobileActionBar";
 import { LeadQuoteModal } from "./components/LeadQuoteModal";
+import { FloatingQuickActions } from "./components/FloatingQuickActions";
 
 function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
@@ -38,7 +39,6 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <ScrollProgress />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -46,6 +46,7 @@ export default function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/estimate" element={<SmartQuotationBuilder />} />
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/refund-cancellation-policy" element={<RefundCancellationPolicy />} />
@@ -55,6 +56,7 @@ export default function App() {
       <Footer />
       <MobileActionBar />
       <LeadQuoteModal />
+      <FloatingQuickActions />
       <Analytics/>
     </Router>
   );

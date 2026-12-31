@@ -1,34 +1,202 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { X } from "lucide-react";
-import samples from "virtual:design-samples";
+import { Check, Clock3, Copy, Ruler, Share2, ShieldCheck, X } from "lucide-react";
+import samples, { type SampleCategory } from "virtual:design-samples";
 
 const INITIAL_SAMPLE_COUNT = 16;
 const SAMPLE_PAGE_SIZE = 16;
+const SHORTLIST_STORAGE_KEY = "parth-shortlisted-design-samples";
 
 const sampleNumber = (index: number) => String(index + 1).padStart(2, "0");
+const readShortlist = () => {
+  const stored = window.localStorage.getItem(SHORTLIST_STORAGE_KEY);
+  if (!stored) return [];
+  const parsed: unknown = JSON.parse(stored);
+  if (!Array.isArray(parsed)) return [];
+  return [...new Set(
+    parsed.filter(
+      (item): item is number =>
+        typeof item === "number" &&
+        Number.isInteger(item) &&
+        item >= 0 &&
+        item < samples.length,
+    ),
+  )].sort((a, b) => a - b);
+};
+
+const categories: Array<"All" | SampleCategory> = [
+  "All",
+  "Wall Panels (WPC / PVC)",
+  "TV Units",
+  "False Ceiling",
+  "Mosaic & Tiles",
+  "Full Rooms",
+];
+
+function getSampleDetails(filename: string, index: number) {
+  const name = filename.toLowerCase();
+  const has = (...keywords: string[]) => keywords.some((keyword) => name.includes(keyword));
+  const isCeiling = has("ceiling", "celling");
+  const isTv = has("tv");
+  const isMosaic = has("mosaic", "mosec", "tile");
+  const isRoom = has("room");
+  const isKitchen = has("kitchen");
+  const isWardrobe = has("wardrobe");
+  const isWpc = has("wpc");
+  const isPvc = has("pvc");
+  const isUv = has("uv");
+  const isCharcoal = has("charcoal");
+
+  let title = "Parth Home Decor Design";
+  let look = "Warm Contemporary";
+  let size = "12 × 10 ft Feature Wall";
+
+  if (isTv) {
+    title = isWpc && isUv
+      ? "WPC & UV Marble TV Unit"
+      : isWpc
+        ? "Fluted WPC TV Unit Feature Wall"
+        : "TV Unit Feature Wall";
+    look = isWpc && isUv ? "Walnut Fluting & Marble Finish" : "Custom TV Feature Wall";
+  } else if (isCeiling) {
+    title = "Designer False Ceiling";
+    look = has("fluter", "slat", "wood") ? "Warm Slatted Ceiling" : "Modern Cove-Lit Ceiling";
+    size = "10 × 10 ft Ceiling Area";
+  } else if (isMosaic) {
+    title = "Mosaic & Tile Accent Design";
+    look = "Marble Mosaic & Trim Finish";
+    size = "8 × 10 ft Accent Area";
+  } else if (isKitchen) {
+    title = "Modular Kitchen Design";
+    look = "Warm Contemporary Kitchen";
+    size = "8 ft Standard Kitchen Run";
+  } else if (isWardrobe) {
+    title = "Modular Wardrobe Design";
+    look = "Tailored Storage Finish";
+    size = "7 ft Standard Wardrobe Height";
+  } else if (isRoom) {
+    title = "Full Room Interior";
+    look = "Warm Contemporary Room";
+    size = "14 × 12 ft Living Room";
+  } else if (isWpc || isPvc || isCharcoal || isUv || has("wall")) {
+    title = isWpc
+      ? "WPC Fluted Wall Panel Design"
+      : isPvc
+        ? "PVC Wall Panel Design"
+        : isUv
+          ? "UV Marble Feature Wall"
+          : isCharcoal
+            ? "Charcoal Accent Wall"
+            : "Wall Panel Feature Design";
+    look = isWpc ? "Fluted Wood Accent" : isUv ? "Marble & Gold Finish" : "Textured Accent Wall";
+  }
+
+  const materials: string[] = [];
+  if (isCeiling) {
+    materials.push(isPvc ? '10" Heavy PVC Ceiling Panels' : "Gypsum / PVC Ceiling Finish");
+    materials.push("Cove & COB Spotlight Cutouts", "Warm LED Profile Lighting");
+  } else if (isMosaic) {
+    materials.push("Glass Mosaic / PVC Accent Tiles", "Golden Trim & U/L Patti Edging");
+    materials.push("Easy-Care Surface Finish");
+  } else if (isKitchen) {
+    materials.push("HDHMR Cabinet Shutters", "Choice of Matte or Gloss Finish");
+    materials.push("Practical Storage & Soft-Close Options");
+  } else if (isWardrobe) {
+    materials.push("Custom-Sized Wardrobe Panels", "Hinged or Sliding Shutter Options");
+    materials.push("Internal Storage & Dressing Add-ons");
+  } else if (isRoom) {
+    materials.push("Coordinated Wall & Ceiling Finishes", "WPC / PVC Panel Options");
+    materials.push("Warm LED Lighting Details", "Made-to-Measure Room Styling");
+  } else {
+    if (isWpc) materials.push('6" 23mm WPC Louvers');
+    if (isUv) materials.push("8×4 ft High-Gloss UV Marble Sheet");
+    if (isCharcoal) materials.push("Charcoal / Fluted Accent Panels");
+    if (isPvc) materials.push('10" Heavy PVC Wall Panels');
+    if (isTv) materials.push("Warm 3000K LED Profile Strip");
+    if (isPvc || isWpc) materials.push("Waterproof & Termite-Resistant Finish");
+    if (materials.length === 0) materials.push("Custom Wall Panel Finish", "Coordinated Trim & Edging");
+  }
+
+  return {
+    title: `${title} — Sample #${sampleNumber(index)}`,
+    look,
+    size,
+    materials: materials.slice(0, 4),
+  };
+}
 
 export function DesignSamplesGallery() {
   const [visibleCount, setVisibleCount] = useState(INITIAL_SAMPLE_COUNT);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<"All" | SampleCategory>("All");
+  const [shortlisted, setShortlisted] = useState<number[]>(readShortlist);
+  const [shareFeedback, setShareFeedback] = useState("");
+  const filteredSamples = useMemo(
+    () =>
+      samples
+        .map((sample, index) => ({ sample, index }))
+        .filter(
+          ({ sample }) =>
+            activeCategory === "All" || sample.categories.includes(activeCategory),
+        ),
+    [activeCategory],
+  );
+  const modalPosition = filteredSamples.findIndex(({ index }) => index === selectedIndex);
+
+  useEffect(() => {
+    window.localStorage.setItem(SHORTLIST_STORAGE_KEY, JSON.stringify(shortlisted));
+  }, [shortlisted]);
+
+  useEffect(() => {
+    const sharedSample = Number(new URLSearchParams(window.location.search).get("sample"));
+    if (Number.isInteger(sharedSample) && sharedSample > 0 && sharedSample <= samples.length) {
+      setSelectedIndex(sharedSample - 1);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!shareFeedback) return;
+    const timeout = window.setTimeout(() => setShareFeedback(""), 2400);
+    return () => window.clearTimeout(timeout);
+  }, [shareFeedback]);
+
+  const updateSampleUrl = (index: number | null) => {
+    const url = new URL(window.location.href);
+    if (index === null) url.searchParams.delete("sample");
+    else url.searchParams.set("sample", sampleNumber(index));
+    window.history.replaceState(window.history.state, "", url);
+  };
+
+  const openSample = (index: number) => {
+    setSelectedIndex(index);
+    updateSampleUrl(index);
+  };
+
+  const closeSample = () => {
+    setSelectedIndex(null);
+    updateSampleUrl(null);
+  };
+
+  const navigateSample = (direction: -1 | 1) => {
+    if (filteredSamples.length < 1) return;
+    const position = modalPosition < 0 ? 0 : modalPosition;
+    const next = filteredSamples[(position + direction + filteredSamples.length) % filteredSamples.length];
+    openSample(next.index);
+  };
 
   useEffect(() => {
     if (selectedIndex === null) return;
 
     const previousOverflow = document.body.style.overflow;
     const closeOrNavigate = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedIndex(null);
+      if (event.key === "Escape") closeSample();
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setSelectedIndex((current) =>
-          current === null ? null : (current - 1 + samples.length) % samples.length,
-        );
+        navigateSample(-1);
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        setSelectedIndex((current) =>
-          current === null ? null : (current + 1) % samples.length,
-        );
+        navigateSample(1);
       }
     };
 
@@ -38,18 +206,60 @@ export function DesignSamplesGallery() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOrNavigate);
     };
-  }, [selectedIndex]);
+  }, [filteredSamples, modalPosition, selectedIndex]);
 
   const currentSample =
     selectedIndex === null ? null : samples[selectedIndex] ?? null;
   const currentNumber =
     selectedIndex === null ? null : sampleNumber(selectedIndex);
+  const currentDetails =
+    selectedIndex === null || !currentSample
+      ? null
+      : getSampleDetails(currentSample.filename, selectedIndex);
+  const currentCategory = currentSample?.categories[0] ?? "Design Sample";
   const quotationUrl =
-    selectedIndex === null
+    selectedIndex === null || !currentDetails
       ? ""
       : `https://wa.me/917017237170?text=${encodeURIComponent(
-          `Hi Parth Home Decor, I liked Design Sample #${sampleNumber(selectedIndex)} from your website. Please share the rate and quotation for this design.`,
+          `Hi Parth Home Decor, I would like a free quote for ${currentDetails.title}.\nCategory: ${currentCategory}\nKey materials: ${currentDetails.materials.join(", ")}.`,
         )}`;
+  const shareCurrentSample = async () => {
+    if (!currentDetails || selectedIndex === null) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("sample", sampleNumber(selectedIndex));
+    const data = {
+      title: currentDetails.title,
+      text: `Explore this ${currentCategory} design by Parth Home Decor.`,
+      url: url.toString(),
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(data);
+        setShareFeedback("Design shared");
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      setShareFeedback("Design link copied");
+    } catch {
+      setShareFeedback("Unable to copy the design link");
+    }
+  };
+  const toggleShortlist = (index: number) =>
+    setShortlisted((current) =>
+      current.includes(index)
+        ? current.filter((item) => item !== index)
+        : [...current, index].sort((a, b) => a - b),
+    );
+  const shortlistUrl =
+    `https://wa.me/917017237170?text=${encodeURIComponent(
+      `Hi Parth Home Decor, please share quotations for these shortlisted designs: ${shortlisted
+        .map((index) => `Sample #${sampleNumber(index)}`)
+        .join(", ")}.`,
+    )}`;
 
   return (
     <section className="bg-white py-14 md:py-20" aria-labelledby="design-samples-title">
@@ -71,39 +281,102 @@ export function DesignSamplesGallery() {
 
         {samples.length > 0 ? (
           <>
+            <div className="mt-8 flex flex-wrap justify-center gap-2" aria-label="Filter design samples">
+              {categories.map((category) => {
+                const active = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setActiveCategory(category);
+                      setVisibleCount(INITIAL_SAMPLE_COUNT);
+                      closeSample();
+                    }}
+                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                      active
+                        ? "border-[#8B4F1F] bg-[#8B4F1F] text-white"
+                        : "border-[#E8DDD0] bg-white text-[#5C5148] hover:border-[#8B4F1F] hover:text-[#8B4F1F]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {samples.slice(0, visibleCount).map((src, index) => (
-                <motion.button
-                  key={src}
-                  type="button"
+              {filteredSamples.slice(0, visibleCount).map(({ sample, index }) => {
+                const isShortlisted = shortlisted.includes(index);
+                return (
+                <motion.article
+                  key={sample.src}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
-                  onClick={() => setSelectedIndex(index)}
-                  aria-label={`Open design sample #${sampleNumber(index)}`}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E8E3DD] bg-[#FAF4EC] text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B4F1F]"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E8E3DD] bg-[#FAF4EC] text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  <img
-                    src={src}
-                    alt={`Parth Home Decor design sample #${sampleNumber(index)}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold tracking-wide text-[#1F1916] shadow sm:text-xs">
-                    Sample #{sampleNumber(index)}
-                  </span>
-                </motion.button>
-              ))}
+                  <button
+                    type="button"
+                    onClick={() => openSample(index)}
+                    aria-label={`Open design sample #${sampleNumber(index)}${
+                      sample.featured ? ", HD Featured" : ""
+                    }`}
+                    className="absolute inset-0 h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B4F1F]"
+                  >
+                    <img
+                      src={sample.src}
+                      alt={`Parth Home Decor design sample #${sampleNumber(index)}${
+                        sample.categories.length
+                          ? `: ${sample.categories.join(", ")}`
+                          : ""
+                      }`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold tracking-wide text-[#1F1916] shadow sm:text-xs">
+                      Sample #{sampleNumber(index)}
+                    </span>
+                    {sample.featured && (
+                      <span className="absolute right-12 top-2 rounded-full bg-[#F5D08A] px-2.5 py-1 text-[9px] font-bold text-[#1F1916] shadow sm:text-[10px]">
+                        HD Featured
+                      </span>
+                    )}
+                    <span className="absolute inset-x-0 bottom-0 flex flex-wrap gap-1 bg-gradient-to-t from-[#1F1916]/80 to-transparent px-2 pb-2 pt-7">
+                      {(sample.categories.length ? sample.categories : ["Design Sample"]).map(
+                        (category) => (
+                          <span
+                            key={category}
+                            className="rounded-full bg-white/95 px-2 py-1 text-[9px] font-semibold leading-none text-[#1F1916] sm:text-[10px]"
+                          >
+                            {category}
+                          </span>
+                        ),
+                      )}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={isShortlisted}
+                    aria-label={`${isShortlisted ? "Remove" : "Add"} sample #${sampleNumber(index)} ${isShortlisted ? "from" : "to"} shortlist`}
+                    onClick={() => toggleShortlist(index)}
+                    className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/95 text-lg shadow-md transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B4F1F]"
+                  >
+                    {isShortlisted ? "❤️" : "♡"}
+                  </button>
+                </motion.article>
+                );
+              })}
             </div>
 
-            {visibleCount < samples.length && (
+            {visibleCount < filteredSamples.length && (
               <div className="mt-8 text-center">
                 <button
                   type="button"
                   onClick={() =>
                     setVisibleCount((count) =>
-                      Math.min(count + SAMPLE_PAGE_SIZE, samples.length),
+                      Math.min(count + SAMPLE_PAGE_SIZE, filteredSamples.length),
                     )
                   }
                   className="rounded-full border border-[#8B4F1F] px-6 py-3 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#8B4F1F] hover:text-white"
@@ -121,68 +394,211 @@ export function DesignSamplesGallery() {
       </div>
 
       <AnimatePresence>
-        {currentSample && selectedIndex !== null && currentNumber && (
+        {currentSample && selectedIndex !== null && currentNumber && currentDetails && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#1F1916]/95 p-4 pb-20 sm:p-6"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#1F1916]/90 p-2 pb-20 backdrop-blur-sm sm:p-5"
             role="dialog"
             aria-modal="true"
-            aria-label={`Design sample ${currentNumber} of ${samples.length}`}
+            aria-label={currentDetails.title}
             onClick={(event) => {
-              if (event.target === event.currentTarget) setSelectedIndex(null);
+              if (event.target === event.currentTarget) closeSample();
             }}
           >
             <button
               type="button"
-              onClick={() => setSelectedIndex(null)}
+              onClick={closeSample}
               aria-label="Close design sample"
-              className="absolute right-4 top-4 z-10 rounded-full border border-white/30 bg-[#1F1916]/60 p-3 text-white transition hover:bg-white/15 sm:right-6 sm:top-6"
+              className="absolute right-4 top-4 z-20 rounded-full border border-white/50 bg-[#1F1916]/85 p-3 text-white transition hover:bg-[#5C4033] sm:right-7 sm:top-7"
             >
               <X size={22} />
             </button>
 
-            <div className="flex max-h-full w-full max-w-6xl flex-col items-center gap-4">
-              <img
-                src={currentSample}
-                alt={`Parth Home Decor design sample #${currentNumber}`}
-                loading="lazy"
-                decoding="async"
-                className="max-h-[calc(100dvh-14rem)] max-w-full rounded-xl object-contain shadow-2xl"
-              />
-              <p className="text-sm font-semibold text-white">
-                Sample #{currentNumber} of {samples.length}
-              </p>
-              <div className="flex w-full flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSelectedIndex((selectedIndex - 1 + samples.length) % samples.length)
-                  }
-                  className="rounded-full border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  ◀ Prev
-                </button>
+            <div className="flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#E8DDD0] bg-[#FAF4EC] shadow-2xl">
+              <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[3fr_2fr] lg:overflow-hidden">
+                <div className="flex min-h-[58vh] flex-col border-b border-[#E8DDD0] bg-white p-3 sm:p-5 lg:min-h-0 lg:border-b-0 lg:border-r">
+                  <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl border border-[#E8DDD0] bg-[#FAF4EC]">
+                    <img
+                      src={currentSample.src}
+                      alt={currentDetails.title}
+                      decoding="async"
+                      className="max-h-[54vh] w-full object-contain lg:max-h-[calc(78vh-7rem)]"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full border border-[#E8DDD0] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#5C4033] shadow-sm">
+                      {currentCategory}
+                    </span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    {([-1, 1] as const).map((direction) => {
+                      const adjacentPosition =
+                        (modalPosition + direction + filteredSamples.length) % filteredSamples.length;
+                      const adjacent = filteredSamples[adjacentPosition];
+                      const adjacentNumber = sampleNumber(adjacent.index);
+                      return (
+                        <button
+                          key={direction}
+                          type="button"
+                          onClick={() => openSample(adjacent.index)}
+                          className="flex min-w-0 items-center gap-2 rounded-xl border border-[#E8DDD0] bg-white p-2 text-left transition hover:border-[#C48B3B] focus-visible:outline-2 focus-visible:outline-[#8B4F1F]"
+                        >
+                          {direction === -1 && (
+                            <img
+                              src={adjacent.sample.src}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              className="h-12 w-14 shrink-0 rounded-lg object-cover"
+                            />
+                          )}
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[10px] font-semibold text-[#8B4F1F] sm:text-xs">
+                              {direction === -1 ? "← Previous Sample" : "Next Sample →"}
+                            </span>
+                            <span className="mt-1 block truncate text-xs font-bold text-[#1F1916]">
+                              Sample #{adjacentNumber}
+                            </span>
+                          </span>
+                          {direction === 1 && (
+                            <img
+                              src={adjacent.sample.src}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              className="h-12 w-14 shrink-0 rounded-lg object-cover"
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex min-h-[35vh] min-w-0 flex-col lg:min-h-0">
+                  <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-12 sm:px-7 lg:pt-7">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#8B4F1F]">
+                          Parth Home Decor • Sample #{currentNumber}
+                        </span>
+                        <h2 className="mt-2 pr-1 font-sans text-2xl font-bold leading-tight text-[#1F1916] sm:text-3xl">
+                          {currentDetails.title}
+                        </h2>
+                      </div>
+                      <div className="flex shrink-0 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => toggleShortlist(selectedIndex)}
+                          aria-pressed={shortlisted.includes(selectedIndex)}
+                          aria-label={shortlisted.includes(selectedIndex) ? "Remove from shortlist" : "Add to shortlist"}
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8DDD0] bg-white text-xl shadow-sm hover:border-[#C48B3B]"
+                        >
+                          {shortlisted.includes(selectedIndex) ? "❤️" : "♡"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={shareCurrentSample}
+                          aria-label="Share design"
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8DDD0] bg-white text-[#8B4F1F] shadow-sm hover:border-[#C48B3B]"
+                        >
+                          <Share2 size={17} />
+                        </button>
+                      </div>
+                    </div>
+                    {shareFeedback && (
+                      <p role="status" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#8B4F1F]">
+                        <Copy size={13} /> {shareFeedback}
+                      </p>
+                    )}
+
+                    <div className="mt-5 grid grid-cols-3 gap-2">
+                      {[
+                        { icon: Ruler, label: "Custom-Sized Fit" },
+                        { icon: ShieldCheck, label: "Waterproof & Termite-Proof" },
+                        { icon: Clock3, label: "1–3 Day Installation" },
+                      ].map(({ icon: Icon, label }) => (
+                        <div key={label} className="flex flex-col items-center gap-2 rounded-xl border border-[#E8DDD0] bg-white p-3 text-center">
+                          <Icon size={19} className="text-[#8B4F1F]" />
+                          <span className="text-[10px] font-semibold leading-tight text-[#5C4033] sm:text-xs">{label}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <section className="mt-6 rounded-xl border border-[#E8DDD0] bg-white p-4">
+                      <h3 className="font-sans text-lg font-bold text-[#1F1916]">Design Specifications</h3>
+                      <dl className="mt-3 space-y-3 text-sm">
+                        <div>
+                          <dt className="font-semibold text-[#8B4F1F]">Look &amp; Style</dt>
+                          <dd className="mt-0.5 text-[#5C5148]">{currentDetails.look}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold text-[#8B4F1F]">Typical Wall / Room Size</dt>
+                          <dd className="mt-0.5 text-[#5C5148]">{currentDetails.size}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold text-[#8B4F1F]">Key Materials Used</dt>
+                          <ul className="mt-1 space-y-1.5">
+                            {currentDetails.materials.map((material) => (
+                              <li key={material} className="flex items-start gap-2 text-[#5C5148]">
+                                <Check size={15} className="mt-0.5 shrink-0 text-[#C48B3B]" />
+                                <span>{material}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </dl>
+                    </section>
+                    <p className="mt-3 text-xs leading-relaxed text-[#6E6259]">
+                      Specifications are starting suggestions. Our team will confirm materials and measurements during your free site visit.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="sticky bottom-0 border-t border-[#E8DDD0] bg-white p-3 sm:p-4">
                 <a
                   href={quotationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[#16A34A] px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-[#15803D]"
+                  className="flex w-full items-center justify-center rounded-xl bg-[#1F1916] px-5 py-4 text-center text-sm font-bold tracking-wide text-white transition hover:bg-[#5C4033] sm:text-base"
                 >
-                  Get Quotation for Sample #{currentNumber} on WhatsApp
+                  GET FREE QUOTE ON WHATSAPP →
                 </a>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIndex((selectedIndex + 1) % samples.length)}
-                  className="rounded-full border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  Next ▶
-                </button>
               </div>
             </div>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {shortlisted.length > 0 && (
+          <motion.aside
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            aria-live="polite"
+            className="fixed bottom-20 left-1/2 z-[80] flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-full border border-[#E8DDD0] bg-white/95 px-3 py-2 shadow-2xl backdrop-blur-md sm:bottom-6 sm:gap-3 sm:px-5"
+          >
+            <span className="whitespace-nowrap text-xs font-bold text-[#1F1916] sm:text-sm">
+              ❤️ {shortlisted.length} Designs Shortlisted
+            </span>
+            <a
+              href={shortlistUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap rounded-full bg-[#1F1916] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#5C4033] sm:px-4 sm:text-sm"
+            >
+              Send All on WhatsApp →
+            </a>
+            <button
+              type="button"
+              onClick={() => setShortlisted([])}
+              className="rounded-full px-2 py-2 text-xs font-semibold text-[#8B4F1F] hover:bg-[#FAF4EC]"
+            >
+              Clear
+            </button>
+          </motion.aside>
         )}
       </AnimatePresence>
     </section>

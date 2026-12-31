@@ -4,6 +4,7 @@ export interface ProductItem {
   group: "Interior" | "Modular" | "Exterior" | "Lighting";
   image: string;
   description: string;
+  specification: string;
 }
 
 const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
@@ -76,6 +77,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: pvcPanelsImg,
     description: "Lightweight, moisture-resistant decorative wall panels.",
+    specification: "PVC • Lightweight • Moisture-resistant finish",
   },
   {
     name: "WPC Panels",
@@ -83,6 +85,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: wpcPanelsImg,
     description: "Wood-polymer composite panels with premium texture.",
+    specification: "Wood-polymer composite • Textured finish",
   },
   {
     name: "Fluted Panels",
@@ -90,6 +93,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: flutedPanelsImg,
     description: "Vertical ribbed panels for sculptural feature walls.",
+    specification: "Vertical-rib profile • Feature-wall finish",
   },
   {
     name: "Charcoal Panels",
@@ -97,6 +101,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: charcoalPanelsImg,
     description: "Dark, dramatic finishes for modern interiors.",
+    specification: "Charcoal finish • Decorative wall panels",
   },
   {
     name: "Soffit Panels",
@@ -104,6 +109,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: soffitPanelsImg,
     description: "Refined ceiling and underside cladding.",
+    specification: "Ceiling & underside cladding • Refined finish",
   },
   {
     name: "UV Sheets",
@@ -111,6 +117,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: uvSheetsImg,
     description: "High-gloss UV-coated decorative surfaces.",
+    specification: "UV-coated • High-gloss surface",
   },
   {
     name: "UV Rolls",
@@ -118,6 +125,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: uvRollsImg,
     description: "Flexible UV finishes for curved applications.",
+    specification: "Flexible UV finish • Curved applications",
   },
   {
     name: "3D Panels",
@@ -125,6 +133,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: threeDPanelsImg,
     description: "Sculpted dimensional panels with cinematic light play.",
+    specification: "Sculpted 3D profile • Dimensional surface",
   },
   {
     name: "Mosaic Tiles",
@@ -132,6 +141,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: mosaicTilesImg,
     description: "Artisan tiled compositions for feature surfaces.",
+    specification: "Mosaic tile finish • Feature surfaces",
   },
   {
     name: "Wallpaper",
@@ -139,6 +149,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: wallpaperImg,
     description: "Curated wallpaper collections from leading mills.",
+    specification: "Decorative wallcovering • Curated finishes",
   },
   {
     name: "PU Stone",
@@ -146,6 +157,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: puStoneImg,
     description: "Lightweight polyurethane stone with natural realism.",
+    specification: "Polyurethane • Lightweight stone-look finish",
   },
   {
     name: "Vertical Gardens",
@@ -153,6 +165,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: verticalGardensImg,
     description: "Living and faux greenery installations.",
+    specification: "Living & faux greenery • Wall installation",
   },
   {
     name: "Wooden Flooring",
@@ -160,6 +173,7 @@ export const products: ProductItem[] = [
     group: "Interior",
     image: woodenFlooringImg,
     description: "Engineered and laminate wooden floors.",
+    specification: "Engineered & laminate • Wood-look flooring",
   },
 
   // Modular
@@ -169,13 +183,15 @@ export const products: ProductItem[] = [
     group: "Modular",
     image: plyBoardImg,
     description: "Premium plywood for furniture and joinery.",
+    specification: "Plywood • Furniture & joinery applications",
   },
   {
-    name: "HDMR",
+    name: "HDHMR",
     category: "Modular",
     group: "Modular",
     image: hdmrImg,
     description: "High-density moisture resistant boards.",
+    specification: "High-density • Moisture-resistant board",
   },
   {
     name: "Laminates",
@@ -183,6 +199,7 @@ export const products: ProductItem[] = [
     group: "Modular",
     image: laminatesImg,
     description: "Decorative and textured laminate finishes.",
+    specification: "Decorative laminate • Textured finishes",
   },
   {
     name: "Acrylic",
@@ -190,6 +207,7 @@ export const products: ProductItem[] = [
     group: "Modular",
     image: acrylicImg,
     description: "High-gloss acrylic surfaces for shutters.",
+    specification: "Acrylic shutter finish • High gloss",
   },
   {
     name: "Glass Work",
@@ -197,6 +215,7 @@ export const products: ProductItem[] = [
     group: "Modular",
     image: glassWorkImg,
     description: "Designer glass for partitions and shutters.",
+    specification: "Designer glass • Partitions & shutters",
   },
   {
     name: "Aluminium Solutions",
@@ -204,6 +223,7 @@ export const products: ProductItem[] = [
     group: "Modular",
     image: aluminiumSolutionsImg,
     description: "Modular aluminium kitchen & wardrobe systems.",
+    specification: "Modular aluminium • Kitchen & wardrobe systems",
   },
 
   // Exterior
@@ -213,6 +233,7 @@ export const products: ProductItem[] = [
     group: "Exterior",
     image: acpCladdingImg,
     description: "Aluminium composite cladding for facades.",
+    specification: "Aluminium composite • Facade cladding",
   },
   {
     name: "HPL Front Elevation",
@@ -220,6 +241,7 @@ export const products: ProductItem[] = [
     group: "Exterior",
     image: hplElevationImg,
     description: "High-pressure laminate elevation systems.",
+    specification: "High-pressure laminate • Elevation systems",
   },
 
   // Lighting
@@ -229,6 +251,7 @@ export const products: ProductItem[] = [
     group: "Lighting",
     image: fancyLightsImg,
     description: "Statement decorative pieces for any room.",
+    specification: "Statement decorative • Interior lighting",
   },
   {
     name: "Chandeliers",
@@ -236,6 +259,7 @@ export const products: ProductItem[] = [
     group: "Lighting",
     image: chandeliersImg,
     description: "Sculptural chandeliers for grand interiors.",
+    specification: "Sculptural ceiling • Decorative lighting",
   },
   {
     name: "LED Panels",
@@ -243,6 +267,7 @@ export const products: ProductItem[] = [
     group: "Lighting",
     image: ledPanelsImg,
     description: "Slim, efficient panel lights.",
+    specification: "Slim LED • Energy-efficient lighting",
   },
   {
     name: "Profile Lights",
@@ -250,6 +275,7 @@ export const products: ProductItem[] = [
     group: "Lighting",
     image: profileLightsImg,
     description: "Architectural linear profile lighting.",
+    specification: "Architectural linear • Profile lighting",
   },
   {
     name: "COB Lights",
@@ -257,6 +283,7 @@ export const products: ProductItem[] = [
     group: "Lighting",
     image: cobLightsImg,
     description: "Focused chip-on-board accent lighting.",
+    specification: "COB • Focused accent lighting",
   },
 ];
 
@@ -335,7 +362,7 @@ export const aboutStats = [
   { value: 500, suffix: "+", label: "Products Offered" },
   { value: 1200, suffix: "+", label: "Happy Clients" },
   { value: 850, suffix: "+", label: "Projects Completed" },
-  { value: 15, suffix: "+", label: "Years of Experience" },
+  { value: 2024, suffix: "", label: "Trusted Since" },
 ];
 
 export const homeFeatures = [

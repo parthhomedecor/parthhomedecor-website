@@ -3,6 +3,11 @@ import { Gem, Sparkles, ShieldCheck, HeartHandshake, MapPin, Clock, Phone, Store
 import { PageShell, SectionHeading } from "../components/PageShell";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { aboutValues, companyInfo } from "../data/siteData";
+import {
+  CommercialBulkStrip,
+  ProjectProcessStrip,
+  WhyChooseGrid,
+} from "../components/ConversionTrustSections";
 
 // Import real showroom images
 import shopExteriorImg from "../assets/about/shop-exterior.png";
@@ -60,7 +65,7 @@ export default function AboutPage() {
   return (
     <PageShell>
       {/* Hero */}
-      <section className="relative -mt-20 md:-mt-24 lg:-mt-28 h-[80vh] min-h-[440px] md:min-h-[560px] overflow-hidden">
+      <section className="relative h-[80vh] min-h-[440px] overflow-hidden md:min-h-[560px]">
         <img
           src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80"
           alt="Luxury interior"
@@ -69,25 +74,25 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/50 to-charcoal/85" />
         <div className="container-luxury relative z-10 flex h-full flex-col justify-end pb-24 text-ivory">
           <motion.span
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.3 }}
             className="text-xs uppercase tracking-[0.4em] text-accent"
           >
             Our Story
           </motion.span>
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.15 }}
+            transition={{ duration: 0.3 }}
             className="mt-5 max-w-4xl font-display text-4xl text-balance md:text-5xl lg:text-7xl"
           >
             A house of materials, built on trust and taste.
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.3 }}
             className="mt-6 max-w-2xl text-base md:text-lg text-ivory/75 leading-relaxed"
           >
             From a single showroom on NH-19 in Etawah, we've grown into the region's most trusted name
@@ -109,9 +114,9 @@ export default function AboutPage() {
                 lighting.
               </p>
               <p>
-                For over a decade, architects, interior designers, builders and homeowners have turned
-                to us for considered curation and uncompromising delivery. We believe a building is
-                the sum of its surfaces, and every surface deserves intention.
+                Since 2024, homeowners, architects, interior designers and builders have trusted us
+                for considered curation and dependable delivery. We believe a building is the sum
+                of its surfaces, and every surface deserves intention.
               </p>
               <p>
                 Our multi-storey showroom on NH-19 Service Road near Bharthana Chauraha houses an
@@ -459,6 +464,10 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <ProjectProcessStrip />
+      <WhyChooseGrid />
+      <CommercialBulkStrip />
     </PageShell>
   );
 }

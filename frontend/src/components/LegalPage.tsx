@@ -20,7 +20,7 @@ export function LegalPage({
 }) {
   return (
     <PageShell>
-      <section className="bg-[#FAF4EC] py-16 md:py-24">
+      <section className="bg-[#FAF4EC] py-10 md:py-14">
         <div className="container-luxury max-w-4xl">
           <Link to="/" className="text-xs font-semibold text-[#8B4F1F] hover:underline">
             Parth Home Decor
@@ -58,13 +58,22 @@ export function LegalPage({
               </section>
             ))}
           </div>
-          <div className="mt-14 border-t border-stone-200 pt-6 text-sm leading-7 text-neutral-600">
-            Questions or grievance requests? Email{" "}
-            <a href="mailto:parthhomedecoretawah@gmail.com" className="font-semibold text-[#8B4F1F]">
-              parthhomedecoretawah@gmail.com
-            </a>{" "}
-            or call <a href="tel:+917017237170" className="font-semibold text-[#8B4F1F]">+91 7017237170</a>.
-          </div>
+          <section className="mt-14 border-t border-stone-200 pt-8 text-sm leading-7 text-neutral-600">
+            <h2 className="font-sans text-xl font-bold text-[#1F1916]">Showroom &amp; Grievance Officer</h2>
+            <p className="mt-3">
+              Address: Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah,
+              Uttar Pradesh - 206001
+            </p>
+            <p className="mt-2">
+              Phone: <a href="tel:+917017237170" className="font-semibold text-[#8B4F1F]">+91 7017237170</a>
+              {" · "}Email:{" "}
+              <a href="mailto:parthhomedecoretawah@gmail.com" className="font-semibold text-[#8B4F1F]">
+                parthhomedecoretawah@gmail.com
+              </a>
+            </p>
+            <p className="mt-3 font-semibold text-[#1F1916]">Grievance Officer: Parth Home Decor / Parth Traders</p>
+            <p>Response SLA: within 7 working days.</p>
+          </section>
         </div>
       </article>
     </PageShell>

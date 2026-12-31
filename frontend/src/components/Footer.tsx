@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, Instagram, Mail, MapPin, Navigation, Phone } from "lucide-react";
 
 const logoAsset = "/images/logo_new.png";
 
@@ -49,10 +49,28 @@ export function Footer() {
           <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-[#5C5148]">
             <Link to="/about" className="hover:text-[#8B4F1F]">Company Profile</Link>
             <Link to="/faqs" className="hover:text-[#8B4F1F]">FAQs</Link>
-            <Link to="/contact" className="hover:text-[#8B4F1F]">Career</Link>
+            <Link to="/services" className="hover:text-[#8B4F1F]">60+ Design Samples</Link>
             <a href="tel:+917017237170" className="hover:text-[#8B4F1F]">Complaints</a>
             <Link to="/products" className="hover:text-[#8B4F1F]">Wall &amp; Ceiling</Link>
             <Link to="/design-ideas" className="hover:text-[#8B4F1F]">Design Ideas</Link>
+          </div>
+          <div className="mt-6 space-y-3">
+            <a
+              href="https://www.instagram.com/parth__home_decor_etwah/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8DDD0] px-4 py-2.5 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
+            >
+              <Instagram size={17} /> @parth__home_decor_etwah
+            </a>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Parth+Home+Decor%2C+Near+Bharthana+Chauraha%2C+Etawah%2C+Uttar+Pradesh+206001"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-fit items-center gap-2 rounded-full border border-[#E8DDD0] px-4 py-2.5 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
+            >
+              <MapPin size={17} /> 360+ 5★ Google Reviews
+            </a>
           </div>
         </div>
 

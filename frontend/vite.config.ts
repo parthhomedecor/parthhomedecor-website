@@ -12,7 +12,7 @@ const projectDirectory = fileURLToPath(new URL(".", import.meta.url));
 const designSamplesDirectory = resolve(projectDirectory, "public", "images", "design-samples");
 
 function listDesignSamples(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true })
+  const files = readdirSync(directory, { withFileTypes: true })
     .flatMap((entry) => {
       const path = resolve(directory, entry.name);
       if (entry.isDirectory()) return listDesignSamples(path);
@@ -25,6 +25,18 @@ function listDesignSamples(directory: string): string[] {
         { numeric: true, sensitivity: "base" },
       ),
     );
+  const featuredPatterns = [
+    /room sample-1/i,
+    /wall sample-1/i,
+    /tv unit sample-1|tv unit-1/i,
+  ];
+  const featured = featuredPatterns.flatMap((pattern) => {
+    const match = files.find((path) => pattern.test(relative(designSamplesDirectory, path)));
+    return match ? [match] : [];
+  });
+  const featuredSet = new Set(featured);
+
+  return [...featured, ...files.filter((path) => !featuredSet.has(path))];
 }
 
 function designSamplesPlugin(): Plugin {
@@ -35,14 +47,37 @@ function designSamplesPlugin(): Plugin {
     },
     load(id) {
       if (id !== resolvedDesignSamplesModuleId) return undefined;
-      const imageUrls = listDesignSamples(designSamplesDirectory).map((path) => {
-        const relativePath = relative(designSamplesDirectory, path)
+      const imageSamples = listDesignSamples(designSamplesDirectory).map((path, index) => {
+        const relativeSamplePath = relative(designSamplesDirectory, path);
+        const filename = relativeSamplePath.split(sep).at(-1) ?? relativeSamplePath;
+        const keywords = filename.toLowerCase();
+        const categories = [
+          ...(keywords.includes("wpc") || keywords.includes("pvc") || keywords.includes("wall")
+            ? ["Wall Panels (WPC / PVC)"]
+            : []),
+          ...(keywords.includes("tv") ? ["TV Units"] : []),
+          ...(keywords.includes("ceiling") || keywords.includes("celling")
+            ? ["False Ceiling"]
+            : []),
+          ...(keywords.includes("mosaic") ||
+          keywords.includes("mosec") ||
+          keywords.includes("tile")
+            ? ["Mosaic & Tiles"]
+            : []),
+          ...(keywords.includes("room") ? ["Full Rooms"] : []),
+        ];
+        const relativePath = relativeSamplePath
           .split(sep)
           .map(encodeURIComponent)
           .join("/");
-        return `/images/design-samples/${relativePath}`;
+        return {
+          src: `/images/design-samples/${relativePath}`,
+          filename,
+          categories,
+          featured: index < 3,
+        };
       });
-      return `export default ${JSON.stringify(imageUrls)};`;
+      return `export default ${JSON.stringify(imageSamples)};`;
     },
     configureServer(server) {
       server.watcher.add(designSamplesDirectory);

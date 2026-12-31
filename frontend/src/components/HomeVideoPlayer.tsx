@@ -69,7 +69,7 @@ export function HomeVideoPlayer({
           onClick={toggleSound}
           aria-pressed={!muted}
           aria-label={muted ? "Turn sound on" : "Mute video"}
-          className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-2 rounded-full bg-[#1F1916]/90 px-4 py-2 text-xs font-bold text-[#FAF4EC] shadow-lg"
+          className="absolute right-3 top-3 z-20 inline-flex items-center gap-2 rounded-full bg-[#1F1916]/90 px-4 py-2 text-xs font-bold text-[#FAF4EC] shadow-lg"
         >
           {muted ? "🔊 Sound On" : "🔇 Mute"}
         </button>

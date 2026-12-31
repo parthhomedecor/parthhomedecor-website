@@ -26,9 +26,9 @@ import uvSheets from "../assets/products/uv-sheets.png";
 import wpcPanels from "../assets/products/wpc-panels.png";
 
 const heroPhotos = [
-  { image: interior1, alt: "Parth Home Decor TV unit wall" },
-  { image: interior3, alt: "Parth Home Decor false ceiling" },
-  { image: modular1, alt: "Parth Home Decor modular kitchen" },
+  { image: interior1, alt: "Parth Home Decor TV unit wall", tag: "WPC + UV Marble Wall" },
+  { image: interior3, alt: "Parth Home Decor false ceiling", tag: "Designer False Ceiling" },
+  { image: modular1, alt: "Parth Home Decor modular kitchen", tag: "Modular Kitchen" },
 ] as const;
 
 const stats = [
@@ -46,8 +46,8 @@ const highlights = [
 
 export default function HomePage() {
   useDocumentMetadata(
-    "Parth Home Decor — Complete Interior Solutions in Etawah",
-    "PVC and WPC wall panels, false ceilings, modular kitchens, wardrobes, hardware and designer lighting.",
+    "PVC Wall Panels, WPC Louvers & Modular Interiors in Etawah | Parth Home Decor",
+    "PVC Wall Panels, WPC Louvers, UV Marble Sheets, False Ceilings, Modular Kitchens & Wardrobes in Etawah, UP — Parth Home Decor.",
   );
 
   const [reviewIndex, setReviewIndex] = useState(0);
@@ -126,6 +126,20 @@ export default function HomePage() {
                 From 1–3 Day Wall &amp; Ceiling Makeovers to Custom Modular Kitchens,
                 Wardrobes, Hardware &amp; Designer Lighting — All Under One Roof.
               </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  to="/estimate"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#8B4F1F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#6E3D16]"
+                >
+                  Get Free Quote <ArrowRight size={16} />
+                </Link>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#8B4F1F] px-5 py-3 text-sm font-bold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
+                >
+                  Explore 60+ Samples <ArrowRight size={16} />
+                </Link>
+              </div>
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 {stats.map((stat) => (
                   <div
@@ -147,25 +161,31 @@ export default function HomePage() {
             </div>
 
             <div className="grid h-[190px] grid-cols-12 gap-3 sm:h-[250px] lg:col-span-7 lg:min-h-[480px] xl:min-h-[520px]">
-              <div className="col-span-7 h-full overflow-hidden rounded-2xl">
+              <div className="group relative col-span-7 h-full overflow-hidden rounded-2xl">
                 <img
                   src={heroPhotos[0].image}
                   alt={heroPhotos[0].alt}
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
+                <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-white/75 px-3 py-1.5 text-[10px] font-semibold text-[#1F1916] shadow-sm backdrop-blur-md sm:text-xs">
+                  {heroPhotos[0].tag}
+                </span>
               </div>
               <div className="col-span-5 grid h-full grid-rows-2 gap-3">
                 {heroPhotos.slice(1).map((photo) => (
-                  <div key={photo.alt} className="h-full overflow-hidden rounded-2xl">
+                  <div key={photo.alt} className="group relative h-full overflow-hidden rounded-2xl">
                     <img
                       src={photo.image}
                       alt={photo.alt}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-center"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                     />
+                    <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-white/75 px-3 py-1.5 text-[10px] font-semibold text-[#1F1916] shadow-sm backdrop-blur-md sm:text-xs">
+                      {photo.tag}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -198,7 +218,7 @@ export default function HomePage() {
         </button>
       </div>
 
-      <section className="bg-white px-0 py-10 md:py-14">
+      <section className="bg-white px-0 pb-8 pt-10 md:pb-10 md:pt-14">
         <div className="container-luxury grid items-stretch gap-8 xl:grid-cols-2">
           <Reveal className="flex flex-col justify-center">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B4F1F]">
@@ -228,6 +248,12 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-full bg-[#8B4F1F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
               >
                 View All 12+ Products <ArrowRight size={16} />
+              </Link>
+              <Link
+                to="/estimate"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1F1916] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3E322C]"
+              >
+                Get 4-Step Instant Quote <ArrowRight size={16} />
               </Link>
               <Link
                 to="/services"
@@ -284,7 +310,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#FAF4EC] px-0 py-12 md:py-16">
+      <section className="bg-[#FAF4EC] px-0 py-8 md:py-10">
         <Reveal className="container-luxury">
           <div className="mx-auto max-w-5xl text-center">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B4F1F]">

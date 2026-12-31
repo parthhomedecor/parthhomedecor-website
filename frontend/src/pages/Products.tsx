@@ -4,6 +4,33 @@ import { PageShell, SectionHeading } from "../components/PageShell";
 import { ProductCard } from "../components/ProductCard";
 import { products, categoryGroups, type CategoryGroup } from "../data/siteData";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
+import { Link } from "react-router-dom";
+
+const panelComparisons = [
+  {
+    eyebrow: "Budget & Damp Walls",
+    title: '10" PVC / Super Heavy Panels',
+    features: ["100% waterproof panel surface", "For damp walls once active seepage is repaired", "Budget-friendly"],
+  },
+  {
+    eyebrow: "Warm Wood Texture",
+    title: '6" WPC Louvers (23mm / 17mm)',
+    features: ["Termite-proof WPC material", "Deep 3D fluted look", "Best for TV units & bedrooms"],
+  },
+  {
+    eyebrow: "Luxury Gloss Finish",
+    title: "UV Marble Sheet + LED Profile Lights",
+    features: ["Mirror-like marble look", "Scratch-resistant surface options", "Ideal for hall & reception walls"],
+  },
+] as const;
+
+const materialSwatches = [
+  { name: "Walnut Wood", color: "#5C4033" },
+  { name: "Warm Teak", color: "#8B4F1F" },
+  { name: "Ivory Marble", color: "#FAF4EC" },
+  { name: "Charcoal Matte", color: "#1F1916" },
+  { name: "Champagne Gold", color: "#C48B3B" },
+] as const;
 
 export default function ProductsPage() {
   useDocumentMetadata(
@@ -21,32 +48,94 @@ export default function ProductsPage() {
     <PageShell>
       {/* Hero */}
       <section className="relative overflow-hidden bg-secondary/50">
-        <div className="container-luxury py-24 md:py-36">
+        <div className="container-luxury py-10 md:py-16">
           <motion.span
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.3 }}
             className="text-xs uppercase tracking-[0.3em] text-accent"
           >
             Our Catalogue
           </motion.span>
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            transition={{ duration: 0.3 }}
             className="mt-5 max-w-4xl font-display text-4xl text-balance md:text-5xl lg:text-7xl"
           >
             Materials and pieces chosen with intention.
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
+            transition={{ duration: 0.3 }}
             className="mt-6 max-w-2xl text-muted-foreground"
           >
             From fluted oak panels to architectural chandeliers — every product in our catalogue is
             selected for craft, longevity and aesthetic precision.
           </motion.p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Popular material shades">
+            <span className="text-xs font-semibold text-[#5C5148]">Popular showroom shades</span>
+            {materialSwatches.map((swatch) => (
+              <span key={swatch.name} className="inline-flex items-center gap-2 text-xs font-medium text-[#1F1916]">
+                <span
+                  aria-label={swatch.name}
+                  title={swatch.name}
+                  className="h-5 w-5 rounded-full border border-[#1F1916]/15 shadow-sm"
+                  style={{ backgroundColor: swatch.color }}
+                />
+                {swatch.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-12 md:py-16" aria-labelledby="panel-comparison-title">
+        <div className="container-luxury">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B4F1F]">
+              Choose with confidence
+            </span>
+            <h2
+              id="panel-comparison-title"
+              className="mt-3 font-sans text-2xl font-bold text-[#1F1916] sm:text-3xl"
+            >
+              Which Panel Is Right for You?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
+              Compare popular finishes by look, use and budget. Product performance varies by selection.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {panelComparisons.map((panel) => (
+              <article
+                key={panel.title}
+                className="flex h-full flex-col rounded-2xl border border-[#E8DDD0] bg-[#FAF4EC] p-5 sm:p-6"
+              >
+                <span className="text-xs font-bold uppercase tracking-[0.15em] text-[#8B4F1F]">
+                  {panel.eyebrow}
+                </span>
+                <h3 className="mt-3 font-sans text-lg font-bold leading-snug text-[#1F1916]">
+                  {panel.title}
+                </h3>
+                <ul className="mt-4 flex-1 space-y-2 text-sm text-[#5C5148]">
+                  {panel.features.map((feature) => (
+                    <li key={feature} className="flex gap-2">
+                      <span className="font-bold text-[#C48B3B]">✓</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/estimate"
+                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#8B4F1F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
+                >
+                  Get a recommendation
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -108,7 +197,7 @@ export default function ProductsPage() {
                 title: "Modular Solutions",
                 items: [
                   "Ply Board",
-                  "HDMR",
+                  "HDHMR",
                   "Laminates",
                   "Acrylic",
                   "Glass Work",

@@ -4,13 +4,13 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="27 December 2026"
+      updated="31 December 2026"
       intro="This Privacy Policy explains how Parth Home Decor (a unit of Parth Traders) collects and uses customer information for quotations, site visits, order fulfilment, and support."
       sections={[
         {
           title: "1. Information we collect",
           paragraphs: [
-            "We may collect your Name, Phone Number, City, and project requirements when you submit a form, use the Cost Estimator, request a quotation, send a WhatsApp enquiry, or contact us for a site visit.",
+            "We may collect your name, phone number, city or site address, project requirements, and information you provide when you submit a form, use the quotation builder, request a quotation, send a WhatsApp enquiry, or contact us for a site visit.",
           ],
         },
         {
@@ -30,28 +30,31 @@ export default function PrivacyPolicy() {
           ],
         },
         {
-          title: "4. WhatsApp and external services",
+          title: "4. WhatsApp, Google Maps and browser storage",
           paragraphs: [
-            "When you choose to continue on WhatsApp or another external service, your information is handled by that service according to its own privacy terms. Please share only the information needed for your enquiry.",
+            "When you choose WhatsApp or another external service, information is handled under that service's own privacy terms. Embedded Google Maps may process technical information, such as your IP address and device data, and may use cookies under Google's policies.",
+            "The site uses browser storage to remember shortlisted design samples. You can clear this storage in your browser; disabling it may prevent the shortlist from being saved.",
           ],
         },
         {
-          title: "4A. Future online payments",
+          title: "5. Billing, GST and future online payments",
           paragraphs: [
-            "If online checkout or a payment gateway such as Razorpay is enabled later, the gateway will process payment details according to its own terms and security controls. We do not intend to store full card, bank, UPI, or payment-gateway credentials on this website.",
-            "We may retain limited transaction references, payment status, invoice information, and customer details reasonably necessary for order fulfilment, tax records, refunds, dispute handling, and legal compliance.",
+            "The showroom address is Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah, Uttar Pradesh - 206001. Where GST billing is requested, the billing name, address and GST details provided for the transaction may be used to prepare tax invoices and meet statutory requirements.",
+            "If online checkout or a payment gateway such as Razorpay is enabled, the gateway will process payment details under its own terms and security controls. We do not intend to store full card, bank, UPI, or payment-gateway credentials on this website.",
+            "Limited transaction references, payment status, invoice information, and customer details may be retained as reasonably necessary for order fulfilment, tax records, refunds, dispute handling, and legal compliance.",
           ],
         },
         {
-          title: "5. Data retention and security",
+          title: "6. Data retention, security and project portfolio",
           paragraphs: [
             "We retain information only as long as reasonably necessary for quotations, order fulfilment, warranty support, dispute handling, tax and legal obligations. We use reasonable safeguards, but no internet transmission or storage system can be guaranteed as completely secure.",
+            "Project photographs or videos will be used for our portfolio or promotional material only with the customer's consent. You may opt out by telling us before or during the project; this will not affect the service provided.",
           ],
         },
         {
-          title: "6. Grievance and data deletion",
+          title: "7. Your choices, grievance and data requests",
           paragraphs: [
-            "For privacy questions, grievance requests, correction, or deletion of your information, email parthhomedecoretawah@gmail.com or call +91 7017237170. We may need to verify your identity and retain certain records where required by law or to complete a pending order.",
+            "You may request access to, correction of, or deletion of information by contacting us. We may verify your identity and retain records required by law or needed to complete an order, warranty, tax, or dispute process.",
           ],
         },
       ]}

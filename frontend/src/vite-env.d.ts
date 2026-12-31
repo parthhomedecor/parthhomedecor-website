@@ -1,8 +1,22 @@
 /// <reference types="vite/client" />
 
 declare module "virtual:design-samples" {
-  const imageUrls: string[];
-  export default imageUrls;
+  export type SampleCategory =
+    | "Wall Panels (WPC / PVC)"
+    | "TV Units"
+    | "False Ceiling"
+    | "Mosaic & Tiles"
+    | "Full Rooms";
+
+  export interface DesignSample {
+    src: string;
+    filename: string;
+    categories: SampleCategory[];
+    featured: boolean;
+  }
+
+  const designSamples: DesignSample[];
+  export default designSamples;
 }
 
 declare module "*.png" {

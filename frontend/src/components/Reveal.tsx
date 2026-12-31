@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 export function Reveal({
   children,
@@ -10,15 +10,17 @@ export function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    setVisible(element.getBoundingClientRect().top <= window.innerHeight);
+  }, []);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(true);
-      return;
-    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -26,7 +28,7 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px" },
+      { threshold: 0.05, rootMargin: "0px 0px -20px" },
     );
     observer.observe(element);
     return () => observer.disconnect();
@@ -36,8 +38,8 @@ export function Reveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transform-gpu transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      className={`transform-gpu transition-[opacity,transform] duration-300 ease-out ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
       } ${className}`}
     >
       {children}
@@ -68,7 +70,7 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2.5px]">
+    <div className="pointer-events-none absolute inset-x-0 top-16 z-[60] h-[2px]">
       <div
         className="h-full origin-left bg-gradient-to-r from-[#8B4F1F] to-[#C48B3B]"
         style={{ transform: `scaleX(${progress})` }}

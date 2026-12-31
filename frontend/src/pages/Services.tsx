@@ -6,12 +6,13 @@ import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { services, companyInfo } from "../data/siteData";
 import { ServiceImageCarousel } from "../components/ServiceImageCarousel";
 import { DesignSamplesGallery } from "../components/DesignSamplesGallery";
+import { CommercialBulkStrip, WhyChooseGrid } from "../components/ConversionTrustSections";
 
 const processSteps = [
-  { num: "01", label: "Consultation", desc: "Understand your vision" },
-  { num: "02", label: "Design", desc: "Curate materials & plan" },
-  { num: "03", label: "Execution", desc: "Precision installation" },
-  { num: "04", label: "Delivery", desc: "Flawless handover" },
+  { num: "01", label: "Free Site Visit & Measurement", desc: "Understand your space" },
+  { num: "02", label: "Live Material Selection", desc: "Choose finishes in person" },
+  { num: "03", label: "Dust-Free 1–3 Day Installation", desc: "For standard ready sites" },
+  { num: "04", label: "Handover & Support", desc: "Care and follow-up" },
 ];
 
 export default function ServicesPage() {
@@ -37,11 +38,11 @@ export default function ServicesPage() {
         <div className="pointer-events-none absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-accent/10 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-espresso-soft/30 blur-[100px]" />
 
-        <div className="container-luxury relative z-10 py-28 md:py-40 lg:py-48">
+        <div className="container-luxury relative z-10 py-14 md:py-20 lg:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.3 }}
             className="flex items-center gap-3"
           >
             <span className="h-px w-8 bg-accent" />
@@ -51,9 +52,9 @@ export default function ServicesPage() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
+            transition={{ duration: 0.3 }}
             className="mt-7 max-w-4xl font-display text-4xl leading-[1.08] text-balance md:text-5xl lg:text-7xl"
           >
             Services crafted for projects that{" "}
@@ -61,9 +62,9 @@ export default function ServicesPage() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.3 }}
             className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/70 md:text-lg"
           >
             From concept to commissioning — we deliver end-to-end interior,
@@ -72,9 +73,9 @@ export default function ServicesPage() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
+            transition={{ duration: 0.3 }}
             className="mt-10 flex flex-wrap gap-4"
           >
             <Link
@@ -86,6 +87,12 @@ export default function ServicesPage() {
                 size={15}
                 className="transition-transform group-hover:translate-x-1"
               />
+            </Link>
+            <Link
+              to="/estimate"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C48B3B] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#1F1916] transition hover:bg-[#D8A653]"
+            >
+              Get 4-Step Instant Quote →
             </Link>
             <a
               href={`tel:${companyInfo.phone}`}
@@ -145,6 +152,7 @@ export default function ServicesPage() {
       </section>
 
       <DesignSamplesGallery />
+      <WhyChooseGrid />
 
       {/* ═══════════ SERVICE SECTIONS ═══════════ */}
       <div className="pb-12 md:pb-20">
@@ -267,6 +275,8 @@ export default function ServicesPage() {
           );
         })}
       </div>
+
+      <CommercialBulkStrip />
 
       {/* ═══════════ CTA BANNER ═══════════ */}
       <section className="container-luxury pb-28 md:pb-36">

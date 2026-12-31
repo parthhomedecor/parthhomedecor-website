@@ -1,15 +1,9 @@
-import { useState, useRef } from "react";
+import type { FormEvent } from "react";
 import { motion } from "motion/react";
-import { Phone, Mail, MapPin, MessageCircle, Clock, Send, Check } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Clock, ArrowRight } from "lucide-react";
 import { PageShell, SectionHeading } from "../components/PageShell";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { companyInfo, businessHours, contactServices } from "../data/siteData";
-import emailjs from "@emailjs/browser";
-import {
-  VITE_EMAILJS_PUBLIC_KEY,
-  VITE_EMAILJS_SERVICE_ID,
-  VITE_EMAILJS_CONTACT_TEMPLATE_ID,
-} from "../config/config";
 
 const info = [
   { icon: Phone, label: "Call", value: companyInfo.phone, href: `tel:${companyInfo.phone}` },
@@ -34,60 +28,45 @@ export default function ContactPage() {
     "Visit our showroom or book a consultation. Reach Parth Home Decor by phone, WhatsApp or email.",
   );
 
-  const formRef = useRef<HTMLFormElement>(null);
-  const [isSending, setIsSending] = useState(false);
-  const [sent, setSent] = useState(false);
-
-  const onSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formRef.current) return;
-    setIsSending(true);
-
-    emailjs
-      .sendForm(
-        VITE_EMAILJS_SERVICE_ID,
-        VITE_EMAILJS_CONTACT_TEMPLATE_ID,
-        formRef.current,
-        VITE_EMAILJS_PUBLIC_KEY,
-      )
-      .then(
-        () => {
-          setSent(true);
-          formRef.current?.reset();
-          setIsSending(false);
-          setTimeout(() => setSent(false), 4000);
-        },
-        (error) => {
-          alert("Failed to send message. Please try again later.");
-          console.error(error);
-          setIsSending(false);
-        },
-      );
+    const formData = new FormData(e.currentTarget);
+    const message = [
+      "Hi Parth Home Decor, I have an inquiry.",
+      `Name: ${formData.get("from_name")}`,
+      `Phone: ${formData.get("phone")}`,
+      `Email: ${formData.get("from_email") || "Not provided"}`,
+      `Service: ${formData.get("service")}`,
+      `Message: ${formData.get("message")}`,
+    ].join("\n");
+    const url = `https://wa.me/917017237170?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
     <PageShell>
       {/* Hero */}
-      <section className="container-luxury py-24 md:py-36">
+      <section className="container-luxury py-12 md:py-16">
         <motion.span
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
           className="text-xs uppercase tracking-[0.3em] text-accent"
         >
           Get in touch
         </motion.span>
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.3 }}
           className="mt-5 max-w-4xl font-display text-4xl text-balance md:text-5xl lg:text-7xl"
         >
           Let's begin a conversation.
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.3 }}
           className="mt-6 max-w-2xl text-muted-foreground"
         >
           Tell us about your project. Our team will respond within one business day with curated
@@ -131,7 +110,6 @@ export default function ContactPage() {
       {/* Form + hours */}
       <section className="container-luxury mt-24 grid gap-12 lg:grid-cols-12">
         <motion.form
-          ref={formRef}
           onSubmit={onSubmit}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -141,13 +119,19 @@ export default function ContactPage() {
         >
           <h2 className="font-display text-3xl md:text-4xl">Send us an enquiry</h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            All fields are required. We respect your privacy.
+            Name, phone, service and message are required. Email is optional.
           </p>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <Field label="Name" name="from_name" />
             <Field label="Phone" name="phone" type="tel" />
-            <Field label="Email" name="from_email" type="email" className="md:col-span-2" />
+            <Field
+              label="Email (optional)"
+              name="from_email"
+              type="email"
+              required={false}
+              className="md:col-span-2"
+            />
             <div className="md:col-span-2">
               <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 Service Required
@@ -180,20 +164,9 @@ export default function ContactPage() {
 
           <button
             type="submit"
-            disabled={isSending || sent}
-            className="mt-10 inline-flex w-full justify-center items-center gap-3 rounded-full bg-charcoal px-6 py-3.5 md:w-auto md:px-8 md:py-4 text-xs font-medium uppercase tracking-[0.25em] text-ivory transition-all hover:bg-accent hover:text-charcoal disabled:opacity-70"
+            className="mt-10 inline-flex w-full justify-center items-center gap-3 rounded-full bg-charcoal px-6 py-3.5 md:w-auto md:px-8 md:py-4 text-xs font-medium uppercase tracking-[0.25em] text-ivory transition-all hover:bg-accent hover:text-charcoal"
           >
-            {isSending ? (
-              "Sending..."
-            ) : sent ? (
-              <>
-                <Check size={16} /> Sent — we'll be in touch
-              </>
-            ) : (
-              <>
-                Send Message <Send size={14} />
-              </>
-            )}
+            Send Inquiry on WhatsApp <ArrowRight size={14} />
           </button>
         </motion.form>
 
@@ -247,11 +220,13 @@ function Field({
   name,
   type = "text",
   className = "",
+  required = true,
 }: {
   label: string;
   name: string;
   type?: string;
   className?: string;
+  required?: boolean;
 }) {
   return (
     <div className={className}>
@@ -265,7 +240,7 @@ function Field({
         id={name}
         name={name}
         type={type}
-        required
+        required={required}
         className="mt-2 w-full border-b border-border bg-transparent py-3 text-sm outline-none focus:border-accent"
       />
     </div>
