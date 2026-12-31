@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Clock3, Copy, Ruler, Share2, ShieldCheck, X } from "lucide-react";
 import samples, { type SampleCategory } from "virtual:design-samples";
+import { trackEvent } from "../utils/analytics";
 
 const INITIAL_SAMPLE_COUNT = 16;
 const SAMPLE_PAGE_SIZE = 16;
@@ -250,12 +251,19 @@ export function DesignSamplesGallery() {
       setShareFeedback("Unable to copy the design link");
     }
   };
-  const toggleShortlist = (index: number) =>
+  const toggleShortlist = (index: number) => {
+    const action = shortlisted.includes(index) ? "remove" : "add";
+    trackEvent("sample_shortlist", {
+      source_page: window.location.pathname,
+      action,
+      sample_number: index + 1,
+    });
     setShortlisted((current) =>
       current.includes(index)
         ? current.filter((item) => item !== index)
         : [...current, index].sort((a, b) => a - b),
     );
+  };
   const shortlistUrl =
     `https://wa.me/917017237170?text=${encodeURIComponent(
       `Hi Parth Home Decor, please share quotations for these shortlisted designs: ${shortlisted

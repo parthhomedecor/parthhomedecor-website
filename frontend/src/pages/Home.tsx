@@ -547,7 +547,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
                 Share a few details and we’ll get back to you on WhatsApp.
               </p>
-              <form onSubmit={submitVisit} className="mt-5 grid gap-3 sm:grid-cols-2">
+              <form onSubmit={submitVisit} data-analytics-whatsapp className="mt-5 grid gap-3 sm:grid-cols-2">
                 <input
                   required
                   value={form.name}

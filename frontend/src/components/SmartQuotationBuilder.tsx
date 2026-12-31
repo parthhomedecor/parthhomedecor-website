@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Minus, Plus } from "lucide-react";
 import samples from "virtual:design-samples";
 import { PageShell } from "./PageShell";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
+import { trackEvent } from "../utils/analytics";
 
 type TabId = "wall" | "kitchen" | "home";
 type RangeId = "value" | "classic" | "grand";
@@ -193,6 +194,11 @@ export function SmartQuotationBuilder() {
   const submitQuote = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const selectedPackage = ranges[activeTab].find((range) => range.id === selectedRange);
+    trackEvent("estimate_submit", {
+      source_page: window.location.pathname,
+      project_type: tabs.find((tab) => tab.id === activeTab)?.label ?? activeTab,
+      selected_range: selectedPackage?.title ?? "Classic Mid-Range (₹₹)",
+    });
     const areaLines =
       activeTab === "wall"
         ? wallAreaLabels.filter((label) => wallAreas[label] > 0).map((label) => `${label}: ${wallAreas[label]}`)
@@ -488,7 +494,7 @@ export function SmartQuotationBuilder() {
                   )}
 
                   {step === 3 && (
-                    <form id="estimate-quote-form" onSubmit={submitQuote}>
+                    <form id="estimate-quote-form" onSubmit={submitQuote} data-analytics-whatsapp>
                       <div className="mx-auto max-w-2xl">
                         <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#8B4F1F]">Final step • WhatsApp quote</span>
                         <h2 className="mt-2 font-sans text-xl font-bold text-[#1F1916] sm:text-2xl">Where should our team send your estimate?</h2>

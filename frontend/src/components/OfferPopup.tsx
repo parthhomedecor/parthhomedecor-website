@@ -56,7 +56,7 @@ export function OfferPopup() {
             <p className="mt-3 text-sm leading-relaxed text-[#5C5148]">
               Fill your details and continue on WhatsApp for a quick offer check.
             </p>
-            <form onSubmit={submit} className="mt-6 grid gap-3 sm:grid-cols-2">
+            <form onSubmit={submit} data-analytics-whatsapp className="mt-6 grid gap-3 sm:grid-cols-2">
               <input
                 required
                 value={name}

@@ -105,7 +105,7 @@ export function LeadQuoteModal() {
             <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
               Share a few details and our team will help with your requirement.
             </p>
-            <form onSubmit={submit} className="mt-6 grid gap-3 sm:grid-cols-2">
+            <form onSubmit={submit} data-analytics-whatsapp className="mt-6 grid gap-3 sm:grid-cols-2">
               <input
                 autoFocus
                 required

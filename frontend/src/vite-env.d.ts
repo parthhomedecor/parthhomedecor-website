@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
 
+interface Window {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+}
+
 declare module "virtual:design-samples" {
   export type SampleCategory =
     | "Wall Panels (WPC / PVC)"

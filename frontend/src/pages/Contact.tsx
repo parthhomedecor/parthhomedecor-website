@@ -111,6 +111,7 @@ export default function ContactPage() {
       <section className="container-luxury mt-24 grid gap-12 lg:grid-cols-12">
         <motion.form
           onSubmit={onSubmit}
+          data-analytics-whatsapp
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

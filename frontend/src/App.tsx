@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { trackEvent } from "./utils/analytics";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import Home from "./pages/Home";
@@ -35,10 +36,78 @@ function ScrollToTop() {
   return null;
 }
 
+function RouteAnalytics() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      trackEvent("page_view", {
+        page_path: `${location.pathname}${location.search}${location.hash}`,
+        page_title: document.title,
+      });
+    }, 0);
+    return () => window.clearTimeout(timeout);
+  }, [location.pathname, location.search, location.hash]);
+
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const clickable = event.target.closest<HTMLElement>("a[href], button, input[type='submit']");
+      if (!clickable) return;
+
+      const label = (
+        clickable.getAttribute("aria-label") ??
+        (clickable instanceof HTMLInputElement ? clickable.value : clickable.textContent) ??
+        clickable.getAttribute("title") ??
+        ""
+      ).replace(/\s+/g, " ").trim().slice(0, 120);
+      const params = {
+        source_page: window.location.pathname,
+        button_label: label,
+      };
+
+      if (clickable instanceof HTMLAnchorElement) {
+        const url = new URL(clickable.href);
+        if (url.hostname === "wa.me" && url.pathname.replace(/\/+$/, "") === "/917017237170") {
+          trackEvent("whatsapp_lead_click", params);
+          return;
+        }
+        if (url.protocol === "tel:") {
+          trackEvent("phone_call_click", params);
+          return;
+        }
+        if (
+          url.hostname === "maps.google.com" ||
+          (url.hostname.endsWith(".google.com") && url.pathname.toLowerCase().includes("/maps")) ||
+          (url.hostname === "google.com" && url.pathname.toLowerCase().includes("/maps"))
+        ) {
+          trackEvent("directions_click", params);
+          return;
+        }
+      }
+
+      const quoteForm =
+        clickable.closest<HTMLFormElement>("form[data-analytics-whatsapp]") ??
+        (clickable instanceof HTMLButtonElement || clickable instanceof HTMLInputElement
+          ? clickable.form
+          : null);
+      if (quoteForm?.matches("form[data-analytics-whatsapp]")) {
+        trackEvent("whatsapp_lead_click", params);
+      }
+    };
+
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
+
+  return null;
+}
+
 export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <RouteAnalytics />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
