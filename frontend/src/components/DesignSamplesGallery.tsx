@@ -77,7 +77,9 @@ function getSampleDetails(filename: string, index: number) {
   } else if (isRoom) {
     title = "Full Room Interior";
     look = "Warm Contemporary Room";
-    size = "14 × 12 ft Living Room";
+    size = has("room sample-1")
+      ? "12 × 12 ft Bedroom / Master Room"
+      : "14 × 12 ft Living Room";
   } else if (isWpc || isPvc || isCharcoal || isUv || has("wall")) {
     title = isWpc
       ? "WPC Fluted Wall Panel Design"
@@ -446,6 +448,7 @@ export function DesignSamplesGallery() {
                         >
                           {direction === -1 && (
                             <img
+                              key={adjacent.sample.src}
                               src={adjacent.sample.src}
                               alt=""
                               loading="lazy"
@@ -463,6 +466,7 @@ export function DesignSamplesGallery() {
                           </span>
                           {direction === 1 && (
                             <img
+                              key={adjacent.sample.src}
                               src={adjacent.sample.src}
                               alt=""
                               loading="lazy"

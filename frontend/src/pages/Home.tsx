@@ -247,7 +247,7 @@ export default function HomePage() {
                 to="/products"
                 className="inline-flex items-center gap-2 rounded-full bg-[#8B4F1F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
               >
-                View All 12+ Products <ArrowRight size={16} />
+                View All 26+ Products <ArrowRight size={16} />
               </Link>
               <Link
                 to="/estimate"

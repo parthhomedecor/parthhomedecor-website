@@ -8,7 +8,7 @@ const faqs = [
       "Many standard wall and ceiling makeovers take about 1–3 days after the site is measured, materials are selected and the surface is ready. Larger or more complex projects may take longer; we confirm the schedule in your quotation.",
   },
   {
-    question: "Can PVC or WPC panels be installed on a damp or seeping wall (सीलन वाली दीवार)?",
+    question: "Can PVC or WPC panels be installed on a damp or seeping wall (Seelan / Damp Walls)?",
     answer:
       "The source of seepage should be repaired and the wall allowed to dry before covering it. Panels do not fix an active leak, and trapping moisture behind a finish can cause problems. We can inspect the surface during a site visit and advise on a suitable next step.",
   },

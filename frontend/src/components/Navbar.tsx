@@ -58,6 +58,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownName | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<DropdownName | null>(null);
+  const [dropdownTop, setDropdownTop] = useState(64);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
@@ -94,7 +95,11 @@ export function Navbar() {
   const renderDropdown = (name: DropdownName, label: string, active: boolean) => (
     <div
       className="relative"
-      onMouseEnter={() => setActiveDropdown(name)}
+      onMouseEnter={(event) => {
+        const trigger = event.currentTarget.querySelector("button");
+        if (trigger) setDropdownTop(trigger.getBoundingClientRect().bottom);
+        setActiveDropdown(name);
+      }}
       onMouseLeave={() => setActiveDropdown((current) => current === name ? null : current)}
     >
       <button
@@ -107,20 +112,19 @@ export function Navbar() {
         {label} <ChevronDown size={15} className={`transition-transform ${activeDropdown === name ? "rotate-180" : ""}`} />
         {active && <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#8B4F1F]" />}
       </button>
-      <AnimatePresence>
-        {activeDropdown === name && (
-          <motion.div
-            role="menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
-            className={`absolute top-full z-[70] rounded-2xl border border-[#E8DDD0] bg-white shadow-2xl ${
-              name === "products"
-                ? "left-1/2 w-[min(760px,calc(100vw-32px))] -translate-x-1/2"
-                : "left-1/2 w-[min(390px,calc(100vw-32px))] -translate-x-1/2"
-            }`}
-          >
+      {activeDropdown === name && (
+        <motion.div
+          role="menu"
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.1, ease: "easeOut" }}
+          style={{ top: dropdownTop }}
+          className={`fixed left-1/2 z-[60] -translate-x-1/2 rounded-2xl border border-[#E8DDD0] bg-[#FFFFFF] shadow-2xl ${
+            name === "products"
+              ? "w-[min(760px,calc(100vw-32px))]"
+              : "w-[min(390px,calc(100vw-32px))]"
+          }`}
+        >
             {name === "products" ? (
               <>
                 <div className="grid gap-5 p-5 sm:grid-cols-3 sm:p-6">
@@ -166,11 +170,6 @@ export function Navbar() {
                     >
                       {item.label}
                       {"isNew" in item && item.isNew && (
-                        <span className="ml-2 animate-pulse rounded-full bg-[#C48B3B] px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-[#1F1916]">
-                          NEW
-                        </span>
-                      )}
-                      {"isNew" in item && item.isNew && (
                         <span className="animate-pulse rounded-full bg-[#C48B3B] px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-[#1F1916]">
                           NEW
                         </span>
@@ -180,9 +179,8 @@ export function Navbar() {
                 ))}
               </ul>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </motion.div>
+      )}
     </div>
   );
 
