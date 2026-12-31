@@ -7,14 +7,29 @@ import Products from "./pages/Products";
 import Services from "./pages/Services";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import RefundCancellationPolicy from "./pages/RefundCancellationPolicy";
+import DesignIdeas from "./pages/DesignIdeas";
+import Faqs from "./pages/Faqs";
 import { Analytics } from "@vercel/analytics/react"
+import { ScrollProgress } from "./components/Reveal";
+import { MobileActionBar } from "./components/MobileActionBar";
+import { LeadQuoteModal } from "./components/LeadQuoteModal";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const timeout = window.setTimeout(() => {
+      if (hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }, 0);
+    return () => window.clearTimeout(timeout);
+  }, [pathname, search, hash]);
 
   return null;
 }
@@ -23,6 +38,7 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <ScrollProgress />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -30,8 +46,15 @@ export default function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/refund-cancellation-policy" element={<RefundCancellationPolicy />} />
+        <Route path="/design-ideas" element={<DesignIdeas />} />
+        <Route path="/faqs" element={<Faqs />} />
       </Routes>
       <Footer />
+      <MobileActionBar />
+      <LeadQuoteModal />
       <Analytics/>
     </Router>
   );

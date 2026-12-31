@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Super Heavy Golden PVC panels</title>
+  <desc id="desc">Stylized gold hotstamp PVC panel preview for the missing showroom photograph.</desc>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A3F16"/>
+      <stop offset=".55" stop-color="#B9782E"/>
+      <stop offset="1" stop-color="#4A240E"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F9E6A5"/>
+      <stop offset=".5" stop-color="#C58A24"/>
+      <stop offset="1" stop-color="#FFF2BB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="#EEE5DA"/>
+  <rect x="80" y="70" width="1040" height="760" rx="28" fill="url(#base)"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="14">
+    <path d="M180 70v760M300 70v760M420 70v760M540 70v760M660 70v760M780 70v760M900 70v760M1020 70v760"/>
+  </g>
+  <g fill="none" stroke="#F5D573" stroke-width="4" opacity=".9">
+    <path d="M145 210h910M145 345h910M145 480h910M145 615h910M145 750h910"/>
+  </g>
+  <rect x="100" y="100" width="1000" height="700" rx="18" fill="none" stroke="#F2D483" stroke-width="3" opacity=".45"/>
+  <text x="600" y="440" text-anchor="middle" fill="#FFF8E8" font-family="Arial, sans-serif" font-size="54" font-weight="700">SUPER HEAVY GOLDEN PVC</text>
+  <text x="600" y="500" text-anchor="middle" fill="#F5D573" font-family="Arial, sans-serif" font-size="27" letter-spacing="5">SHOWROOM PHOTO PLACEHOLDER</text>
+</svg>

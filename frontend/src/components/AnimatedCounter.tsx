@@ -16,6 +16,10 @@ export function AnimatedCounter({
 
   useEffect(() => {
     if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(value);
+      return;
+    }
     const start = performance.now();
     let raf = 0;
     const tick = (t: number) => {
@@ -29,8 +33,8 @@ export function AnimatedCounter({
   }, [inView, value, duration]);
 
   return (
-    <span ref={ref}>
-      {n.toLocaleString()}
+    <span ref={ref} className="tabular-nums">
+      {n.toLocaleString("en-IN")}
       {suffix}
     </span>
   );

@@ -5,6 +5,7 @@ import { PageShell } from "../components/PageShell";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { services, companyInfo } from "../data/siteData";
 import { ServiceImageCarousel } from "../components/ServiceImageCarousel";
+import { DesignSamplesGallery } from "../components/DesignSamplesGallery";
 
 const processSteps = [
   { num: "01", label: "Consultation", desc: "Understand your vision" },
@@ -34,7 +35,7 @@ export default function ServicesPage() {
         />
         {/* radial glow */}
         <div className="pointer-events-none absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-accent/10 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-navy-soft/30 blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-espresso-soft/30 blur-[100px]" />
 
         <div className="container-luxury relative z-10 py-28 md:py-40 lg:py-48">
           <motion.div
@@ -96,7 +97,6 @@ export default function ServicesPage() {
           </motion.div>
         </div>
 
-        {/* Removed the bottom gradient fade as it creates a muddy color mix between dark blue and light cream */}
       </section>
 
       {/* ═══════════ PROCESS STEPS (Overlapping Card) ═══════════ */}
@@ -144,6 +144,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <DesignSamplesGallery />
+
       {/* ═══════════ SERVICE SECTIONS ═══════════ */}
       <div className="pb-12 md:pb-20">
         {services.map((s, i) => {
@@ -159,7 +161,7 @@ export default function ServicesPage() {
               {isEven ? (
                 <div className="pointer-events-none absolute -left-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-accent/[0.03] blur-[80px]" />
               ) : (
-                <div className="pointer-events-none absolute -right-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-navy/[0.04] blur-[80px]" />
+                <div className="pointer-events-none absolute -right-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-espresso/[0.04] blur-[80px]" />
               )}
 
               <div className="container-luxury relative z-10 py-20 md:py-28 lg:py-36">
@@ -285,7 +287,7 @@ export default function ServicesPage() {
             }}
           />
           <div className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full bg-accent/15 blur-[80px]" />
-          <div className="pointer-events-none absolute -bottom-16 -left-16 h-[200px] w-[200px] rounded-full bg-navy-soft/30 blur-[60px]" />
+          <div className="pointer-events-none absolute -bottom-16 -left-16 h-[200px] w-[200px] rounded-full bg-espresso-soft/30 blur-[60px]" />
 
           <div className="relative z-10 flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">

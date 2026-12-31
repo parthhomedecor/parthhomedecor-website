@@ -58,14 +58,14 @@ export const companyInfo = {
   whatsapp: "+91 7017237170",
   whatsappLink: "https://wa.me/917017237170",
   email: "parthhomedecoretawah@gmail.com",
-  address: "N.H.19 Service Road, Near Sai Cold Store, Bharthana Chauraha, Etawah - 206001",
+  address: "Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah, UP 206001",
   instagramUrl: "https://www.instagram.com/parth__home_decor_etwah?igsh=cWZtNXFhamo1eno5",
   facebookUrl: "https://www.facebook.com/Parthtradershomedecor",
   mapEmbedUrl: "https://maps.google.com/maps?q=Parth+Home+Decor+%26+Interior+Showroom+Etawah&z=17&ie=UTF8&iwloc=&output=embed",
 };
 
 export const businessHours = [
-  { day: "Monday – Sunday", time: "08:00 AM – 10:00 PM" },
+  { day: "Mon–Sun", time: "8:00 AM – 10:00 PM" },
 ];
 
 export const products: ProductItem[] = [

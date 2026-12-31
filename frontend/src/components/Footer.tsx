@@ -1,104 +1,92 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from "lucide-react";
-import logoAsset from "../assets/parth-logo.png";
-import { companyInfo } from "../data/siteData";
+import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+
+const logoAsset = "/images/logo_new.png";
+
+const mapUrl =
+  "https://maps.google.com/maps?q=26.7891,79.0241&t=&z=15&ie=UTF8&iwloc=&output=embed";
+const directionsUrl =
+  "https://www.google.com/maps/search/?api=1&query=26.7891,79.0241";
 
 export function Footer() {
   return (
-    <footer className="relative mt-20 md:mt-32 overflow-hidden bg-gradient-luxe text-ivory">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.06] grain-overlay" />
-      <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-gold-deep/10 blur-3xl" />
-
-      <div className="container-luxury relative grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-[#E7E5E4] bg-white px-0 text-[#1F1916]">
+      <div className="container-luxury grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1fr_1fr_260px] lg:gap-16">
         <div>
-          <div className="flex items-center gap-3">
-            <img
-              src={logoAsset}
-              alt="Parth Home Decor"
-              className="h-16 w-auto drop-shadow-[0_6px_20px_rgba(0,0,0,0.35)]"
-            />
+          <div className="inline-flex rounded-xl bg-[#FAF4EC] p-2">
+            <img src={logoAsset} alt="Parth Home Decor" className="h-16 w-16 object-contain" />
           </div>
-          <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/65">
-            Premium interior &amp; exterior materials, modular solutions and designer lighting —
-            crafted for timeless spaces.
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#5C5148]">
+            Practical wall panels, false ceilings and selective lighting for fast, durable interiors.
           </p>
-          <div className="mt-6 flex gap-3">
-            {[
-              { Icon: Instagram, href: companyInfo.instagramUrl },
-              { Icon: Facebook, href: companyInfo.facebookUrl },
-            ].map(({ Icon, href }, i) => (
-              <a
-                key={i}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-ivory/20 p-2.5 transition-all hover:border-gold hover:bg-gold/10 hover:text-gold"
-              >
-                <Icon size={16} />
+          <h4 className="mt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Showroom</h4>
+          <ul className="mt-4 space-y-4 text-sm text-[#5C5148]">
+            <li className="flex gap-3">
+              <MapPin size={17} className="mt-0.5 shrink-0 text-[#8B4F1F]" />
+              <span>Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah, UP 206001</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <Phone size={17} className="shrink-0 text-[#8B4F1F]" />
+              <span className="whitespace-nowrap">
+                <a href="tel:+917017237170" className="hover:text-[#8B4F1F]">+91 7017237170</a>
+              </span>
+            </li>
+            <li className="flex items-center gap-3">
+              <Mail size={17} className="shrink-0 text-[#8B4F1F]" />
+              <a href="mailto:parthhomedecoretawah@gmail.com" className="whitespace-nowrap hover:text-[#8B4F1F]">
+                parthhomedecoretawah@gmail.com
               </a>
-            ))}
+            </li>
+            <li className="flex items-center gap-3">
+              <Clock size={17} className="shrink-0 text-[#8B4F1F]" />
+              <span className="whitespace-nowrap">Mon – Sun: 8:00 AM – 10:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Quick Links</h4>
+          <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-[#5C5148]">
+            <Link to="/about" className="hover:text-[#8B4F1F]">Company Profile</Link>
+            <Link to="/faqs" className="hover:text-[#8B4F1F]">FAQs</Link>
+            <Link to="/contact" className="hover:text-[#8B4F1F]">Career</Link>
+            <a href="tel:+917017237170" className="hover:text-[#8B4F1F]">Complaints</a>
+            <Link to="/products" className="hover:text-[#8B4F1F]">Wall &amp; Ceiling</Link>
+            <Link to="/design-ideas" className="hover:text-[#8B4F1F]">Design Ideas</Link>
           </div>
         </div>
 
         <div>
-          <h4 className="text-xs uppercase tracking-[0.25em] text-ivory/50">Explore</h4>
-          <ul className="mt-5 space-y-3 text-sm">
-            {[
-              { to: "/", label: "Home" },
-              { to: "/products", label: "Products" },
-              { to: "/services", label: "Services" },
-              { to: "/about", label: "About" },
-              { to: "/contact", label: "Contact" },
-            ].map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="text-ivory/70 transition-colors hover:text-accent">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-xs uppercase tracking-[0.25em] text-ivory/50">Categories</h4>
-          <ul className="mt-5 space-y-3 text-sm text-ivory/70">
-            <li>Interior Designing to Execution</li>
-            <li>Modular Furniture and Kitchen</li>
-            <li>Exterior Elevation</li>
-            <li>Designer Lighting</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-xs uppercase tracking-[0.25em] text-ivory/50">Visit</h4>
-          <ul className="mt-5 space-y-4 text-sm text-ivory/70">
-            <li className="flex gap-3">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-accent" />
-              <span>{companyInfo.address}</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <Phone size={16} className="text-accent" />
-              <a href={`tel:${companyInfo.phone}`} className="hover:text-accent transition-colors">
-                {companyInfo.phone}
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <Mail size={16} className="text-accent" />
-              <a
-                href={`mailto:${companyInfo.email}`}
-                className="hover:text-accent transition-colors break-all"
-              >
-                {companyInfo.email}
-              </a>
-            </li>
-          </ul>
+          <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Showroom Map</h4>
+          <iframe
+            src={mapUrl}
+            title="Parth Home Decor showroom map"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="mt-5 h-[210px] w-full max-w-[260px] rounded-lg border border-[#E8E3DD] bg-white"
+          />
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-md border border-[#8B4F1F] px-4 py-3 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8B4F1F] transition hover:bg-[#8B4F1F] hover:text-white"
+          >
+            <Navigation size={14} /> Get Directions
+          </a>
         </div>
       </div>
-      <div className="border-t border-ivory/10">
-        <div className="container-luxury flex flex-col gap-3 py-6 text-xs uppercase tracking-[0.2em] text-ivory/40 md:flex-row md:justify-between">
-          <span>© {new Date().getFullYear()} Parth Home Decor. All rights reserved.</span>
-          <span>Crafted with intention.</span>
+      <div className="border-t border-[#E8E3DD]">
+        <div className="container-luxury py-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] font-medium text-[#5C5148] md:justify-start">
+            <Link to="/terms-and-conditions" className="hover:text-[#8B4F1F]">Terms &amp; Conditions</Link>
+            <span aria-hidden="true">|</span>
+            <Link to="/privacy-policy" className="hover:text-[#8B4F1F]">Privacy Policy</Link>
+            <span aria-hidden="true">|</span>
+            <Link to="/refund-cancellation-policy" className="hover:text-[#8B4F1F]">Refund &amp; Cancellation Policy</Link>
+          </div>
+          <div className="mt-3 flex flex-col gap-2 text-[9px] uppercase tracking-[0.14em] text-[#5C5148] md:flex-row md:justify-between">
+            <span>© 2026–2027 Parth Home Decor (Parth Traders). All Rights Reserved.</span>
+          </div>
         </div>
       </div>
     </footer>

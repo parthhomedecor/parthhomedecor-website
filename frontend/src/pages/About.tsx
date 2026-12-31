@@ -146,7 +146,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: 0.15 }}
-                className="relative overflow-hidden rounded-sm bg-navy grain-overlay flex flex-col justify-center items-center text-center p-10"
+                className="relative overflow-hidden rounded-sm bg-espresso grain-overlay flex flex-col justify-center items-center text-center p-10"
               >
                 <div className="relative z-10">
                   <div className="font-display text-5xl text-accent">NH-19</div>
@@ -311,7 +311,7 @@ export default function AboutPage() {
       </section>
 
       {/* Brand Promises */}
-      <section className="bg-navy py-28 text-ivory">
+      <section className="bg-espresso py-28 text-ivory">
         <div className="container-luxury">
           <SectionHeading
             eyebrow="Our Promise"
@@ -436,7 +436,7 @@ export default function AboutPage() {
                   <Clock className="mt-1 text-accent flex-shrink-0" size={20} strokeWidth={1.5} />
                   <div>
                     <div className="font-medium text-foreground">Business Hours</div>
-                    <div className="mt-1 text-sm">Monday – Sunday: 8:00 AM – 10:00 PM</div>
+                    <div className="mt-1 text-sm">Mon–Sun: 8:00 AM – 10:00 PM</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">

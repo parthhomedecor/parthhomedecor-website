@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">French molding and gold trims</title>
+  <desc id="desc">Stylized French molding and champagne gold trim preview for the missing showroom photograph.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5EFE6"/>
+      <stop offset="1" stop-color="#D8C5AD"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A66A22"/>
+      <stop offset=".5" stop-color="#F4D88A"/>
+      <stop offset="1" stop-color="#9D611A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#wall)"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="24">
+    <rect x="120" y="100" width="960" height="700" rx="12"/>
+    <rect x="245" y="210" width="710" height="480" rx="8"/>
+  </g>
+  <g fill="none" stroke="#8B4F1F" stroke-width="7" opacity=".8">
+    <path d="M120 300h960M120 600h960M390 100v700M810 100v700"/>
+  </g>
+  <g fill="url(#gold)">
+    <circle cx="600" cy="450" r="52"/>
+    <circle cx="120" cy="100" r="40"/>
+    <circle cx="1080" cy="100" r="40"/>
+    <circle cx="120" cy="800" r="40"/>
+    <circle cx="1080" cy="800" r="40"/>
+  </g>
+  <text x="600" y="450" text-anchor="middle" fill="#FFF8E8" font-family="Arial, sans-serif" font-size="44" font-weight="700">FRENCH MOLDING</text>
+  <text x="600" y="505" text-anchor="middle" fill="#8B4F1F" font-family="Arial, sans-serif" font-size="25" letter-spacing="4">GOLD TRIM PREVIEW</text>
+</svg>

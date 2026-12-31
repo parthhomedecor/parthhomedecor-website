@@ -1,4 +1,6 @@
 import { motion } from "motion/react";
+import { MessageCircle } from "lucide-react";
+import { catalogWhatsAppLink } from "../data/catalog";
 
 export interface Product {
   name: string;
@@ -14,26 +16,26 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: (index % 6) * 0.05, ease: "easeOut" }}
-      className="group relative overflow-hidden rounded-sm bg-card"
+      className="group text-center"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+      <div className="relative mx-auto h-36 w-36 overflow-hidden rounded-full border-4 border-white shadow-[0_8px_24px_rgba(31,25,22,0.08)] sm:h-44 sm:w-44">
         <img
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+          className="h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/10 to-transparent opacity-70 transition-opacity group-hover:opacity-90" />
-        <span className="absolute left-4 top-4 rounded-full bg-ivory/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-charcoal">
-          {product.category}
-        </span>
-        <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-          <h3 className="font-display text-xl md:text-2xl">{product.name}</h3>
-          <p className="mt-2 max-h-0 overflow-hidden text-sm leading-relaxed text-ivory/80 opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100">
-            {product.description}
-          </p>
-        </div>
       </div>
+      <h3 className="mt-4 font-sans text-base font-bold text-[#1F1916]">{product.name}</h3>
+      <p className="mt-2 text-xs leading-relaxed text-[#5C5148]">{product.description}</p>
+      <a
+        href={catalogWhatsAppLink(product.name)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="button-sheen mt-3 inline-flex items-center rounded-full bg-[#8B4F1F] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#6E3D16]"
+      >
+        <MessageCircle size={14} className="mr-2" /> Get Catalog on WhatsApp
+      </a>
     </motion.article>
   );
 }

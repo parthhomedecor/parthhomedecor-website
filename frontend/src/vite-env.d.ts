@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
 
+declare module "virtual:design-samples" {
+  const imageUrls: string[];
+  export default imageUrls;
+}
+
 declare module "*.png" {
   const src: string;
   export default src;

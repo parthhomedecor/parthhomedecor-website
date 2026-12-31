@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100%;
+  overflow-x: clip;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -40,54 +51,54 @@
   --color-gold: var(--gold);
   --color-gold-deep: var(--gold-deep);
   --color-gold-soft: var(--gold-soft);
-  --color-navy: var(--navy);
-  --color-navy-deep: var(--navy-deep);
-  --color-navy-soft: var(--navy-soft);
+  --color-espresso: var(--espresso);
+  --color-espresso-deep: var(--espresso-deep);
+  --color-espresso-soft: var(--espresso-soft);
 
-  --font-display: "Fraunces", "Playfair Display", serif;
-  --font-serif: "Cormorant Garamond", serif;
-  --font-script: "Italiana", serif;
-  --font-sans: "Manrope", "Inter", sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-serif: "Playfair Display", serif;
+  --font-script: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
 :root {
   --radius: 0.5rem;
 
-  /* Brand palette — Navy + Gold luxe */
-  --ivory: oklch(0.98 0.008 85);
-  --cream: oklch(0.955 0.018 82);
+  /* Architectural luxury palette */
+  --ivory: #ffffff;
+  --cream: #faf4ec;
   --beige: oklch(0.9 0.028 78);
   --sand: oklch(0.83 0.04 72);
-  --stone: oklch(0.55 0.015 60);
+  --stone: #5c5148;
   --walnut: oklch(0.38 0.05 55);
-  --charcoal: oklch(0.16 0.015 250);
+  --charcoal: #1f1916;
 
-  --navy: oklch(0.3 0.1 258);
-  --navy-deep: oklch(0.22 0.095 260);
-  --navy-soft: oklch(0.42 0.085 256);
+  --espresso: #1f1916;
+  --espresso-deep: #1f1916;
+  --espresso-soft: #8b4f1f;
 
-  --gold: oklch(0.78 0.135 82);
-  --gold-deep: oklch(0.66 0.13 70);
-  --gold-soft: oklch(0.88 0.075 88);
+  --gold: #c48b3b;
+  --gold-deep: #8b4f1f;
+  --gold-soft: #c48b3b;
 
   --background: var(--cream);
   --foreground: var(--charcoal);
-  --card: var(--ivory);
+  --card: #ffffff;
   --card-foreground: var(--charcoal);
   --popover: var(--ivory);
   --popover-foreground: var(--charcoal);
-  --primary: var(--navy);
+  --primary: var(--espresso);
   --primary-foreground: var(--ivory);
   --secondary: var(--beige);
-  --secondary-foreground: var(--navy-deep);
+  --secondary-foreground: var(--espresso-deep);
   --muted: var(--cream);
   --muted-foreground: var(--stone);
   --accent: var(--gold-deep);
-  --accent-foreground: var(--navy-deep);
+  --accent-foreground: var(--espresso-deep);
   --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: var(--ivory);
-  --border: oklch(0.85 0.018 75);
-  --input: oklch(0.85 0.018 75);
+  --border: #e8e3dd;
+  --input: #d9d3cd;
   --ring: var(--gold-deep);
 
   --gradient-gold: linear-gradient(
@@ -96,40 +107,40 @@
     var(--gold) 45%,
     var(--gold-deep) 100%
   );
-  --gradient-navy: linear-gradient(
+  --gradient-espresso: linear-gradient(
     135deg,
-    var(--navy-soft) 0%,
-    var(--navy) 50%,
-    var(--navy-deep) 100%
+    var(--espresso-soft) 0%,
+    var(--espresso) 50%,
+    var(--espresso-deep) 100%
   );
   --gradient-luxe: linear-gradient(
     135deg,
-    var(--navy-deep) 0%,
-    var(--navy) 60%,
+    var(--espresso-deep) 0%,
+    var(--espresso) 60%,
     var(--charcoal) 100%
   );
   --gradient-hero: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--navy-deep) 65%, transparent) 0%,
+    color-mix(in oklab, var(--espresso-deep) 65%, transparent) 0%,
     color-mix(in oklab, var(--charcoal) 80%, transparent) 100%
   );
 
-  --shadow-luxe: 0 30px 80px -30px color-mix(in oklab, var(--navy) 55%, transparent);
+  --shadow-luxe: 0 30px 80px -30px color-mix(in oklab, var(--espresso) 55%, transparent);
   --shadow-gold: 0 20px 50px -20px color-mix(in oklab, var(--gold-deep) 55%, transparent);
 }
 
 .dark {
   --background: var(--charcoal);
   --foreground: var(--ivory);
-  --card: oklch(0.22 0.02 250);
+  --card: oklch(0.22 0.02 55);
   --card-foreground: var(--ivory);
-  --popover: oklch(0.22 0.02 250);
+  --popover: oklch(0.22 0.02 55);
   --popover-foreground: var(--ivory);
   --primary: var(--gold);
   --primary-foreground: var(--charcoal);
-  --secondary: oklch(0.26 0.025 252);
+  --secondary: oklch(0.26 0.025 65);
   --secondary-foreground: var(--ivory);
-  --muted: oklch(0.26 0.025 252);
+  --muted: oklch(0.26 0.025 65);
   --muted-foreground: oklch(0.7 0.012 60);
   --accent: var(--gold);
   --accent-foreground: var(--charcoal);
@@ -137,9 +148,141 @@
   --input: oklch(1 0 0 / 15%);
 }
 
+@keyframes phdOfferTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.phd-offer-ticker {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: #8b4f1f;
+  color: #fff;
+  text-align: left;
+}
+
+.phd-offer-track {
+  display: flex;
+  width: max-content;
+  animation: phdOfferTicker 22s linear infinite;
+}
+
+.phd-offer-message {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  white-space: nowrap;
+}
+
+.phd-offer-ticker:hover .phd-offer-track {
+  animation-play-state: paused;
+}
+
+.home-visit-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(196, 139, 59, 0.2), transparent 42%),
+    #1f1916;
+}
+
+.home-visit-intro::after {
+  position: absolute;
+  top: -5rem;
+  right: -4rem;
+  width: 12rem;
+  height: 12rem;
+  border: 1px solid rgba(196, 139, 59, 0.4);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1.25rem rgba(196, 139, 59, 0.08);
+  content: "";
+  pointer-events: none;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  @keyframes curved-accent-draw {
+    from {
+      stroke-dashoffset: 440;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .curved-accent {
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    animation: curved-accent-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  }
+
+  .button-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .button-sheen::after {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -35%;
+    width: 28%;
+    transform: skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+    transition: left 0.65s ease;
+  }
+
+  .button-sheen:hover::after {
+    left: 110%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.phd-offer-track),
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @keyframes hero-ken-burns-in {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.09);
+    }
+  }
+
+  @keyframes hero-ken-burns-out {
+    from {
+      transform: scale(1.09);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .hero-ken-burns-in {
+    animation: hero-ken-burns-in 6s ease-in-out both;
+  }
+
+  .hero-ken-burns-out {
+    animation: hero-ken-burns-out 6s ease-in-out both;
   }
   html {
     scroll-behavior: smooth;
@@ -184,20 +327,16 @@
   }
   ::selection {
     background: color-mix(in oklab, var(--gold) 50%, transparent);
-    color: var(--navy-deep);
+    color: var(--espresso-deep);
   }
 }
 
 @utility container-luxury {
-  max-width: 1400px;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (min-width: 768px) {
-    padding-inline: 2.5rem;
-  }
-  @media (min-width: 1280px) {
-    padding-inline: 4rem;
-  }
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 @utility text-balance {
@@ -238,8 +377,8 @@
   color: transparent;
 }
 
-@utility text-gradient-navy {
-  background: var(--gradient-navy);
+@utility text-gradient-espresso {
+  background: var(--gradient-espresso);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -248,8 +387,8 @@
 @utility bg-gradient-gold {
   background: var(--gradient-gold);
 }
-@utility bg-gradient-navy {
-  background: var(--gradient-navy);
+@utility bg-gradient-espresso {
+  background: var(--gradient-espresso);
 }
 @utility bg-gradient-luxe {
   background: var(--gradient-luxe);
