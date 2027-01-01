@@ -9,9 +9,9 @@ import {
   ServiceDispatchStrip,
   WhyChooseGrid,
 } from "../components/ConversionTrustSections";
+import { AmbientAccents } from "../components/AmbientAccents";
 
 // Import real showroom images
-import shopExteriorImg from "../assets/about/shop-exterior.png";
 import counterImg from "../assets/about/counter.png";
 
 const iconMap = { Gem, Sparkles, ShieldCheck, HeartHandshake };
@@ -25,7 +25,7 @@ const journeyMilestones = [
   {
     year: "Growth",
     title: "Expanding the Catalogue",
-    desc: "As our reputation grew, so did our range. We added modular kitchen solutions, exterior elevation materials, and designer lighting — becoming a true one-stop destination for interior and exterior needs.",
+    desc: "As our reputation grew, so did our range. We added modular kitchen solutions and designer lighting — becoming a true one-stop destination for interior materials and bespoke finishes.",
   },
   {
     year: "Today",
@@ -60,7 +60,7 @@ const brandPromises = [
 export default function AboutPage() {
   useDocumentMetadata(
     "About — Parth Home Decor",
-    "Parth Home Decor is a trusted provider of premium interior and exterior solutions — built on quality, innovation and customer commitment.",
+    "Parth Home Decor is a trusted provider of premium interior solutions — built on quality, innovation and customer commitment.",
   );
 
   return (
@@ -98,20 +98,21 @@ export default function AboutPage() {
             className="mt-6 max-w-2xl text-base md:text-lg text-ivory/75 leading-relaxed"
           >
             From a single showroom on NH-19 in Etawah, we've grown into the region's most trusted name
-            for premium interior and exterior solutions.
+            for premium interior solutions.
           </motion.p>
         </div>
       </section>
 
       {/* Story + Image Grid */}
-      <section className="container-luxury py-28 md:py-36">
-        <div className="grid gap-16 lg:grid-cols-12">
+      <section className="container-luxury relative isolate overflow-hidden py-28 md:py-36">
+        <AmbientAccents />
+        <div className="relative z-10 grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <span className="text-xs uppercase tracking-[0.3em] text-accent">Company</span>
             <h2 className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl">Parth Home Decor</h2>
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-muted-foreground">
               <p>
-                Parth Home Decor is a trusted provider of premium interior and exterior solutions — a
+                Parth Home Decor is a trusted provider of premium interior solutions — a
                 single destination for materials, modular systems, decorative finishes and designer
                 lighting.
               </p>
@@ -123,7 +124,7 @@ export default function AboutPage() {
               <p>
                 Our multi-storey showroom on NH-19 Service Road near Bharthana Chauraha houses an
                 extensive range of products — from PVC and WPC panels to modular kitchen hardware,
-                from ACP cladding to designer chandeliers. Every product is displayed in context so
+                and designer chandeliers. Every product is displayed in context so
                 you can envision it in your space before committing.
               </p>
             </div>
@@ -138,7 +139,7 @@ export default function AboutPage() {
                 className="relative overflow-hidden rounded-sm aspect-square"
               >
                 <img
-                  src={shopExteriorImg}
+                  src={counterImg}
                   alt="Parth Home Decor showroom building"
                   className="h-full w-full object-cover"
                 />
@@ -158,8 +159,8 @@ export default function AboutPage() {
                 <div className="relative z-10">
                   <div className="font-display text-5xl text-accent">NH-19</div>
                   <p className="mt-3 text-sm text-ivory/80 leading-relaxed">
-                    Service Road, Near Sai Cold Store<br />
-                    Bharthana Chauraha, Etawah
+                    NH-19 Service Road, Near Bharthana Chauraha<br />
+                    Etawah, Uttar Pradesh 206001
                   </p>
                   <p className="mt-2 text-xs uppercase tracking-[0.2em] text-accent/70">
                     Open 7 Days · 8 AM – 10 PM
@@ -402,7 +403,7 @@ export default function AboutPage() {
               </h2>
               <ul className="space-y-4">
                 {[
-                  "500+ premium products across interior, exterior, modular & lighting categories",
+                  "500+ premium products across interior, modular & lighting categories",
                   "Trusted by architects, builders, and homeowners across the region",
                   "Expert guidance from consultation to installation",
                   "Special discounts for defence personnel",

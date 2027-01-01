@@ -1,7 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { PageShell } from "../components/PageShell";
 import { designIdeaCategories, type DesignIdea } from "../data/designIdeasGallery";
+
+const imageFallback = "/images/references/false-ceiling-1.png";
+const handleImageError = (event: SyntheticEvent<HTMLImageElement>) => {
+  if (event.currentTarget.src.endsWith(imageFallback)) return;
+  event.currentTarget.src = imageFallback;
+};
 
 export default function DesignIdeas() {
   const [active, setActive] = useState(0);
@@ -64,15 +70,17 @@ export default function DesignIdeas() {
                 key={design.title}
                 type="button"
                 onClick={() => setSelected(design)}
-                className="group overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="group gold-corner-reveal relative overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:border-[#C48B3B] hover:shadow-lg"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={design.image}
                     alt={design.alt}
                     loading="lazy"
+                    onError={handleImageError}
                     className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
                   />
+                  <span className="tap-to-zoom pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#C48B3B]/50 bg-[#14110F]/85 px-3 py-1.5 text-[10px] font-semibold text-[#F7F4EF]">Tap to Zoom</span>
                 </div>
                 <div className="p-4">
                   <h3 className="font-sans text-base font-bold text-[#1F1916]">{design.title}</h3>
@@ -93,7 +101,7 @@ export default function DesignIdeas() {
       </section>
       {selected && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
@@ -112,7 +120,7 @@ export default function DesignIdeas() {
               <X size={20} />
             </button>
             <div className="grid md:grid-cols-2">
-              <img src={selected.image} alt={selected.alt} className="h-full min-h-[300px] w-full object-cover" />
+              <img src={selected.image} alt={selected.alt} onError={handleImageError} className="h-full min-h-[300px] w-full object-cover" />
               <div className="p-6 md:p-10">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">{group.title}</span>
                 <h3 className="mt-3 font-sans text-3xl font-bold text-[#1F1916]">{selected.title}</h3>

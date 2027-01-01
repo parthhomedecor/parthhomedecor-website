@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Play } from "lucide-react";
+import { Facebook, Instagram, Play, Youtube } from "lucide-react";
 import interior1 from "../assets/services/interior-1.png";
 import interior2 from "../assets/services/interior-2.png";
 import interior3 from "../assets/services/interior-3.png";
@@ -8,7 +8,7 @@ import flutedPanels from "../assets/products/fluted-panels.jpg";
 import uvSheets from "../assets/products/uv-sheets.png";
 import { facebookPageUrl } from "../data/siteConfig";
 
-const instagramUrl = "https://www.instagram.com/parth__home_decor_etwah";
+const instagramUrl = "https://www.instagram.com/parthhomedecor.in/";
 
 const socialCards = [
   { image: interior1, alt: "Luxury living room project", label: "Recent site" },
@@ -65,7 +65,7 @@ export function SocialShowcaseSection() {
                 <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
                   {card.label}
                 </span>
-                <p className="mt-2 font-display text-lg text-white md:text-xl">@parth__home_decor_etwah</p>
+                <p className="mt-2 font-display text-lg text-white md:text-xl">@parthhomedecor.in</p>
               </div>
             </a>
           ))}
@@ -78,7 +78,7 @@ export function SocialShowcaseSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 rounded-full bg-espresso-deep px-7 py-4 text-xs font-bold uppercase tracking-[0.17em] text-white transition hover:-translate-y-0.5 hover:bg-espresso"
           >
-            <Instagram size={16} /> Follow on Instagram (@parth__home_decor_etwah)
+            <Instagram size={16} /> Follow on Instagram (@parthhomedecor.in)
           </a>
           <a
             href={facebookPageUrl}
@@ -87,6 +87,14 @@ export function SocialShowcaseSection() {
             className="inline-flex items-center justify-center gap-3 rounded-full border border-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.17em] text-espresso-deep transition hover:bg-gold/10"
           >
             <Facebook size={16} /> Follow on Facebook
+          </a>
+          <a
+            href="https://www.youtube.com/@parthhomedecoretawah"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 rounded-full border border-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.17em] text-espresso-deep transition hover:bg-gold/10"
+          >
+            <Youtube size={16} /> YouTube @parthhomedecoretawah
           </a>
         </div>
       </div>

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { ScrollProgress } from "./Reveal";
 
 const logoAsset = "/images/logo_new.png";
 const productColumns = [
@@ -38,7 +37,7 @@ const productColumns = [
 ] as const;
 
 const serviceLinks = [
-  { label: "60+ Design Samples Gallery", to: "/services" },
+  { label: "Explore 66 Designs", to: "/services" },
   { label: "4-Step Instant Quotation", to: "/estimate" },
   { label: "Wall & Ceiling Makeovers (1–3 Days)", to: "/services" },
   { label: "Modular Kitchen & Wardrobe Execution", to: "/services" },
@@ -123,7 +122,7 @@ export function Navbar() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.1, ease: "easeOut" }}
           style={{ top: dropdownTop }}
-          className={`fixed left-1/2 z-[60] -translate-x-1/2 rounded-sm border border-[#14110F]/10 bg-[#F7F4EF] shadow-lg ${
+          className={`fixed left-1/2 z-[55] -translate-x-1/2 rounded-sm border border-[#14110F]/10 bg-[#F7F4EF] shadow-lg ${
             name === "products"
               ? "w-[min(760px,calc(100vw-32px))]"
               : "w-[min(390px,calc(100vw-32px))]"
@@ -188,30 +187,22 @@ export function Navbar() {
 
   return (
     <header
-      className={`${
-        isHomeRoute ? "fixed inset-x-0 top-0" : "sticky top-0"
-      } z-50 w-full border-b px-0 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 w-full border-b px-0 transition-colors duration-300 ${
         lightNav
           ? "border-transparent bg-[#14110F]/10 text-white backdrop-blur-sm"
           : "border-[#14110F]/10 bg-[#F7F4EF]/95 text-[#14110F] shadow-sm backdrop-blur-md"
       }`}
     >
-      <nav className="container-luxury grid h-20 grid-cols-[auto_1fr_auto] items-center gap-3">
+      <nav className="container-luxury grid h-16 grid-cols-[auto_1fr_auto] items-center gap-3 md:h-20">
         <Link
           to="/"
           aria-label="Parth Home Decor home"
-          className={`flex shrink-0 items-center ${
-            lightNav
-              ? "rounded-lg bg-[#F7F4EF]/95 px-2.5 py-1 backdrop-blur-sm"
-              : ""
-          }`}
+          className="flex shrink-0 items-center rounded-lg bg-[#F7F4EF]/95 px-2.5 py-1 shadow-sm"
         >
           <img
             src={logoAsset}
             alt="Parth Home Decor"
-            className={`h-11 w-auto object-contain sm:h-12 ${
-              lightNav ? "brightness-0" : "grayscale"
-            }`}
+            className="h-11 w-auto object-contain sm:h-12"
           />
         </Link>
 
@@ -242,8 +233,8 @@ export function Navbar() {
             to="/#book-visit"
             className={`whitespace-nowrap border px-4 py-2.5 text-sm transition ${
               lightNav
-                ? "border-white/50 text-white hover:bg-white/10"
-                : "border-[#14110F]/20 text-[#14110F] hover:border-[#B88A44]"
+                ? "btn-gold-shimmer border-white/50 text-white hover:bg-white/10"
+                : "btn-gold-shimmer border-[#14110F]/20 text-[#14110F] hover:border-[#B88A44]"
             }`}
           >
             Book Visit
@@ -263,8 +254,6 @@ export function Navbar() {
         </button>
       </nav>
 
-      <ScrollProgress />
-
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -283,7 +272,7 @@ export function Navbar() {
                 <img
                   src={logoAsset}
                   alt="Parth Home Decor"
-                  className="h-12 w-auto object-contain grayscale"
+                  className="h-12 w-auto object-contain"
                 />
               </Link>
               <Link
@@ -364,7 +353,7 @@ export function Navbar() {
               <Link
                 to="/estimate"
                 onClick={() => setMobileOpen(false)}
-                className="mt-4 block border border-[#14110F]/20 px-4 py-3 text-center text-sm font-medium text-[#14110F]"
+                className="btn-gold-shimmer mt-4 block border border-[#14110F]/20 px-4 py-3 text-center text-sm font-medium text-[#14110F]"
               >
                 Book Visit
               </Link>

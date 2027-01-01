@@ -1,12 +1,24 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowRight, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Clock3,
+  Droplets,
+  Lightbulb,
+  PanelsTopLeft,
+  Phone,
+  Ruler,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { PageShell } from "../components/PageShell";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { services, companyInfo } from "../data/siteData";
 import { ServiceImageCarousel } from "../components/ServiceImageCarousel";
 import { DesignSamplesGallery } from "../components/DesignSamplesGallery";
 import { CommercialBulkStrip, WhyChooseGrid } from "../components/ConversionTrustSections";
+import { AmbientAccents } from "../components/AmbientAccents";
 
 const processSteps = [
   { num: "01", label: "Free Site Visit & Measurement", desc: "Understand your space" },
@@ -15,16 +27,34 @@ const processSteps = [
   { num: "04", label: "Handover & Support", desc: "Care and follow-up" },
 ];
 
+const serviceSpecs = [
+  [
+    { label: "Waterproof", icon: Droplets },
+    { label: "Termite-Proof", icon: ShieldCheck },
+    { label: "1–3 Day Fit", icon: Clock3 },
+  ],
+  [
+    { label: "Made-to-Measure", icon: Ruler },
+    { label: "Hardware Options", icon: BadgeCheck },
+    { label: "Showroom Planning", icon: PanelsTopLeft },
+  ],
+  [
+    { label: "Layered Lighting", icon: Lightbulb },
+    { label: "Warm Light Plans", icon: Sparkles },
+    { label: "Profile & COB", icon: PanelsTopLeft },
+  ],
+] as const;
+
 export default function ServicesPage() {
   useDocumentMetadata(
     "Our Services — Parth Home Decor",
-    "Interior, modular, exterior and lighting solutions — end-to-end delivery from consultation to installation.",
+    "Interior, modular and lighting solutions — end-to-end delivery from consultation to installation.",
   );
 
   return (
     <PageShell>
       {/* ═══════════ HERO ═══════════ */}
-      <section className="relative overflow-hidden bg-gradient-luxe text-ivory">
+      <section className="relative overflow-hidden bg-[#14110F] text-ivory">
         {/* decorative grid pattern overlay */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -68,8 +98,7 @@ export default function ServicesPage() {
             className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/70 md:text-lg"
           >
             From concept to commissioning — we deliver end-to-end interior,
-            modular, exterior and lighting solutions with precision and premium
-            craft.
+            modular and lighting solutions with precision and premium craft.
           </motion.p>
 
           <motion.div
@@ -90,7 +119,7 @@ export default function ServicesPage() {
             </Link>
             <Link
               to="/estimate"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C48B3B] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#1F1916] transition hover:bg-[#D8A653]"
+              className="btn-gold-shimmer inline-flex items-center gap-2 rounded-full bg-[#C48B3B] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#1F1916] transition hover:bg-[#D8A653]"
             >
               Get 4-Step Instant Quote →
             </Link>
@@ -108,7 +137,9 @@ export default function ServicesPage() {
 
       {/* ═══════════ PROCESS STEPS (Overlapping Card) ═══════════ */}
       <section className="container-luxury relative z-20 -mt-16 md:-mt-24 pb-20 md:pb-28">
-        <div className="rounded-sm bg-card px-6 py-12 shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.15)] md:px-12 md:py-16 luxury-shadow">
+        <div className="relative isolate overflow-hidden rounded-sm bg-card px-6 py-12 shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.15)] md:px-12 md:py-16 luxury-shadow">
+          <AmbientAccents />
+          <div className="relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -147,6 +178,7 @@ export default function ServicesPage() {
                 <p className="mt-1 text-xs text-muted-foreground">{step.desc}</p>
               </motion.div>
             ))}
+          </div>
           </div>
         </div>
       </section>
@@ -232,6 +264,17 @@ export default function ServicesPage() {
                       {s.desc}
                     </p>
 
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {serviceSpecs[i]?.map(({ label, icon: Icon }) => (
+                        <span
+                          key={label}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#C48B3B]/25 bg-white px-3 py-1.5 text-[10px] font-semibold text-[#5C5148] shadow-sm"
+                        >
+                          <Icon size={13} className="text-[#C48B3B]" /> {label}
+                        </span>
+                      ))}
+                    </div>
+
                     {/* service items — card-style */}
                     <div className="mt-9 grid gap-3 sm:grid-cols-2">
                       {s.items.map((it, idx) => (
@@ -244,7 +287,7 @@ export default function ServicesPage() {
                             duration: 0.4,
                             delay: 0.25 + idx * 0.07,
                           }}
-                          className="group/item flex items-start gap-3 rounded-sm border border-border/60 bg-card/60 p-4 backdrop-blur-sm transition-all duration-300 hover:border-accent/40 hover:bg-card hover:shadow-md"
+                          className="group/item flex items-start gap-3 rounded-xl border border-[#8B4F1F]/15 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C48B3B]/60 hover:shadow-[0_14px_38px_-12px_rgba(196,139,59,0.28)]"
                         >
                           <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent/10 text-xs font-bold text-accent transition-colors group-hover/item:bg-accent/20">
                             {idx + 1}

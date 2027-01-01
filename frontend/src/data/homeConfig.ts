@@ -1,4 +1,3 @@
-import shopExterior from "../assets/about/shop-exterior.png";
 import counter from "../assets/about/counter.png";
 import interior1 from "../assets/services/interior-1.png";
 import interior2 from "../assets/services/interior-2.png";
@@ -38,7 +37,7 @@ export const homeConfig = {
     exterior: [lighting3, modular3, interior3],
   },
   heroPoster: {
-    image: shopExterior,
+    image: "/images/references/false-ceiling-1.png",
     title: "Premium Interiors, Crafted for Everyday Living",
     subtitle:
       "Explore wall panels, false ceilings, modular kitchens, wardrobes and designer lighting at our Etawah showroom.",

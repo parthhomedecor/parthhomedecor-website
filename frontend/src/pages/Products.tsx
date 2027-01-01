@@ -5,6 +5,8 @@ import { ProductCard } from "../components/ProductCard";
 import { products, categoryGroups, type CategoryGroup } from "../data/siteData";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { buildWhatsAppUrl } from "../utils/whatsapp";
+import { LuxuryMarquee } from "../components/LuxuryMarquee";
+import { AmbientAccents } from "../components/AmbientAccents";
 
 const materialComparisons = [
   {
@@ -52,7 +54,7 @@ const materialSwatches = [
 export default function ProductsPage() {
   useDocumentMetadata(
     "Our Products — Parth Home Decor",
-    "Explore our complete catalogue: interior panels, modular solutions, exterior elevation and designer lighting.",
+    "Explore our complete catalogue: interior panels, modular solutions and designer lighting.",
   );
 
   const [filter, setFilter] = useState<CategoryGroup>("All");
@@ -64,13 +66,28 @@ export default function ProductsPage() {
   return (
     <PageShell>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-secondary/50">
-        <div className="container-luxury py-10 md:py-16">
+      <section className="relative isolate overflow-hidden bg-[#14110F] text-[#F7F4EF]">
+        <AmbientAccents />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(196,139,59,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(196,139,59,.55) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(196,139,59,.2), transparent 68%)" }}
+        />
+        <div className="container-luxury relative z-10 py-10 md:py-16">
           <motion.span
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="text-xs uppercase tracking-[0.3em] text-accent"
+            className="text-xs uppercase tracking-[0.3em] text-[#C48B3B]"
           >
             Our Catalogue
           </motion.span>
@@ -78,7 +95,7 @@ export default function ProductsPage() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="mt-5 max-w-4xl font-display text-4xl text-balance md:text-5xl lg:text-7xl"
+            className="mt-5 max-w-4xl font-display text-4xl text-balance text-[#F7F4EF] md:text-5xl lg:text-7xl"
           >
             Materials and pieces chosen with intention.
           </motion.h1>
@@ -86,19 +103,19 @@ export default function ProductsPage() {
             initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
-            className="mt-6 max-w-2xl text-muted-foreground"
+            className="mt-6 max-w-2xl text-[#F7F4EF]/75"
           >
             From fluted oak panels to architectural chandeliers — every product in our catalogue is
             selected for craft, longevity and aesthetic precision.
           </motion.p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Popular material shades">
-            <span className="text-xs font-semibold text-[#5C5148]">Popular showroom shades</span>
+            <span className="text-xs font-semibold text-[#F7F4EF]/75">Popular showroom shades</span>
             {materialSwatches.map((swatch) => (
-              <span key={swatch.name} className="inline-flex items-center gap-2 text-xs font-medium text-[#1F1916]">
+              <span key={swatch.name} className="inline-flex items-center gap-2 text-xs font-medium text-[#F7F4EF]">
                 <span
                   aria-label={swatch.name}
                   title={swatch.name}
-                  className="h-5 w-5 rounded-full border border-[#1F1916]/15 shadow-sm"
+                  className="h-5 w-5 rounded-full border border-white/25 shadow-sm"
                   style={{ backgroundColor: swatch.color }}
                 />
                 {swatch.name}
@@ -107,6 +124,8 @@ export default function ProductsPage() {
           </div>
         </div>
       </section>
+
+      <LuxuryMarquee variant="products" />
 
       <section className="bg-white py-12 md:py-16" aria-labelledby="panel-comparison-title">
         <div className="container-luxury">
@@ -157,7 +176,7 @@ export default function ProductsPage() {
               href={buildWhatsAppUrl("Hi Parth Home Decor, please help me choose the right material for my wall.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full bg-[#8B4F1F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
+              className="btn-gold-shimmer inline-flex items-center justify-center rounded-full bg-[#8B4F1F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
             >
               Not Sure Which Material Fits Your Wall? Ask on WhatsApp →
             </a>
@@ -230,7 +249,6 @@ export default function ProductsPage() {
                   "Aluminium Solutions",
                 ],
               },
-              { title: "Exterior Products", items: ["ACP Cladding", "HPL Front Elevation Work"] },
               {
                 title: "Lighting Collection",
                 items: [

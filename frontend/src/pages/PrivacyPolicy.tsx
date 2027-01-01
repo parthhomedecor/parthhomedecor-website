@@ -40,7 +40,7 @@ export default function PrivacyPolicy() {
         {
           title: "5. Billing, GST and future online payments",
           paragraphs: [
-            "The showroom address is Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah, Uttar Pradesh - 206001. Where GST billing is requested, the billing name, address and GST details provided for the transaction may be used to prepare tax invoices and meet statutory requirements.",
+            "The showroom address is NH-19 Service Road, Near Bharthana Chauraha, Etawah, Uttar Pradesh 206001. Where GST billing is requested, the billing name, address and GST details provided for the transaction may be used to prepare tax invoices and meet statutory requirements.",
             "If online checkout or a payment gateway such as Razorpay is enabled, the gateway will process payment details under its own terms and security controls. We do not intend to store full card, bank, UPI, or payment-gateway credentials on this website.",
             "Limited transaction references, payment status, invoice information, and customer details may be retained as reasonably necessary for order fulfilment, tax records, refunds, dispute handling, and legal compliance.",
           ],

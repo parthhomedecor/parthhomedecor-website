@@ -2,19 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { LegalDisclosure } from "./LegalDisclosure";
+import { ProjectConcierge } from "./ProjectConcierge";
 import { OPEN_LEAD_QUOTE_MODAL_EVENT } from "../lib/events";
-import { buildWhatsAppUrl } from "../utils/whatsapp";
 
 const STORAGE_KEY = "parth_lead_popup_seen";
 
 export function LeadQuoteModal() {
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    mobile: "",
-    requirement: "Wall & Ceiling Makeover",
-    city: "",
-  });
 
   const dismiss = useCallback(() => {
     window.sessionStorage.setItem(STORAGE_KEY, "true");
@@ -77,13 +71,6 @@ export function LeadQuoteModal() {
     };
   }, [dismiss, open]);
 
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const message = `Hi Parth Home Decor, I would like a free quotation.\nName: ${form.name}\nMobile: ${form.mobile}\nRequirement: ${form.requirement}\nCity: ${form.city}`;
-    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-    setOpen(false);
-  };
-
   return (
     <AnimatePresence>
       {open && (
@@ -92,10 +79,10 @@ export function LeadQuoteModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8 }}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#14110F]/75 p-3 backdrop-blur-md sm:p-5"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="lead-quote-title"
+          aria-label="Project concierge quotation form"
           onClick={(event) => {
             if (event.target === event.currentTarget) dismiss();
           }}
@@ -105,81 +92,20 @@ export function LeadQuoteModal() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.8 }}
-            className="relative w-full max-w-lg rounded-2xl border border-[#E8E3DD] bg-white p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[94dvh] w-full max-w-4xl overflow-y-auto rounded-2xl shadow-2xl"
           >
             <button
               type="button"
               aria-label="Close quotation form"
               onClick={dismiss}
-              className="absolute right-4 top-4 rounded-full border border-[#E8E3DD] p-2 text-[#1F1916] transition hover:bg-[#FAF4EC]"
+              className="absolute right-3 top-3 z-30 rounded-full border border-[#C48B3B]/50 bg-[#14110F] p-2 text-[#F7F4EF] transition hover:bg-[#8B4F1F]"
             >
               <X size={18} />
             </button>
-            <img
-              src="/images/logo_new.png"
-              alt="Parth Home Decor"
-              className="mb-3 h-16 w-16 rounded-lg bg-[#FAF4EC] object-contain p-1"
-            />
-            <h2
-              id="lead-quote-title"
-              className="mt-3 pr-10 font-display text-3xl leading-tight text-[#1F1916]"
-            >
-              Get Free Quotation on WhatsApp
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
-              Share a few details and our team will help with your requirement.
-            </p>
-            <form onSubmit={submit} data-analytics-whatsapp className="mt-6 grid gap-3 sm:grid-cols-2">
-              <input
-                autoFocus
-                required
-                value={form.name}
-                onChange={(event) => setForm({ ...form, name: event.target.value })}
-                placeholder="Name"
-                autoComplete="name"
-                className="min-w-0 rounded-xl border border-[#D9D3CD] px-4 py-3 text-sm text-[#1F1916] outline-none focus:border-[#8B4F1F]"
-              />
-              <input
-                required
-                value={form.mobile}
-                onChange={(event) => setForm({ ...form, mobile: event.target.value })}
-                placeholder="Mobile Number"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                className="min-w-0 rounded-xl border border-[#D9D3CD] px-4 py-3 text-sm text-[#1F1916] outline-none focus:border-[#8B4F1F]"
-              />
-              <select
-                value={form.requirement}
-                onChange={(event) => setForm({ ...form, requirement: event.target.value })}
-                className="min-w-0 rounded-xl border border-[#D9D3CD] bg-white px-4 py-3 text-sm text-[#1F1916] outline-none focus:border-[#8B4F1F] sm:col-span-2"
-              >
-                {[
-                  "Wall & Ceiling Makeover",
-                  "Modular Kitchen",
-                  "Modular Wardrobe",
-                  "Hardware & Designer Lighting",
-                  "Complete Home Interiors",
-                ].map((requirement) => (
-                  <option key={requirement}>{requirement}</option>
-                ))}
-              </select>
-              <input
-                required
-                value={form.city}
-                onChange={(event) => setForm({ ...form, city: event.target.value })}
-                placeholder="City"
-                autoComplete="address-level2"
-                className="min-w-0 rounded-xl border border-[#D9D3CD] px-4 py-3 text-sm text-[#1F1916] outline-none focus:border-[#8B4F1F] sm:col-span-2"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center rounded-full bg-[#8B4F1F] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#6E3D16] sm:col-span-2"
-              >
-                Get Free Quotation on WhatsApp
-              </button>
-            </form>
-            <LegalDisclosure className="mt-4 text-center" />
+            <ProjectConcierge onSubmitted={() => setOpen(false)} />
+            <div className="bg-white px-4 py-3 sm:px-6">
+              <LegalDisclosure className="text-center" />
+            </div>
           </motion.div>
         </motion.div>
       )}

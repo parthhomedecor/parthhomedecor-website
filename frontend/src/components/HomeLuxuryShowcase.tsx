@@ -56,7 +56,7 @@ export function HomeBentoGrid() {
           <div className="flex flex-wrap gap-5 text-sm">
             <Link
               to="/estimate"
-              className="inline-flex items-center gap-2 border-b border-[#B88A44] pb-1 text-[#14110F] transition hover:text-[#6E655D]"
+              className="btn-gold-shimmer inline-flex items-center gap-2 border-b border-[#B88A44] pb-1 text-[#14110F] transition hover:text-[#6E655D]"
             >
               Get 4-Step Instant Quote <ArrowRight size={15} />
             </Link>
@@ -119,6 +119,14 @@ const calculatorMaterials = [
     coverageMin: 10,
     coverageMax: 10,
     coverageLabel: "10.0 sq.ft",
+    unit: "panels",
+  },
+  {
+    id: "fluted",
+    label: "Fluted Panel",
+    coverageMin: 8.33,
+    coverageMax: 10,
+    coverageLabel: "8.33–10 sq.ft",
     unit: "panels",
   },
   {
@@ -275,7 +283,7 @@ export function WallPanelCalculator() {
           <div className="border border-white/15 bg-white/[0.04] p-6 backdrop-blur-md sm:p-8">
             <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-5">
               <p className="text-sm text-white/70">{selectedMaterial.label}</p>
-              <p className="text-xs text-white/45">Approximate</p>
+              <p className="whitespace-nowrap rounded-full border border-[#C48B3B]/35 bg-[#C48B3B]/10 px-3 py-1.5 text-xs font-medium text-[#E5C998]">Approx. Material Count</p>
             </div>
             <div className="grid grid-cols-2 gap-5 border-b border-white/15 py-6">
               <div>
@@ -302,7 +310,7 @@ export function WallPanelCalculator() {
               href={buildWhatsAppUrl(quoteMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#C48B3B] px-5 py-3 text-sm font-semibold text-[#14110F] transition hover:bg-[#B07A2E]"
+              className="btn-gold-shimmer inline-flex items-center gap-2 bg-[#C48B3B] px-5 py-3 text-sm font-semibold text-[#14110F] transition hover:bg-[#B07A2E]"
             >
               Send Exact Measurement on WhatsApp <ArrowRight size={15} />
             </a>

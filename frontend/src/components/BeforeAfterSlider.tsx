@@ -36,6 +36,8 @@ export function BeforeAfterSlider() {
       className="relative aspect-[16/9] max-h-[480px] cursor-ew-resize touch-none overflow-hidden"
     >
       <img src={afterImage} alt="After: TV unit, panels and fancy lights" className="absolute inset-0 h-full w-full object-cover" />
+      <span className="absolute left-3 top-3 z-10 rounded-full border border-[#C48B3B]/50 bg-[#14110F]/90 px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-[#F7F4EF]">BEFORE</span>
+      <span className="absolute right-3 top-3 z-10 rounded-full border border-[#C48B3B]/50 bg-[#14110F]/90 px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-[#F7F4EF]">AFTER</span>
       <div
         className="absolute inset-0 overflow-hidden"
         style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}

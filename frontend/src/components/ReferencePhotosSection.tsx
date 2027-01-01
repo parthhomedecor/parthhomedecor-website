@@ -114,22 +114,18 @@ export function ReferencePhotosSection() {
 
         <div className="mt-8 overflow-hidden rounded-lg border border-[#E8E3DD] bg-[#FAF4EC] p-4 md:p-6">
           <div className="grid gap-4 md:grid-cols-3">
-            {categoryProjects.map((project, index) => (
+            {categoryProjects.map((project) => (
               <button
                 key={project.id}
                 type="button"
                 onClick={() => openProject(project.id)}
-                className={`group relative overflow-hidden rounded-md bg-[#E8E3DD] text-left ${
-                  index === slideIndex ? "md:col-span-2 md:row-span-2" : ""
-                }`}
+                className="group relative aspect-[4/3] overflow-hidden rounded-md bg-[#E8E3DD] text-left"
               >
                 <img
                   src={project.image}
                   alt={project.alt}
                   loading="lazy"
-                  className={`w-full object-cover transition duration-700 group-hover:scale-105 ${
-                    index === slideIndex ? "aspect-[16/10] md:h-full" : "aspect-[4/3]"
-                  }`}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1F1916]/80 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5">
@@ -174,7 +170,7 @@ export function ReferencePhotosSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-[#1F1916]/55 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#1F1916]/55 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             aria-label={activeProject.title}

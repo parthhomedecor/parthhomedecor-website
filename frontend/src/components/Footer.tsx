@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
-import { Clock, Instagram, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { useState } from "react";
+import { Clock, Copy, Instagram, Mail, MapPin, Navigation, Phone, Youtube } from "lucide-react";
+import { ShowroomStatusPill } from "./ShowroomStatusPill";
+import { CopyToast } from "./CopyToast";
 
 const logoAsset = "/images/logo_new.png";
 
@@ -9,8 +12,15 @@ const directionsUrl =
   "https://www.google.com/maps/search/?api=1&query=26.7891,79.0241";
 
 export function Footer() {
+  const [copied, setCopied] = useState("");
+  const copyText = async (text: string, label: string) => {
+    await navigator.clipboard?.writeText(text);
+    setCopied(label);
+    window.setTimeout(() => setCopied(""), 2500);
+  };
   return (
-    <footer className="border-t border-[#E7E5E4] bg-white px-0 text-[#1F1916]">
+    <>
+    <footer className="border-t border-[#E7E5E4] bg-white px-0 pb-20 text-[#1F1916] md:pb-0">
       <div className="container-luxury grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1fr_1fr_260px] lg:gap-16">
         <div>
           <div className="inline-flex rounded-xl bg-[#FAF4EC] p-2">
@@ -23,23 +33,25 @@ export function Footer() {
           <ul className="mt-4 space-y-4 text-sm text-[#5C5148]">
             <li className="flex gap-3">
               <MapPin size={17} className="mt-0.5 shrink-0 text-[#8B4F1F]" />
-              <span>Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah, UP 206001</span>
+              <span>NH-19 Service Road, Near Bharthana Chauraha, Etawah, Uttar Pradesh 206001</span>
+              <button type="button" aria-label="Copy showroom address" onClick={() => copyText("NH-19 Service Road, Near Bharthana Chauraha, Etawah, Uttar Pradesh 206001", "Address")} className="shrink-0 text-[#8B4F1F]"><Copy size={15} /></button>
             </li>
             <li className="flex items-center gap-3">
               <Phone size={17} className="shrink-0 text-[#8B4F1F]" />
               <span className="whitespace-nowrap">
                 <a href="tel:+917017237170" className="hover:text-[#8B4F1F]">+91 7017237170</a>
+                <button type="button" aria-label="Copy phone number" onClick={() => copyText("+91 7017237170", "Phone")} className="ml-2 inline-flex align-middle text-[#8B4F1F]"><Copy size={15} /></button>
               </span>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex min-w-0 items-center gap-3">
               <Mail size={17} className="shrink-0 text-[#8B4F1F]" />
-              <a href="mailto:parthhomedecoretawah@gmail.com" className="whitespace-nowrap hover:text-[#8B4F1F]">
+              <a href="mailto:parthhomedecoretawah@gmail.com" className="min-w-0 break-all leading-relaxed hover:text-[#8B4F1F]">
                 parthhomedecoretawah@gmail.com
               </a>
             </li>
             <li className="flex items-center gap-3">
               <Clock size={17} className="shrink-0 text-[#8B4F1F]" />
-              <span className="whitespace-nowrap">Mon – Sun: 8:00 AM – 10:00 PM</span>
+              <span className="whitespace-nowrap"><ShowroomStatusPill compact /></span>
             </li>
           </ul>
         </div>
@@ -49,19 +61,27 @@ export function Footer() {
           <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-[#5C5148]">
             <Link to="/about" className="hover:text-[#8B4F1F]">Company Profile</Link>
             <Link to="/faqs" className="hover:text-[#8B4F1F]">FAQs</Link>
-            <Link to="/services" className="hover:text-[#8B4F1F]">60+ Design Samples</Link>
+            <Link to="/services" className="hover:text-[#8B4F1F]">Explore 66 Designs</Link>
             <Link to="/contact" className="hover:text-[#8B4F1F]">Free Consultation</Link>
             <Link to="/products" className="hover:text-[#8B4F1F]">Wall &amp; Ceiling</Link>
             <Link to="/design-ideas" className="hover:text-[#8B4F1F]">Design Ideas</Link>
           </div>
           <div className="mt-6 space-y-3">
             <a
-              href="https://www.instagram.com/parth__home_decor_etwah/"
+              href="https://www.instagram.com/parthhomedecor.in/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-[#E8DDD0] px-4 py-2.5 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
             >
-              <Instagram size={17} /> @parth__home_decor_etwah
+              <Instagram size={17} /> @parthhomedecor.in
+            </a>
+            <a
+              href="https://www.youtube.com/@parthhomedecoretawah"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8DDD0] px-4 py-2.5 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
+            >
+              <Youtube size={17} /> @parthhomedecoretawah
             </a>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Parth+Home+Decor%2C+Near+Bharthana+Chauraha%2C+Etawah%2C+Uttar+Pradesh+206001"
@@ -74,7 +94,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div>
+        <div className="lg:pr-16 lg:pb-16">
           <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Showroom Map</h4>
           <iframe
             src={mapUrl}
@@ -108,5 +128,7 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    <CopyToast visible={Boolean(copied)} label={copied} />
+    </>
   );
 }

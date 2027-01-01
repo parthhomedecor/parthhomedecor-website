@@ -66,7 +66,7 @@ function getSampleDetails(filename: string, index: number) {
     look = isWpc && isUv ? "Walnut Fluting & Marble Finish" : "Custom TV Feature Wall";
   } else if (isCeiling) {
     title = "Designer False Ceiling";
-    look = has("fluter", "slat", "wood") ? "Warm Slatted Ceiling" : "Modern Cove-Lit Ceiling";
+    look = has("fluted", "slat", "wood") ? "Warm Slatted Ceiling" : "Modern Cove-Lit Ceiling";
     size = "10 × 10 ft Ceiling Area";
   } else if (isMosaic) {
     title = "Mosaic & Tile Accent Design";
@@ -368,7 +368,7 @@ export function DesignSamplesGallery() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E8E3DD] bg-[#FAF4EC] text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+                  className="group gold-corner-reveal relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E8E3DD] bg-[#FAF4EC] text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#C48B3B]/60 hover:shadow-[0_10px_30px_-8px_rgba(196,139,59,0.28)]"
                 >
                   <button
                     type="button"
@@ -410,6 +410,7 @@ export function DesignSamplesGallery() {
                       )}
                     </span>
                   </button>
+                  <span className="tap-to-zoom pointer-events-none absolute right-3 top-12 z-10 rounded-full border border-[#C48B3B]/50 bg-[#14110F]/85 px-2.5 py-1 text-[9px] font-semibold text-[#F7F4EF]">Tap to Zoom</span>
                   <button
                     type="button"
                     aria-pressed={isShortlisted}
@@ -454,7 +455,7 @@ export function DesignSamplesGallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#1F1916]/90 p-2 pb-20 backdrop-blur-sm sm:p-5"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#1F1916]/90 p-2 pb-20 backdrop-blur-sm sm:p-5"
             role="dialog"
             aria-modal="true"
             aria-label={currentDetails.title}
@@ -619,6 +620,14 @@ export function DesignSamplesGallery() {
                     >
                       GET FREE QUOTE ON WHATSAPP →
                     </a>
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(`Hi family, take a look at this ${currentDetails.title} design from Parth Home Decor: ${typeof window !== "undefined" ? window.location.href : ""}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 flex w-full items-center justify-center rounded-xl border border-[#C48B3B] px-5 py-3 text-center text-sm font-bold text-[#8B4F1F]"
+                    >
+                      <Share2 size={16} className="mr-2" /> Share with Family
+                    </a>
                   </div>
                 </div>
               </div>
@@ -634,7 +643,7 @@ export function DesignSamplesGallery() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             aria-live="polite"
-            className="fixed bottom-20 left-1/2 z-[80] flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-full border border-[#E8DDD0] bg-white/95 px-3 py-2 shadow-2xl backdrop-blur-md sm:bottom-6 sm:gap-3 sm:px-5"
+            className="fixed bottom-20 left-1/2 z-[60] flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-full border border-[#E8DDD0] bg-white/95 px-3 py-2 shadow-2xl backdrop-blur-md sm:bottom-6 sm:gap-3 sm:px-5"
           >
             <span className="whitespace-nowrap text-xs font-bold text-[#1F1916] sm:text-sm">
               ❤️ {shortlisted.length} {shortlisted.length === 1 ? "Design" : "Designs"} Shortlisted

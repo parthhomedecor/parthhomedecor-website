@@ -1,7 +1,7 @@
 export interface ProductItem {
   name: string;
   category: string;
-  group: "Interior" | "Modular" | "Exterior" | "Lighting";
+  group: "Interior" | "Modular" | "Lighting";
   image: string;
   description: string;
   specification: string;
@@ -31,8 +31,6 @@ import laminatesImg from "../assets/products/laminates.jpg";
 import acrylicImg from "../assets/products/acrylic.jpg";
 import glassWorkImg from "../assets/products/glass-work.jpg";
 import aluminiumSolutionsImg from "../assets/products/aluminium-solutions.jpg";
-import acpCladdingImg from "../assets/products/acp-cladding.jpg";
-import hplElevationImg from "../assets/products/hpl-elevation.jpg";
 import fancyLightsImg from "../assets/products/fancy-lights.jpg";
 import chandeliersImg from "../assets/products/chandeliers.jpg";
 import ledPanelsImg from "../assets/products/led-panels.png";
@@ -46,9 +44,6 @@ import interior3 from "../assets/services/interior-3.png";
 import modular1 from "../assets/services/modular-1.png";
 import modular2 from "../assets/services/modular-2.png";
 import modular3 from "../assets/services/modular-3.png";
-import exterior1 from "../assets/services/exterior-1.png";
-import exterior2 from "../assets/services/exterior-2.png";
-import exterior3 from "../assets/services/exterior-3.png";
 import lighting1 from "../assets/services/lighting-1.png";
 import lighting2 from "../assets/services/lighting-2.png";
 import lighting3 from "../assets/services/lighting-3.png";
@@ -59,8 +54,8 @@ export const companyInfo = {
   whatsapp: "+91 7017237170",
   whatsappLink: "https://wa.me/917017237170",
   email: "parthhomedecoretawah@gmail.com",
-  address: "Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah, UP 206001",
-  instagramUrl: "https://www.instagram.com/parth__home_decor_etwah?igsh=cWZtNXFhamo1eno5",
+  address: "NH-19 Service Road, Near Bharthana Chauraha, Etawah, Uttar Pradesh 206001",
+  instagramUrl: "https://www.instagram.com/parthhomedecor.in/",
   facebookUrl: "https://www.facebook.com/Parthtradershomedecor",
   mapEmbedUrl: "https://maps.google.com/maps?q=Parth+Home+Decor+%26+Interior+Showroom+Etawah&z=17&ie=UTF8&iwloc=&output=embed",
 };
@@ -237,24 +232,6 @@ export const products: ProductItem[] = [
     specification: "Aluminium • Kitchen & wardrobe systems",
   },
 
-  // Exterior
-  {
-    name: "ACP Cladding",
-    category: "Exterior",
-    group: "Exterior",
-    image: acpCladdingImg,
-    description: "Aluminium composite cladding for facades.",
-    specification: "Aluminium composite • Facade cladding",
-  },
-  {
-    name: "HPL Front Elevation",
-    category: "Exterior",
-    group: "Exterior",
-    image: hplElevationImg,
-    description: "High-pressure laminate elevation systems.",
-    specification: "High-pressure laminate • Elevation systems",
-  },
-
   // Lighting
   {
     name: "Fancy Lights",
@@ -300,7 +277,7 @@ export const products: ProductItem[] = [
   },
 ];
 
-export const categoryGroups = ["All", "Interior", "Modular", "Exterior", "Lighting"] as const;
+export const categoryGroups = ["All", "Interior", "Modular", "Lighting"] as const;
 export type CategoryGroup = (typeof categoryGroups)[number];
 
 export const services = [
@@ -324,13 +301,6 @@ export const services = [
     images: [modular1, modular2, modular3],
   },
   {
-    eyebrow: "Exterior Solutions",
-    title: "Facades that compose the first impression.",
-    desc: "ACP elevations, HPL facades and decorative installations — engineered for weather, designed for character.",
-    items: ["ACP Elevation Work", "HPL Facades", "Exterior Decorative Installations"],
-    images: [exterior1, exterior2, exterior3],
-  },
-  {
     eyebrow: "Lighting Solutions",
     title: "Light as architecture.",
     desc: "From consultation to commissioning — we plan lighting layers that sculpt your space across day and evening modes.",
@@ -346,7 +316,6 @@ export const services = [
 export const contactServices = [
   "Interior Materials",
   "Modular Kitchen",
-  "Exterior Elevation",
   "Designer Lighting",
   "Consultation",
   "Other",
@@ -397,7 +366,7 @@ export const homeFeatures = [
   {
     iconName: "Layers",
     title: "End-to-End Solutions",
-    desc: "Materials, modular, exterior elevation and lighting under one roof.",
+    desc: "Wall materials, modular solutions and designer lighting under one roof.",
   },
   {
     iconName: "Wrench",
@@ -416,11 +385,6 @@ export const homeCategories = [
     title: "Modular Kitchens",
     count: "Custom Built",
     img: img("photo-1556909114-f6e7ad7d3136"),
-  },
-  {
-    title: "Exterior Elevation",
-    count: "ACP · HPL",
-    img: img("photo-1487958449943-2429e8be8625"),
   },
   {
     title: "Designer Lighting",

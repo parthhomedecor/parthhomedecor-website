@@ -38,13 +38,12 @@ export function HomeVideoPlayer({
           ref={videoRef}
           poster={poster}
           controls
-          autoPlay={instagram}
           muted={muted}
           loop={instagram}
           playsInline
-          preload={instagram ? "metadata" : "auto"}
+          preload="none"
           onError={() => setFailed(true)}
-          className={`h-full w-full ${instagram ? "object-contain" : "object-cover"}`}
+          className={`h-full w-full ${instagram ? "object-contain bg-[#14110F]" : "object-cover"}`}
           aria-label={title}
         >
           <source src={src} type="video/mp4" />
@@ -56,7 +55,7 @@ export function HomeVideoPlayer({
             <p className="mt-4 text-sm font-semibold text-white">{fallback}</p>
             <p className="mt-2 text-xs text-white/65">Drop the MP4 at {src}</p>
             {instagram && (
-              <a href="https://www.instagram.com/parth__home_decor_etwah/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full border border-[#C48B3B] px-4 py-2 text-xs font-semibold text-[#FAF4EC]">
+              <a href="https://www.instagram.com/parthhomedecor.in/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full border border-[#C48B3B] px-4 py-2 text-xs font-semibold text-[#FAF4EC]">
                 Open Instagram Profile
               </a>
             )}

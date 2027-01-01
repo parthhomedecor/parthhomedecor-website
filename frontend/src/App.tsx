@@ -19,6 +19,9 @@ import { MobileActionBar } from "./components/MobileActionBar";
 import { LeadQuoteModal } from "./components/LeadQuoteModal";
 import { FloatingQuickActions } from "./components/FloatingQuickActions";
 import { appendWhatsAppSource, captureWhatsAppSource } from "./utils/whatsapp";
+import { ScrollProgressBar } from "./components/ScrollProgressBar";
+import { CookieConsent } from "./components/CookieConsent";
+import { FestiveExperience } from "./components/FestiveExperience";
 
 function WhatsAppSourceCapture() {
   useEffect(() => {
@@ -139,6 +142,24 @@ export default function App() {
       <WhatsAppSourceCapture />
       <RouteAnalytics />
       <Navbar />
+      <RouteContent />
+      <Footer />
+      <MobileActionBar />
+      <LeadQuoteModal />
+      <FloatingQuickActions />
+      <ScrollProgressBar />
+      <CookieConsent />
+      <FestiveExperience />
+      <Analytics/>
+    </Router>
+  );
+}
+
+function RouteContent() {
+  const { pathname } = useLocation();
+
+  return (
+    <div className={pathname === "/" ? "" : "pt-24 md:pt-28"}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
@@ -152,11 +173,6 @@ export default function App() {
         <Route path="/design-ideas" element={<DesignIdeas />} />
         <Route path="/faqs" element={<Faqs />} />
       </Routes>
-      <Footer />
-      <MobileActionBar />
-      <LeadQuoteModal />
-      <FloatingQuickActions />
-      <Analytics/>
-    </Router>
+    </div>
   );
 }

@@ -61,8 +61,8 @@ export function LegalPage({
           <section className="mt-14 border-t border-stone-200 pt-8 text-sm leading-7 text-neutral-600">
             <h2 className="font-sans text-xl font-bold text-[#1F1916]">Showroom &amp; Grievance Officer</h2>
             <p className="mt-3">
-              Address: Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah,
-              Uttar Pradesh - 206001
+              Address: NH-19 Service Road, Near Bharthana Chauraha, Etawah,
+              Uttar Pradesh 206001
             </p>
             <p className="mt-2">
               Phone: <a href="tel:+917017237170" className="font-semibold text-[#8B4F1F]">+91 7017237170</a>

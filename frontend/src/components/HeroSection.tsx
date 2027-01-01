@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import shopExterior from "../assets/about/shop-exterior.png";
 import shopBuilding from "../assets/about/shop.jpg";
 import showroomCounter from "../assets/about/counter.png";
 import showroomDisplay from "../assets/about/Screenshot 2026-06-29 114335.png";
@@ -9,7 +8,7 @@ import interiorDisplay from "../assets/services/interior-1.png";
 
 const slides = [
   {
-    image: shopExterior,
+    image: "/images/references/false-ceiling-1.png",
     alt: "Parth Home Decor multi-storey showroom building",
   },
   {

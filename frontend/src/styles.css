@@ -7,12 +7,16 @@
 html,
 body {
   min-height: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 #root {
   min-height: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
+}
+
+#root div.fixed.bottom-20.left-3.right-3[class*="max-w-md"] {
+  z-index: 35 !important;
 }
 
 @theme inline {
@@ -58,7 +62,7 @@ body {
   --font-display: "Cormorant Garamond", "Noto Sans Devanagari", serif;
   --font-serif: "Cormorant Garamond", serif;
   --font-script: "Cormorant Garamond", serif;
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
 }
 
 :root {
@@ -234,6 +238,12 @@ body {
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
   /* Enforce minimum 44x44 px touch targets on touch devices */
   @media (pointer: coarse) {
     button,
@@ -368,5 +378,159 @@ body {
     width: 2.5rem;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0%,
+  58% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes spin-very-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hotspot-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    transform: translate(-12px, 6px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-float-slow {
+  animation: float-slow 4.5s ease-in-out infinite;
+}
+
+.animate-spin-very-slow {
+  animation: spin-very-slow 30s linear infinite;
+}
+
+.animate-toast-enter {
+  animation: toast-enter 300ms ease-out both;
+}
+
+.btn-gold-shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  position: absolute;
+  z-index: -1;
+  inset: -35% auto -35% -35%;
+  width: 24%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgb(255 246 220 / 32%), transparent);
+  animation: shimmer-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hotspot-pulse::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #c48b3b;
+  border-radius: 9999px;
+  content: "";
+  animation: hotspot-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+.gold-corner-reveal {
+  position: relative;
+}
+
+.gold-corner-reveal::after {
+  position: absolute;
+  inset: 8px;
+  content: "";
+  background:
+    linear-gradient(#c48b3b, #c48b3b) left top / 18px 1px,
+    linear-gradient(#c48b3b, #c48b3b) left top / 1px 18px,
+    linear-gradient(#c48b3b, #c48b3b) right top / 18px 1px,
+    linear-gradient(#c48b3b, #c48b3b) right top / 1px 18px,
+    linear-gradient(#c48b3b, #c48b3b) left bottom / 18px 1px,
+    linear-gradient(#c48b3b, #c48b3b) left bottom / 1px 18px,
+    linear-gradient(#c48b3b, #c48b3b) right bottom / 18px 1px,
+    linear-gradient(#c48b3b, #c48b3b) right bottom / 1px 18px;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.gold-corner-reveal:hover::after,
+.gold-corner-reveal:focus-within::after {
+  opacity: 0.9;
+}
+
+.tap-to-zoom {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.group:hover .tap-to-zoom,
+.group:focus-within .tap-to-zoom {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-spin-very-slow,
+  .animate-toast-enter,
+  .btn-gold-shimmer::after,
+  .hotspot-pulse::after {
+    animation: none !important;
+  }
+
+  .tap-to-zoom {
+    opacity: 1;
   }
 }
