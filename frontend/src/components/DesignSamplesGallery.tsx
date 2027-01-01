@@ -37,7 +37,8 @@ const categories: Array<"All" | SampleCategory> = [
 function getSampleDetails(filename: string, index: number) {
   const name = filename.toLowerCase();
   const has = (...keywords: string[]) => keywords.some((keyword) => name.includes(keyword));
-  const isCeiling = has("ceiling", "celling");
+  const isSoffit = has("soffit");
+  const isCeiling = has("ceiling", "celling") || isSoffit;
   const isTv = has("tv");
   const isMosaic = has("mosaic", "mosec", "tile");
   const isRoom = has("room");
@@ -45,8 +46,12 @@ function getSampleDetails(filename: string, index: number) {
   const isWardrobe = has("wardrobe");
   const isWpc = has("wpc");
   const isPvc = has("pvc");
+  const isFluted = has("fluted", "flute");
   const isUv = has("uv");
   const isCharcoal = has("charcoal");
+  const isPuStone = has("pu-stone", "pu stone", "moon", "rock");
+  const isWallpaper = has("wallpaper", "mural");
+  const isLighting = has("light", "led", "cob", "jhoomar");
 
   let title = "Parth Home Decor Design";
   let look = "Warm Contemporary";
@@ -75,13 +80,19 @@ function getSampleDetails(filename: string, index: number) {
     title = "Modular Wardrobe Design";
     look = "Tailored Storage Finish";
     size = "7 ft Standard Wardrobe Height";
+  } else if (isPuStone) {
+    title = "PU Stone Feature Wall";
+    look = "Textured Stone Finish";
+  } else if (isWallpaper) {
+    title = "Wallpaper Accent Design";
+    look = "Decorative Wallcovering";
   } else if (isRoom) {
     title = "Full Room Interior";
     look = "Warm Contemporary Room";
     size = has("room sample-1")
       ? "12 × 12 ft Bedroom / Master Room"
       : "14 × 12 ft Living Room";
-  } else if (isWpc || isPvc || isCharcoal || isUv || has("wall")) {
+  } else if (isWpc || isPvc || isFluted || isCharcoal || isUv || has("wall")) {
     title = isWpc
       ? "WPC Fluted Wall Panel Design"
       : isPvc
@@ -90,32 +101,62 @@ function getSampleDetails(filename: string, index: number) {
           ? "UV Marble Feature Wall"
           : isCharcoal
             ? "Charcoal Accent Wall"
-            : "Wall Panel Feature Design";
+            : isFluted
+              ? "Fluted Panel Feature Wall"
+              : "Wall Panel Feature Design";
     look = isWpc ? "Fluted Wood Accent" : isUv ? "Marble & Gold Finish" : "Textured Accent Wall";
   }
 
   const materials: string[] = [];
   if (isCeiling) {
-    materials.push(isPvc ? '10" Heavy PVC Ceiling Panels' : "Gypsum / PVC Ceiling Finish");
-    materials.push("Cove & COB Spotlight Cutouts", "Warm LED Profile Lighting");
+    if (isSoffit) {
+      materials.push('PVC soffit: 10" & 12" × 10 ft, 5–8 mm; fluted balcony and ceiling cladding.');
+    } else {
+      materials.push('PVC panels: 10" & 12" × 10 ft, 5–10 mm; Standard, Super Heavy, Golden Line, Matte and Wooden finishes.');
+      materials.push('WPC louvers: 6" & 6.5" × 9.5 ft; 17 / 23 / 24 mm profiles.');
+    }
+    materials.push("Cove & COB spotlight cutouts", "Warm 3000K LED profile lighting");
   } else if (isMosaic) {
-    materials.push("Glass Mosaic / PVC Accent Tiles", "Golden Trim & U/L Patti Edging");
-    materials.push("Easy-Care Surface Finish");
+    materials.push('Glass mosaic / acrylic mirror tiles: 12" × 12" (300 × 300 mm).');
+    materials.push("Self-adhesive Gold, Silver and Rose-Gold finishes; Golden T/U/L Patti edging.");
   } else if (isKitchen) {
-    materials.push("HDHMR Cabinet Shutters", "Choice of Matte or Gloss Finish");
-    materials.push("Practical Storage & Soft-Close Options");
+    materials.push("16.75 mm / 18 mm HDHMR & BWP board options.");
+    materials.push("Acrylic or Matte Laminate finishes; Fluted Glass and Soft-Close Hardware options.");
   } else if (isWardrobe) {
-    materials.push("Custom-Sized Wardrobe Panels", "Hinged or Sliding Shutter Options");
-    materials.push("Internal Storage & Dressing Add-ons");
+    materials.push("16.75 mm / 18 mm HDHMR & BWP board options.");
+    materials.push("Acrylic or Matte Laminate finishes; Fluted Glass and Soft-Close Hardware options.");
   } else if (isRoom) {
-    materials.push("Coordinated Wall & Ceiling Finishes", "WPC / PVC Panel Options");
-    materials.push("Warm LED Lighting Details", "Made-to-Measure Room Styling");
+    materials.push('PVC: 10" / 12" × 10 ft (5–10 mm); Fluted: 10" / 12" × 10 ft (10–16 mm).');
+    materials.push('WPC: 6" / 6.5" × 9.5 ft (17 / 23 / 24 mm); Pencil, Dual-Tone, Walnut and Teak options.');
+    materials.push("UV sheet: 4 × 8 ft (3–4 mm); UV roll: 4 × 10 ft (1.8–3 mm).");
+    materials.push('Charcoal: 5" / 5.5" profiles and 8×2 / 8×4 ft sheets; PU Stone and Warm 3000K lighting options.');
   } else {
-    if (isWpc) materials.push('6" 23mm WPC Louvers');
-    if (isUv) materials.push("8×4 ft High-Gloss UV Marble Sheet");
-    if (isCharcoal) materials.push("Charcoal / Fluted Accent Panels");
-    if (isPvc) materials.push('10" Heavy PVC Wall Panels');
-    if (isTv) materials.push("Warm 3000K LED Profile Strip");
+    if (isWpc) {
+      materials.push('WPC louvers: 6" & 6.5" × 9.5 ft; 17 / 23 / 24 mm. Pencil, Dual-Tone, Walnut and Teak options.');
+    }
+    if (isUv) {
+      materials.push("UV sheet: 4 × 8 ft (32 sq.ft), 3–4 mm; UV roll: 4 × 10 ft (40 sq.ft), 1.8–3 mm.");
+    }
+    if (isCharcoal) {
+      materials.push('Charcoal: 5" & 5.5" × 8 / 9.5 ft, 10–12 mm; 8×2 ft / 8×4 ft sheets.');
+      materials.push("Solid Charcoal, Matte, Metallic and Wood Rib finishes.");
+    }
+    if (isPvc) {
+      materials.push('PVC panels: 10" & 12" × 10 ft, 5–10 mm; Standard, Super Heavy, Hotstamp Golden Line, Matte and Wooden finishes.');
+    }
+    if (isFluted) {
+      materials.push('Fluted panels: 10" & 12" × 10 ft, 10–16 mm; 5-Line, 7-Line, Golden Line, Black Line, Matte and Wood textures.');
+    }
+    if (isPuStone) {
+      materials.push("PU Stone: 2 × 4 ft (8 sq.ft); 20–50 mm 3D Rock / Moon Stone or 5 mm flexible panels.");
+    }
+    if (isWallpaper) {
+      materials.push('Wallpaper: 21" × 10 m (~57 sq.ft / roll), Non-Woven, washable Vinyl or custom 3D mural.');
+    }
+    if (isLighting) {
+      materials.push("Warm 3000K / Neutral / Cool LED profiles, COB spotlights and decorative lights; All-India dispatch.");
+    }
+    if (isTv) materials.push("Warm 3000K LED profile strip");
     if (isPvc || isWpc) materials.push("Waterproof & Termite-Resistant Finish");
     if (materials.length === 0) materials.push("Custom Wall Panel Finish", "Coordinated Trim & Edging");
   }
@@ -531,7 +572,7 @@ export function DesignSamplesGallery() {
                     <div className="mt-5 grid grid-cols-3 gap-2">
                       {[
                         { icon: Ruler, label: "Custom-Sized Fit" },
-                        { icon: ShieldCheck, label: "Waterproof & Termite-Proof" },
+                        { icon: ShieldCheck, label: "Material Specs Listed" },
                         { icon: Clock3, label: "1–3 Day Installation" },
                       ].map(({ icon: Icon, label }) => (
                         <div key={label} className="flex flex-col items-center gap-2 rounded-xl border border-[#E8DDD0] bg-white p-3 text-center">
@@ -553,7 +594,7 @@ export function DesignSamplesGallery() {
                           <dd className="mt-0.5 text-[#5C5148]">{currentDetails.size}</dd>
                         </div>
                         <div>
-                          <dt className="font-semibold text-[#8B4F1F]">Key Materials Used</dt>
+                          <dt className="font-semibold text-[#8B4F1F]">Material Specs &amp; Options</dt>
                           <ul className="mt-1 space-y-1.5">
                             {currentDetails.materials.map((material) => (
                               <li key={material} className="flex items-start gap-2 text-[#5C5148]">

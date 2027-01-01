@@ -23,6 +23,8 @@ const info = [
   },
 ];
 
+const directionsUrl = "https://www.google.com/maps/search/?api=1&query=26.7891,79.0241";
+
 export default function ContactPage() {
   useDocumentMetadata(
     "Contact — Parth Home Decor",
@@ -76,7 +78,7 @@ export default function ContactPage() {
 
       {/* Info cards */}
       <section className="container-luxury">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {info.map((it, i) => (
             <motion.div
               key={it.label}
@@ -84,14 +86,14 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group rounded-sm border border-border bg-card p-7 transition-all hover:border-accent hover:luxury-shadow"
+              className="group min-w-0 rounded-sm border border-border bg-card p-5 transition-all hover:border-accent hover:luxury-shadow sm:p-5 lg:p-4 xl:p-6"
             >
               <it.icon className="text-accent" size={22} strokeWidth={1.5} />
               <div className="mt-5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
                 {it.label}
               </div>
               <div
-                className={`mt-2 text-sm ${it.label === "Email" ? "break-normal whitespace-nowrap" : "break-words"}`}
+                className={`mt-2 min-w-0 ${it.label === "Email" ? "text-[13px] whitespace-nowrap sm:text-sm lg:text-[13px] xl:text-sm" : "text-sm break-words"}`}
               >
                 <a
                   href={it.href}
@@ -204,7 +206,7 @@ export default function ContactPage() {
             />
           </div>
           <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`}
+            href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full border border-[#8B4F1F] px-5 py-3 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"

@@ -9,9 +9,9 @@ const productColumns = [
   {
     title: "Wall Panels",
     links: [
-      '10" PVC Wall Panels',
-      '6" WPC Louvers (23mm/17mm)',
-      '5.5" Charcoal Panels',
+      '10" & 12" PVC Wall Panels',
+      '6" & 6.5" WPC Louvers (17 / 23 / 24 mm)',
+      '5" & 5.5" Charcoal Panels',
       "Fluted Panels",
       "PU Stone",
     ],
@@ -38,7 +38,7 @@ const productColumns = [
 ] as const;
 
 const serviceLinks = [
-  { label: "60+ Design Samples Gallery", to: "/services", isNew: true },
+  { label: "60+ Design Samples Gallery", to: "/services" },
   { label: "4-Step Instant Quotation", to: "/estimate" },
   { label: "Wall & Ceiling Makeovers (1–3 Days)", to: "/services" },
   { label: "Modular Kitchen & Wardrobe Execution", to: "/services" },
@@ -58,9 +58,11 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownName | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<DropdownName | null>(null);
-  const [dropdownTop, setDropdownTop] = useState(64);
+  const [dropdownTop, setDropdownTop] = useState(80);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const isHomeRoute = location.pathname === "/";
+  const lightNav = isHomeRoute && !scrolled;
 
   useEffect(() => {
     setMobileOpen(false);
@@ -89,7 +91,9 @@ export function Navbar() {
 
   const directLinkClass = (active: boolean) =>
     `relative whitespace-nowrap px-1 py-2 text-sm font-medium transition-colors lg:text-[15px] ${
-      active ? "text-[#8B4F1F]" : "text-[#1F1916] hover:text-[#8B4F1F]"
+      active
+        ? lightNav ? "text-[#E5C998]" : "text-[#9A743B]"
+        : lightNav ? "text-white/85 hover:text-white" : "text-[#14110F] hover:text-[#6E655D]"
     }`;
 
   const renderDropdown = (name: DropdownName, label: string, active: boolean) => (
@@ -119,7 +123,7 @@ export function Navbar() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.1, ease: "easeOut" }}
           style={{ top: dropdownTop }}
-          className={`fixed left-1/2 z-[60] -translate-x-1/2 rounded-2xl border border-[#E8DDD0] bg-[#FFFFFF] shadow-2xl ${
+          className={`fixed left-1/2 z-[60] -translate-x-1/2 rounded-sm border border-[#14110F]/10 bg-[#F7F4EF] shadow-lg ${
             name === "products"
               ? "w-[min(760px,calc(100vw-32px))]"
               : "w-[min(390px,calc(100vw-32px))]"
@@ -130,7 +134,7 @@ export function Navbar() {
                 <div className="grid gap-5 p-5 sm:grid-cols-3 sm:p-6">
                   {productColumns.map((column) => (
                     <div key={column.title}>
-                      <h3 className="mb-3 border-b border-[#E8DDD0] pb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#8B4F1F]">
+                      <h3 className="mb-3 border-b border-[#14110F]/10 pb-2 text-xs font-medium uppercase tracking-[0.14em] text-[#6E655D]">
                         {column.title}
                       </h3>
                       <ul className="space-y-1">
@@ -140,7 +144,7 @@ export function Navbar() {
                               role="menuitem"
                               to="/products"
                               onClick={() => setActiveDropdown(null)}
-                              className="block rounded-lg px-2 py-2 text-sm leading-snug text-[#1F1916] transition hover:bg-[#FAF4EC] hover:text-[#8B4F1F]"
+                              className="block px-2 py-2 text-sm leading-snug text-[#14110F] transition hover:bg-white hover:text-[#6E655D]"
                             >
                               {item}
                             </Link>
@@ -153,7 +157,7 @@ export function Navbar() {
                 <Link
                   to="/products"
                   onClick={() => setActiveDropdown(null)}
-                  className="flex items-center justify-between rounded-b-2xl border-t border-[#E8DDD0] bg-[#FAF4EC] px-6 py-4 text-sm font-bold text-[#8B4F1F] transition hover:bg-[#F1E5D6]"
+                  className="flex items-center justify-between border-t border-[#14110F]/10 px-6 py-4 text-sm font-medium text-[#14110F] transition hover:bg-white"
                 >
                   View All 26+ Products <span aria-hidden="true">→</span>
                 </Link>
@@ -166,14 +170,9 @@ export function Navbar() {
                       role="menuitem"
                       to={item.to}
                       onClick={() => setActiveDropdown(null)}
-                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-3 text-sm font-medium text-[#1F1916] transition hover:bg-[#FAF4EC] hover:text-[#8B4F1F]"
+                      className="flex items-center justify-between gap-3 px-3 py-3 text-sm font-medium text-[#14110F] transition hover:bg-white hover:text-[#6E655D]"
                     >
                       {item.label}
-                      {"isNew" in item && item.isNew && (
-                        <span className="animate-pulse rounded-full bg-[#C48B3B] px-2 py-0.5 text-xs font-extrabold tracking-wide text-[#1F1916]">
-                          NEW
-                        </span>
-                      )}
                     </Link>
                   </li>
                 ))}
@@ -189,55 +188,76 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-[#E8DDD0] px-0 transition-colors duration-200 ${
-        scrolled ? "bg-white/95 shadow-sm backdrop-blur-md" : "bg-white"
+      className={`${
+        isHomeRoute ? "fixed inset-x-0 top-0" : "sticky top-0"
+      } z-50 w-full border-b px-0 transition-colors duration-300 ${
+        lightNav
+          ? "border-transparent bg-[#14110F]/10 text-white backdrop-blur-sm"
+          : "border-[#14110F]/10 bg-[#F7F4EF]/95 text-[#14110F] shadow-sm backdrop-blur-md"
       }`}
     >
-      <nav className="container-luxury flex h-16 items-center justify-between gap-3">
-        <Link to="/" aria-label="Parth Home Decor home" className="flex shrink-0 items-center">
-          <img src={logoAsset} alt="Parth Home Decor" className="h-12 w-auto object-contain lg:h-16" />
+      <nav className="container-luxury grid h-20 grid-cols-[auto_1fr_auto] items-center gap-3">
+        <Link
+          to="/"
+          aria-label="Parth Home Decor home"
+          className={`flex shrink-0 items-center ${
+            lightNav
+              ? "rounded-lg bg-[#F7F4EF]/95 px-2.5 py-1 backdrop-blur-sm"
+              : ""
+          }`}
+        >
+          <img
+            src={logoAsset}
+            alt="Parth Home Decor"
+            className={`h-11 w-auto object-contain sm:h-12 ${
+              lightNav ? "brightness-0" : "grayscale"
+            }`}
+          />
         </Link>
 
-        <div className="hidden items-center gap-3 md:flex xl:gap-5">
-          {directLinks.slice(0, 1).map((link) => (
-            <Link key={link.to} to={link.to} className={directLinkClass(isActive(link.to))}>
-              {link.label}
-              {isActive(link.to) && <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#8B4F1F]" />}
-            </Link>
-          ))}
+        <div className="hidden items-center justify-center gap-4 lg:flex xl:gap-6">
+          <Link to="/" className={directLinkClass(isActive("/"))}>Home</Link>
           {renderDropdown("products", "Products", isActive("/products"))}
           {renderDropdown("services", "Services", isActive("/services"))}
-          {directLinks.slice(1).map((link) => (
-            <Link key={link.to} to={link.to} className={directLinkClass(isActive(link.to))}>
-              {link.label}
-              {isActive(link.to) && <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#8B4F1F]" />}
-            </Link>
-          ))}
           <Link
             to="/estimate"
-            className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition lg:text-sm ${
-              isActive("/estimate")
-                ? "bg-[#6E3D16] text-white"
-                : "bg-[#8B4F1F] text-white hover:bg-[#6E3D16]"
-            }`}
+            className={directLinkClass(isActive("/estimate"))}
           >
-            Get Instant Quote
+            Estimate
           </Link>
+          <Link to="/about" className={directLinkClass(isActive("/about"))}>About</Link>
+          <Link to="/contact" className={directLinkClass(isActive("/contact"))}>Contact</Link>
         </div>
 
-        <a
-          href="tel:+917017237170"
-          className="hidden whitespace-nowrap rounded-full border border-[#E8DDD0] bg-[#FAF4EC] px-3 py-2 text-xs font-semibold leading-tight text-[#1F1916] transition hover:border-[#C48B3B] lg:inline-flex xl:px-4 xl:text-xs"
-        >
-          Free Consultation <span className="mx-1 text-[#C48B3B]">•</span> +91 7017237170
-        </a>
+        <div className="hidden items-center justify-end gap-5 lg:flex">
+          <a
+            href="tel:+917017237170"
+            className={`whitespace-nowrap text-sm transition ${
+              lightNav ? "text-white/85 hover:text-white" : "text-[#14110F] hover:text-[#6E655D]"
+            }`}
+          >
+            +91 7017237170
+          </a>
+          <Link
+            to="/#book-visit"
+            className={`whitespace-nowrap border px-4 py-2.5 text-sm transition ${
+              lightNav
+                ? "border-white/50 text-white hover:bg-white/10"
+                : "border-[#14110F]/20 text-[#14110F] hover:border-[#B88A44]"
+            }`}
+          >
+            Book Visit
+          </Link>
+        </div>
 
         <button
           type="button"
           aria-label={mobileOpen ? "Close menu" : "Toggle menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((value) => !value)}
-          className="rounded-md border border-[#E8DDD0] p-2.5 text-[#1F1916] md:hidden"
+          className={`ml-auto border p-2.5 lg:hidden ${
+            lightNav ? "border-white/40 text-white" : "border-[#14110F]/15 text-[#14110F]"
+          }`}
         >
           {mobileOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -251,31 +271,35 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-[#E8DDD0] bg-white md:hidden"
+            className="overflow-hidden border-t border-[#14110F]/10 bg-[#F7F4EF] lg:hidden"
           >
-            <div className="container-luxury max-h-[calc(100dvh-4rem)] overflow-y-auto py-4">
+            <div className="container-luxury max-h-[calc(100dvh-5rem)] overflow-y-auto py-4">
               <Link
                 to="/"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Parth Home Decor home"
-                className="mb-3 inline-flex items-center rounded-lg bg-[#FAF4EC] p-2"
+                className="mb-3 inline-flex items-center border border-[#14110F]/10 bg-white p-2"
               >
-                <img src={logoAsset} alt="Parth Home Decor" className="h-12 w-auto object-contain" />
+                <img
+                  src={logoAsset}
+                  alt="Parth Home Decor"
+                  className="h-12 w-auto object-contain grayscale"
+                />
               </Link>
               <Link
                 to="/"
                 onClick={() => setMobileOpen(false)}
-                className="block border-b border-[#E8DDD0] py-3 text-sm font-medium text-[#1F1916]"
+                className="block border-b border-[#14110F]/10 py-3 text-sm font-medium text-[#14110F]"
               >
                 Home
               </Link>
               {(["products", "services"] as const).map((name) => (
-                <div key={name} className="border-b border-[#E8DDD0]">
+                <div key={name} className="border-b border-[#14110F]/10">
                   <button
                     type="button"
                     aria-expanded={mobileAccordion === name}
                     onClick={() => toggleMobileAccordion(name)}
-                    className="flex w-full items-center justify-between py-3 text-left text-sm font-semibold text-[#1F1916]"
+                    className="flex w-full items-center justify-between py-3 text-left text-sm font-semibold text-[#14110F]"
                   >
                     {name === "products" ? "Products" : "Services"}
                     <ChevronDown size={16} className={`transition-transform ${mobileAccordion === name ? "rotate-180" : ""}`} />
@@ -295,7 +319,7 @@ export function Navbar() {
                                 key={item}
                                 to="/products"
                                 onClick={() => setMobileOpen(false)}
-                                className="rounded-lg px-3 py-2 text-xs text-[#5C5148] hover:bg-[#FAF4EC]"
+                                className="px-3 py-2 text-xs text-[#6E655D] hover:bg-white"
                               >
                                 {item}
                               </Link>
@@ -308,7 +332,7 @@ export function Navbar() {
                                 key={item.label}
                                 to={item.to}
                                 onClick={() => setMobileOpen(false)}
-                                className="block rounded-lg px-3 py-2 text-xs text-[#5C5148] hover:bg-[#FAF4EC]"
+                                className="block px-3 py-2 text-xs text-[#6E655D] hover:bg-white"
                               >
                                 {item.label}
                               </Link>
@@ -325,23 +349,30 @@ export function Navbar() {
                   key={link.to}
                   to={link.to}
                   onClick={() => setMobileOpen(false)}
-                  className="block border-b border-[#E8DDD0] py-3 text-sm font-medium text-[#1F1916]"
+                  className="block border-b border-[#14110F]/10 py-3 text-sm font-medium text-[#14110F]"
                 >
                   {link.label}
                 </Link>
               ))}
               <Link
+                to="/#book-visit"
+                onClick={() => setMobileOpen(false)}
+                className="block border-b border-[#14110F]/10 py-3 text-sm font-medium text-[#14110F]"
+              >
+                Estimate
+              </Link>
+              <Link
                 to="/estimate"
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 block rounded-lg bg-[#8B4F1F] px-4 py-3 text-center text-sm font-bold text-white"
+                className="mt-4 block border border-[#14110F]/20 px-4 py-3 text-center text-sm font-medium text-[#14110F]"
               >
-                Get Instant Quote
+                Book Visit
               </Link>
               <a
                 href="tel:+917017237170"
-                className="mt-3 block rounded-lg bg-[#FAF4EC] px-4 py-3 text-center text-sm font-semibold text-[#1F1916]"
+                className="mt-3 block px-4 py-2 text-center text-sm text-[#6E655D]"
               >
-                Free Consultation • +91 7017237170
+                +91 7017237170
               </a>
             </div>
           </motion.div>

@@ -31,7 +31,7 @@ export function HomeVideoPlayer({
 
   return (
     <div
-      className={`relative ${aspectClassName} overflow-hidden rounded-2xl border border-[#E8DDD0] bg-[#1F1916]`}
+      className={`relative ${aspectClassName} overflow-hidden border border-[#14110F]/10 bg-[#14110F]`}
     >
       {!failed ? (
         <video
@@ -50,9 +50,9 @@ export function HomeVideoPlayer({
           <source src={src} type="video/mp4" />
         </video>
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-[#1F1916] px-6 text-center">
+        <div className="flex h-full w-full items-center justify-center bg-[#14110F] px-6 text-center">
           <div>
-            <Video size={34} className="mx-auto text-[#C48B3B]" />
+            <Video size={34} className="mx-auto text-[#B88A44]" />
             <p className="mt-4 text-sm font-semibold text-white">{fallback}</p>
             <p className="mt-2 text-xs text-white/65">Drop the MP4 at {src}</p>
             {instagram && (
@@ -69,7 +69,7 @@ export function HomeVideoPlayer({
           onClick={toggleSound}
           aria-pressed={!muted}
           aria-label={muted ? "Tap for Sound" : "Mute"}
-          className="absolute right-3 top-3 z-20 inline-flex items-center gap-2 rounded-full bg-[#1F1916]/90 px-4 py-2 text-xs font-bold text-[#FAF4EC] shadow-lg"
+          className="absolute right-3 top-3 z-20 inline-flex items-center gap-2 rounded-full bg-[#14110F]/90 px-4 py-2 text-xs font-bold text-[#F7F4EF] shadow-lg"
         >
           {muted ? "Tap for Sound" : "Mute"}
         </button>

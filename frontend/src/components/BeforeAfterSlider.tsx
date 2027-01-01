@@ -33,7 +33,7 @@ export function BeforeAfterSlider() {
         if (event.key === "ArrowLeft") setPosition((value) => Math.max(0, value - 2));
         if (event.key === "ArrowRight") setPosition((value) => Math.min(100, value + 2));
       }}
-      className="relative aspect-[16/9] cursor-ew-resize touch-none overflow-hidden rounded-2xl shadow-xl"
+      className="relative aspect-[16/9] max-h-[480px] cursor-ew-resize touch-none overflow-hidden"
     >
       <img src={afterImage} alt="After: TV unit, panels and fancy lights" className="absolute inset-0 h-full w-full object-cover" />
       <div
@@ -42,19 +42,13 @@ export function BeforeAfterSlider() {
       >
         <img src={beforeImage} alt="Before: plain bare wall" className="h-full w-full object-cover" />
       </div>
-      <div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${position}%` }} />
+      <div className="absolute inset-y-0 w-px bg-white/90" style={{ left: `${position}%` }} />
       <div
-        className="absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#8B4F1F] text-sm font-bold text-white shadow-lg"
+        className="absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#14110F] text-sm font-medium text-white"
         style={{ left: `${position}%` }}
       >
         &lt;&gt;
       </div>
-      <span className="absolute left-3 top-3 rounded-full bg-[#1F1916]/85 px-3 py-1.5 text-xs font-bold tracking-wider text-white">
-        BEFORE • Plain Bare Wall
-      </span>
-      <span className="absolute bottom-3 right-3 rounded-full bg-[#8B4F1F]/90 px-3 py-1.5 text-xs font-bold tracking-wider text-white">
-        AFTER • TV Unit + Panels + Fancy Lights
-      </span>
     </div>
   );
 }

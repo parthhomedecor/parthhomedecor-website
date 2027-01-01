@@ -70,6 +70,7 @@ export default function AboutPage() {
         <img
           src={counterImg}
           alt="Parth Home Decor showroom interior"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/50 to-charcoal/85" />

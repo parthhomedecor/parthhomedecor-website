@@ -47,7 +47,7 @@ const ranges: Record<TabId, Array<{
       subtitle: "Starting Range",
       description: "A neat, durable refresh for everyday spaces.",
       bullets: [
-        '10" Heavy PVC Wall/Ceiling Panels',
+        '10" / 12" PVC Wall/Ceiling Panels',
         "Golden Tape / Trim Finish",
         "Fast 1–2 Day Installation",
       ],
@@ -58,7 +58,7 @@ const ranges: Record<TabId, Array<{
       subtitle: "Most Popular • Medium Range",
       description: "A layered feature wall with warm accent lighting.",
       bullets: [
-        '6" WPC Louvers (17mm/23mm) + UV Marble Sheet',
+        '6" / 6.5" WPC Louvers (17 / 23 / 24 mm) + UV Marble Sheet / Roll',
         "Warm LED Profile Lighting",
         "Waterproof & Termite-Proof",
       ],

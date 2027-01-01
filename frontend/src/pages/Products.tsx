@@ -8,18 +8,18 @@ import { buildWhatsAppUrl } from "../utils/whatsapp";
 
 const materialComparisons = [
   {
-    material: '10" Heavy PVC Panels',
+    material: "PVC Panels",
     waterproof: "100% Yes",
     termiteProof: "Yes",
-    size: '10" × 10 ft',
+    size: '10" & 12" × 10 ft (5–10 mm)',
     bestFor: "Full Rooms & False Ceilings",
     budget: "Value Starter (₹)",
   },
   {
-    material: '6" WPC Louvers',
+    material: "WPC Louvers",
     waterproof: "100% Yes",
     termiteProof: "Yes",
-    size: '6" × 9.5 ft (17mm / 23mm)',
+    size: '6" & 6.5" × 9.5 ft (17 / 23 / 24 mm)',
     bestFor: "TV Units & Feature Walls",
     budget: "Classic Mid-Range (₹₹)",
   },
@@ -27,7 +27,7 @@ const materialComparisons = [
     material: "High-Gloss UV Marble Sheet & Rolls",
     waterproof: "100% Yes",
     termiteProof: "Yes",
-    size: "8 × 4 ft Sheet / Flexible Roll (All-India Shipping)",
+    size: "4 × 8 ft Sheet (32 sq.ft, 3–4 mm) / 4 × 10 ft Roll (40 sq.ft, 1.8–3 mm)",
     bestFor: "Living Rooms, Lobbies & Backdrops",
     budget: "Classic Mid-Range (₹₹)",
   },
@@ -35,7 +35,7 @@ const materialComparisons = [
     material: "Charcoal & Fluted Panels",
     waterproof: "100% Yes",
     termiteProof: "Yes",
-    size: '5.5" × 9.5 ft Designer Ribs',
+    size: 'Charcoal: 5" / 5.5" × 8 / 9.5 ft, 8 × 2 / 8 × 4 ft sheets (10–12 mm); Fluted: 10" / 12" × 10 ft (10–16 mm)',
     bestFor: "Bedrooms, Offices & Luxury Accents",
     budget: "Grand Designer (₹₹₹)",
   },
@@ -146,7 +146,7 @@ export default function ProductsPage() {
                     <td className="px-5 py-4 text-[#5C5148]">{material.termiteProof}</td>
                     <td className="px-5 py-4 text-[#5C5148]">{material.size}</td>
                     <td className="px-5 py-4 text-[#5C5148]">{material.bestFor}</td>
-                    <td className="px-5 py-4 font-semibold text-[#8B4F1F]">{material.budget}</td>
+                    <td className="whitespace-nowrap px-5 py-4 font-semibold text-[#8B4F1F]">{material.budget}</td>
                   </tr>
                 ))}
               </tbody>

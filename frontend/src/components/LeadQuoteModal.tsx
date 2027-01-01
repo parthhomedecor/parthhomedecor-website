@@ -25,10 +25,11 @@ export function LeadQuoteModal() {
     if (window.sessionStorage.getItem(STORAGE_KEY) === "true") return;
 
     let triggered = false;
+    let timer: number;
     const showWelcome = () => {
       if (triggered || window.sessionStorage.getItem(STORAGE_KEY) === "true") return;
       triggered = true;
-      window.sessionStorage.setItem(STORAGE_KEY, "true");
+      window.clearTimeout(timer);
       setOpen(true);
     };
     const onScroll = () => {
@@ -39,8 +40,9 @@ export function LeadQuoteModal() {
       }
     };
 
-    const timer = window.setTimeout(showWelcome, 10_000);
+    timer = window.setTimeout(showWelcome, 10_000);
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
@@ -48,8 +50,11 @@ export function LeadQuoteModal() {
   }, []);
 
   useEffect(() => {
+    if (open) window.sessionStorage.setItem(STORAGE_KEY, "true");
+  }, [open]);
+
+  useEffect(() => {
     const openFromOffer = () => {
-      window.sessionStorage.setItem(STORAGE_KEY, "true");
       setOpen(true);
     };
     window.addEventListener(OPEN_LEAD_QUOTE_MODAL_EVENT, openFromOffer);
@@ -75,7 +80,6 @@ export function LeadQuoteModal() {
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const message = `Hi Parth Home Decor, I would like a free quotation.\nName: ${form.name}\nMobile: ${form.mobile}\nRequirement: ${form.requirement}\nCity: ${form.city}`;
-    window.sessionStorage.setItem(STORAGE_KEY, "true");
     window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
     setOpen(false);
   };

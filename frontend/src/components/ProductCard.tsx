@@ -28,9 +28,9 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         />
       </div>
       <h3 className="mt-4 font-sans text-base font-bold text-[#1F1916]">{product.name}</h3>
-      <span className="mt-2 rounded-full border border-[#E8DDD0] bg-[#FAF4EC] px-3 py-1 text-xs font-semibold leading-snug text-[#8B4F1F]">
+      <p className="mt-2 max-w-full text-xs font-semibold leading-relaxed text-[#8B4F1F]">
         {product.specification}
-      </span>
+      </p>
       <p className="mt-2 text-xs leading-relaxed text-[#5C5148]">{product.description}</p>
       <a
         href={catalogWhatsAppLink(product.name)}

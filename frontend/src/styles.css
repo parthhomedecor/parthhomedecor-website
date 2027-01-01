@@ -55,9 +55,9 @@ body {
   --color-espresso-deep: var(--espresso-deep);
   --color-espresso-soft: var(--espresso-soft);
 
-  --font-display: "Playfair Display", "Noto Sans Devanagari", serif;
-  --font-serif: "Playfair Display", serif;
-  --font-script: "Playfair Display", serif;
+  --font-display: "Cormorant Garamond", "Noto Sans Devanagari", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Cormorant Garamond", serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
 }
 
@@ -66,20 +66,20 @@ body {
 
   /* Architectural luxury palette */
   --ivory: #ffffff;
-  --cream: #faf4ec;
-  --beige: oklch(0.9 0.028 78);
-  --sand: oklch(0.83 0.04 72);
-  --stone: #5c5148;
-  --walnut: oklch(0.38 0.05 55);
-  --charcoal: #1f1916;
+  --cream: #f7f4ef;
+  --beige: #eee9e1;
+  --sand: #dcd3c7;
+  --stone: #6e655d;
+  --walnut: #4c382a;
+  --charcoal: #14110f;
 
-  --espresso: #1f1916;
-  --espresso-deep: #1f1916;
-  --espresso-soft: #8b4f1f;
+  --espresso: #14110f;
+  --espresso-deep: #14110f;
+  --espresso-soft: #6e655d;
 
-  --gold: #c48b3b;
-  --gold-deep: #8b4f1f;
-  --gold-soft: #c48b3b;
+  --gold: #b88a44;
+  --gold-deep: #9a743b;
+  --gold-soft: #b88a44;
 
   --background: var(--cream);
   --foreground: var(--charcoal);
@@ -97,8 +97,8 @@ body {
   --accent-foreground: var(--espresso-deep);
   --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: var(--ivory);
-  --border: #e8e3dd;
-  --input: #d9d3cd;
+  --border: #14110f1a;
+  --input: #14110f26;
   --ring: var(--gold-deep);
 
   --gradient-gold: linear-gradient(
@@ -125,8 +125,8 @@ body {
     color-mix(in oklab, var(--charcoal) 80%, transparent) 100%
   );
 
-  --shadow-luxe: 0 30px 80px -30px color-mix(in oklab, var(--espresso) 55%, transparent);
-  --shadow-gold: 0 20px 50px -20px color-mix(in oklab, var(--gold-deep) 55%, transparent);
+  --shadow-luxe: 0 20px 60px -45px color-mix(in oklab, var(--espresso) 25%, transparent);
+  --shadow-gold: 0 12px 32px -24px color-mix(in oklab, var(--gold-deep) 30%, transparent);
 }
 
 .dark {
@@ -146,67 +146,6 @@ body {
   --accent-foreground: var(--charcoal);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-}
-
-@keyframes phdOfferTicker {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.phd-offer-ticker {
-  display: block;
-  width: 100%;
-  overflow: hidden;
-  border: 0;
-  padding: 0;
-  background: #8b4f1f;
-  color: #fff;
-  text-align: left;
-}
-
-.phd-offer-track {
-  display: flex;
-  width: max-content;
-  animation: phdOfferTicker 22s linear infinite;
-}
-
-.phd-offer-message {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 1.5rem;
-  white-space: nowrap;
-}
-
-.phd-offer-ticker:hover .phd-offer-track {
-  animation-play-state: paused;
-}
-
-.home-visit-intro {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 0% 0%, rgba(196, 139, 59, 0.2), transparent 42%),
-    #1f1916;
-}
-
-.home-visit-intro::after {
-  position: absolute;
-  top: -5rem;
-  right: -4rem;
-  width: 12rem;
-  height: 12rem;
-  border: 1px solid rgba(196, 139, 59, 0.4);
-  border-radius: 9999px;
-  box-shadow: 0 0 0 1.25rem rgba(196, 139, 59, 0.08);
-  content: "";
-  pointer-events: none;
 }
 
 @layer base {
@@ -249,7 +188,7 @@ body {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *:not(.phd-offer-track),
+    *,
     *::before,
     *::after {
       scroll-behavior: auto !important;
