@@ -49,10 +49,10 @@ export function BeforeAfterSlider() {
       >
         &lt;&gt;
       </div>
-      <span className="absolute left-3 top-3 rounded-full bg-[#1F1916]/85 px-3 py-1.5 text-[10px] font-bold tracking-wider text-white">
+      <span className="absolute left-3 top-3 rounded-full bg-[#1F1916]/85 px-3 py-1.5 text-xs font-bold tracking-wider text-white">
         BEFORE • Plain Bare Wall
       </span>
-      <span className="absolute bottom-3 right-3 rounded-full bg-[#8B4F1F]/90 px-3 py-1.5 text-[10px] font-bold tracking-wider text-white">
+      <span className="absolute bottom-3 right-3 rounded-full bg-[#8B4F1F]/90 px-3 py-1.5 text-xs font-bold tracking-wider text-white">
         AFTER • TV Unit + Panels + Fancy Lights
       </span>
     </div>

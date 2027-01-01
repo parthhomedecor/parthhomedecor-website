@@ -5,6 +5,7 @@ import samples from "virtual:design-samples";
 import { PageShell } from "./PageShell";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { trackEvent } from "../utils/analytics";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
 
 type TabId = "wall" | "kitchen" | "home";
 type RangeId = "value" | "classic" | "grand";
@@ -237,11 +238,7 @@ export function SmartQuotationBuilder() {
       `Email: ${email.trim() || "Not provided"}`,
       `City / Area: ${city.trim() || "Etawah"}`,
     ].join("\n");
-    window.open(
-      `https://wa.me/917017237170?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
   const continueStep = () => setStep((current) => Math.min(current + 1, 3));
@@ -300,7 +297,7 @@ export function SmartQuotationBuilder() {
                     }`}>
                       {index < step ? <Check size={15} /> : index + 1}
                     </span>
-                    <span className={`mt-2 block truncate text-[10px] font-semibold sm:text-xs ${index === step ? "text-[#8B4F1F]" : "text-[#6E6259]"}`}>
+                    <span className={`mt-2 block truncate text-xs font-semibold sm:text-xs ${index === step ? "text-[#8B4F1F]" : "text-[#6E6259]"}`}>
                       {label}
                     </span>
                   </li>
@@ -592,7 +589,7 @@ export function SmartQuotationBuilder() {
               {howItWorks.map((item, index) => (
                 <article key={item.title} className="rounded-2xl border border-[#E8DDD0] bg-white p-4 shadow-sm sm:p-5">
                   <EstimateIcon kind={item.icon} />
-                  <span className="mt-3 block text-[10px] font-bold uppercase tracking-[0.15em] text-[#C48B3B]">Step 0{index + 1}</span>
+                  <span className="mt-3 block text-xs font-bold uppercase tracking-[0.15em] text-[#C48B3B]">Step 0{index + 1}</span>
                   <h3 className="mt-1 text-sm font-bold text-[#1F1916] sm:text-base">{item.title}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#6E6259] sm:text-sm">{item.text}</p>
                 </article>
@@ -830,7 +827,7 @@ function RangeCard({
         <div className="flex h-36 items-center justify-center bg-[#FAF4EC] text-sm font-semibold text-[#8B4F1F]">Parth Home Decor Finish</div>
       )}
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#8B4F1F] sm:text-xs">{range.subtitle}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#8B4F1F] sm:text-xs">{range.subtitle}</span>
         <span className="mt-1 text-base font-bold leading-tight text-[#1F1916] sm:text-lg">{range.title}</span>
         <span className="mt-2 text-xs leading-relaxed text-[#6E6259]">{range.description}</span>
         <ul className="mt-4 space-y-2">

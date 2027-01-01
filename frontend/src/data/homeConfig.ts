@@ -84,34 +84,4 @@ export const homeConfig = {
     ],
   },
   showroomPoster: counter,
-  reviews: [
-    {
-      name: "Rahul Sharma",
-      initials: "R",
-      avatarColor: "#8B4F1F",
-      quote: "The PVC wall panels were finished neatly and the team completed the work in just two days. The shade advice and final fit were both very professional.",
-      projectPhoto: "/images/reviews/review-1.jpg",
-    },
-    {
-      name: "Neha Gupta",
-      initials: "N",
-      avatarColor: "#C48B3B",
-      quote: "Clear quotation, helpful shade advice and a very clean false-ceiling installation. The team kept us informed and finished exactly as discussed.",
-      projectPhoto: "/images/reviews/review-2.jpg",
-    },
-    {
-      name: "Amit Verma",
-      initials: "A",
-      avatarColor: "#5C4033",
-      quote: "The TV unit wall looks premium and the waterproof panels are easy to maintain. We appreciated the clean finishing and practical recommendations.",
-      projectPhoto: "/images/reviews/review-3.jpg",
-    },
-    {
-      name: "Pooja Singh",
-      initials: "P",
-      avatarColor: "#3E322C",
-      quote: "A practical showroom experience with excellent material options and professional installation. The team helped us choose a finish that suits our space.",
-      projectPhoto: "/images/reviews/review-4.jpg",
-    },
-  ],
 };

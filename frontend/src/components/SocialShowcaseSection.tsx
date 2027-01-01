@@ -25,7 +25,7 @@ export function SocialShowcaseSection() {
       <div className="container-luxury">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.34em] text-gold-deep">
+            <span className="text-xs font-bold uppercase tracking-[0.34em] text-gold-deep">
               Live From Our Showroom &amp; Sites
             </span>
             <h2 className="mt-5 max-w-3xl font-display text-4xl leading-tight text-espresso-deep md:text-6xl">
@@ -62,7 +62,7 @@ export function SocialShowcaseSection() {
                 <Play size={14} fill="currentColor" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-gold">
+                <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
                   {card.label}
                 </span>
                 <p className="mt-2 font-display text-lg text-white md:text-xl">@parth__home_decor_etwah</p>
@@ -76,7 +76,7 @@ export function SocialShowcaseSection() {
             href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 rounded-full bg-espresso-deep px-7 py-4 text-[10px] font-bold uppercase tracking-[0.17em] text-white transition hover:-translate-y-0.5 hover:bg-espresso"
+            className="inline-flex items-center justify-center gap-3 rounded-full bg-espresso-deep px-7 py-4 text-xs font-bold uppercase tracking-[0.17em] text-white transition hover:-translate-y-0.5 hover:bg-espresso"
           >
             <Instagram size={16} /> Follow on Instagram (@parth__home_decor_etwah)
           </a>
@@ -84,7 +84,7 @@ export function SocialShowcaseSection() {
             href={facebookPageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 rounded-full border border-gold px-7 py-4 text-[10px] font-bold uppercase tracking-[0.17em] text-espresso-deep transition hover:bg-gold/10"
+            className="inline-flex items-center justify-center gap-3 rounded-full border border-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.17em] text-espresso-deep transition hover:bg-gold/10"
           >
             <Facebook size={16} /> Follow on Facebook
           </a>

@@ -28,7 +28,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         />
       </div>
       <h3 className="mt-4 font-sans text-base font-bold text-[#1F1916]">{product.name}</h3>
-      <span className="mt-2 rounded-full border border-[#E8DDD0] bg-[#FAF4EC] px-3 py-1 text-[10px] font-semibold leading-snug text-[#8B4F1F]">
+      <span className="mt-2 rounded-full border border-[#E8DDD0] bg-[#FAF4EC] px-3 py-1 text-xs font-semibold leading-snug text-[#8B4F1F]">
         {product.specification}
       </span>
       <p className="mt-2 text-xs leading-relaxed text-[#5C5148]">{product.description}</p>

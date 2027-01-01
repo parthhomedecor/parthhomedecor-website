@@ -24,6 +24,7 @@ import interior3 from "../assets/services/interior-3.png";
 import lighting1 from "../assets/services/lighting-1.png";
 import lighting2 from "../assets/services/lighting-2.png";
 import lighting3 from "../assets/services/lighting-3.png";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
 
 export const rooms = [
   "TV Unit Wall",
@@ -93,9 +94,7 @@ export interface ProductItem {
 }
 
 export const catalogWhatsAppLink = (productName: string) =>
-  `https://wa.me/917017237170?text=${encodeURIComponent(
-    `Hi Parth Home Decor, please send me the latest catalog and wholesale rates for ${productName}.`,
-  )}`;
+  buildWhatsAppUrl(`Hi Parth Home Decor, please share catalog & price for ${productName}`);
 
 export const products: ProductItem[] = [
   { title: "PVC Wall Panels", description: "Waterproof, termite-proof, fast-fit wall and ceiling panels.", image: pvcPanels, price: "Custom quote", pdfLabel: "PVC Panels" },

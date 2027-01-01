@@ -4,6 +4,7 @@ import { Phone, Mail, MapPin, MessageCircle, Clock, ArrowRight } from "lucide-re
 import { PageShell, SectionHeading } from "../components/PageShell";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
 import { companyInfo, businessHours, contactServices } from "../data/siteData";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
 
 const info = [
   { icon: Phone, label: "Call", value: companyInfo.phone, href: `tel:${companyInfo.phone}` },
@@ -39,7 +40,7 @@ export default function ContactPage() {
       `Service: ${formData.get("service")}`,
       `Message: ${formData.get("message")}`,
     ].join("\n");
-    const url = `https://wa.me/917017237170?text=${encodeURIComponent(message)}`;
+    const url = buildWhatsAppUrl(message);
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -69,8 +70,7 @@ export default function ContactPage() {
           transition={{ duration: 0.3 }}
           className="mt-6 max-w-2xl text-muted-foreground"
         >
-          Tell us about your project. Our team will respond within one business day with curated
-          suggestions and next steps.
+          Tell us about your project. Instant response on WhatsApp (8 AM – 10 PM).
         </motion.p>
       </section>
 
@@ -91,7 +91,7 @@ export default function ContactPage() {
                 {it.label}
               </div>
               <div
-                className={`mt-2 font-display text-lg ${it.label === "Email" ? "break-all" : "break-words"}`}
+                className={`mt-2 text-sm ${it.label === "Email" ? "break-normal whitespace-nowrap" : "break-words"}`}
               >
                 <a
                   href={it.href}
@@ -118,7 +118,7 @@ export default function ContactPage() {
           transition={{ duration: 0.7 }}
           className="rounded-sm border border-border bg-card p-8 md:p-12 lg:col-span-7"
         >
-          <h2 className="font-display text-3xl md:text-4xl">Send us an enquiry</h2>
+          <h2 className="font-display text-3xl md:text-4xl">Send us an Inquiry</h2>
           <p className="mt-3 text-sm text-muted-foreground">
             Name, phone, service and message are required. Email is optional.
           </p>
@@ -134,10 +134,11 @@ export default function ContactPage() {
               className="md:col-span-2"
             />
             <div className="md:col-span-2">
-              <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              <label htmlFor="service" className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
                 Service Required
               </label>
               <select
+                id="service"
                 name="service"
                 required
                 className="mt-2 w-full border-b border-border bg-transparent py-3 text-sm outline-none focus:border-accent"
@@ -151,10 +152,11 @@ export default function ContactPage() {
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              <label htmlFor="message" className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
                 Message
               </label>
               <textarea
+                id="message"
                 name="message"
                 required
                 rows={4}
@@ -201,6 +203,14 @@ export default function ContactPage() {
               loading="lazy"
             />
           </div>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-full border border-[#8B4F1F] px-5 py-3 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
+          >
+            Get Directions on Google Maps →
+          </a>
         </motion.div>
       </section>
 
@@ -233,7 +243,7 @@ function Field({
     <div className={className}>
       <label
         htmlFor={name}
-        className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground"
+        className="text-xs uppercase tracking-[0.25em] text-muted-foreground"
       >
         {label}
       </label>

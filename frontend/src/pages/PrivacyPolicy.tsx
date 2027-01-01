@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
         {
           title: "1. Information we collect",
           paragraphs: [
-            "We may collect your name, phone number, city or site address, project requirements, and information you provide when you submit a form, use the quotation builder, request a quotation, send a WhatsApp enquiry, or contact us for a site visit.",
+            "We may collect your name, phone number, city or site address, project requirements, and information you provide when you submit a form, use the quotation builder, request a quotation, send a WhatsApp inquiry, or contact us for a site visit.",
           ],
         },
         {
@@ -34,6 +34,7 @@ export default function PrivacyPolicy() {
           paragraphs: [
             "When you choose WhatsApp or another external service, information is handled under that service's own privacy terms. Embedded Google Maps may process technical information, such as your IP address and device data, and may use cookies under Google's policies.",
             "The site uses browser storage to remember shortlisted design samples. You can clear this storage in your browser; disabling it may prevent the shortlist from being saved.",
+            "For the current browsing session, the site may store a short source label from campaign parameters or your referrer and add it to a WhatsApp inquiry message to help attribute the lead.",
           ],
         },
         {

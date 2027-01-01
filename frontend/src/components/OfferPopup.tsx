@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { LegalDisclosure } from "./LegalDisclosure";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
 
 export function OfferPopup() {
   const [open, setOpen] = useState(false);
@@ -17,8 +18,8 @@ export function OfferPopup() {
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    const message = `New Year 2027 Offer enquiry\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nRequirement: ${requirement}`;
-    window.open(`https://wa.me/917017237170?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    const message = `New Year 2027 Offer inquiry\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nRequirement: ${requirement}`;
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -47,7 +48,7 @@ export function OfferPopup() {
             >
               <X size={18} />
             </button>
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8B4F1F]">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B4F1F]">
               Limited Offer
             </span>
             <h2 className="mt-4 pr-8 font-display text-3xl leading-tight text-[#1F1916]">
@@ -92,7 +93,7 @@ export function OfferPopup() {
               </select>
               <button
                 type="submit"
-                className="sm:col-span-2 rounded-md bg-[#1F1916] px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#6E3D16]"
+                className="sm:col-span-2 rounded-md bg-[#1F1916] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#6E3D16]"
               >
                 Unlock Offer on WhatsApp
               </button>

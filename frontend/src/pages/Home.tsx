@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Check,
-  ChevronLeft,
-  ChevronRight,
   MessageCircle,
   Phone,
   Star,
@@ -15,7 +13,9 @@ import { HomeVideoPlayer } from "../components/HomeVideoPlayer";
 import { AnimatedCounter } from "../components/AnimatedCounter";
 import { BeforeAfterSlider } from "../components/BeforeAfterSlider";
 import { Reveal } from "../components/Reveal";
+import { CommercialBulkStrip, ServiceDispatchStrip } from "../components/ConversionTrustSections";
 import { OPEN_LEAD_QUOTE_MODAL_EVENT } from "../lib/events";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
 import shopExterior from "../assets/about/shop-exterior.png";
 import interior1 from "../assets/services/interior-1.png";
 import interior3 from "../assets/services/interior-3.png";
@@ -44,28 +44,30 @@ const highlights = [
   { title: "Modular Kitchens & Wardrobes", image: modularKitchen },
 ] as const;
 
+const projectPhotos = [
+  { src: "/images/reviews/review-1.jpg", alt: "Decorative ceiling installation" },
+  { src: "/images/reviews/review-2.jpg", alt: "Wall panel and TV unit installation" },
+  { src: "/images/reviews/review-3.jpg", alt: "Ceiling and wall finish installation" },
+  { src: "/images/reviews/review-4.jpg", alt: "Interior installation in progress" },
+] as const;
+
 export default function HomePage() {
   useDocumentMetadata(
     "PVC Wall Panels, WPC Louvers & Modular Interiors in Etawah | Parth Home Decor",
     "PVC Wall Panels, WPC Louvers, UV Marble Sheets, False Ceilings, Modular Kitchens & Wardrobes in Etawah, UP — Parth Home Decor.",
   );
 
-  const [reviewIndex, setReviewIndex] = useState(0);
   const [form, setForm] = useState({
     name: "",
     phone: "",
     city: "",
     requirement: "Wall Panels",
   });
-  const reviews = homeConfig.reviews;
-  const visibleReviews = [0, 1, 2].map(
-    (offset) => reviews[(reviewIndex + offset) % reviews.length],
-  );
   const whatsappUrl = useMemo(
     () =>
-      `https://wa.me/917017237170?text=${encodeURIComponent(
+      buildWhatsAppUrl(
         `Hi Parth Home Decor,\nName: ${form.name}\nPhone: ${form.phone}\nCity: ${form.city}\nRequirement: ${form.requirement}`,
-      )}`,
+      ),
     [form],
   );
 
@@ -93,10 +95,10 @@ export default function HomePage() {
         <Reveal className="container-luxury py-8 lg:py-10">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <span className="inline-block rounded-full border border-[#C48B3B]/50 bg-white px-4 py-2 text-[10px] font-bold tracking-[0.22em] text-[#8B4F1F]">
+              <span className="inline-block rounded-full border border-[#C48B3B]/50 bg-white px-4 py-2 text-xs font-bold tracking-[0.22em] text-[#8B4F1F]">
                 PARTH HOME DECOR • ETAWAH
               </span>
-              <h1 className="mt-5 font-sans text-4xl font-bold leading-[1.02] text-[#1F1916] lg:text-[58px] lg:leading-[1.06] xl:text-[64px]">
+              <h1 className="mt-5 font-display text-4xl font-bold leading-[1.02] text-[#1F1916] lg:text-[58px] lg:leading-[1.06] xl:text-[64px]">
                 <span className="block">Transform Your</span>
                 <span className="relative block w-fit text-[#8B4F1F]">
                   Walls &amp; Ceilings
@@ -140,16 +142,21 @@ export default function HomePage() {
                   Explore 60+ Samples <ArrowRight size={16} />
                 </Link>
               </div>
+              <div className="mt-auto grid grid-cols-2 gap-3 border-t border-[#E8DDD0] pt-4 text-left sm:grid-cols-3">
+                <p className="text-xs font-semibold text-[#5C5148]">Live material displays</p>
+                <p className="text-xs font-semibold text-[#5C5148]">NH-19 Service Road</p>
+                <p className="col-span-2 text-xs font-semibold text-[#5C5148] sm:col-span-1">Open daily · 8 AM–10 PM</p>
+              </div>
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
                     className="rounded-xl border border-stone-100 bg-white p-3 text-center lg:p-4"
                   >
-                    <p className="text-[11px] font-bold text-[#8B4F1F] lg:text-sm">
+                    <p className="text-xs font-bold text-[#8B4F1F] lg:text-sm">
                       <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                     </p>
-                    <p className="mt-1 text-[9px] leading-tight text-[#5C5148] lg:text-[10px]">
+                    <p className="mt-1 text-xs leading-tight text-[#5C5148]">
                       {stat.label}
                     </p>
                   </div>
@@ -169,7 +176,7 @@ export default function HomePage() {
                   decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-white/75 px-3 py-1.5 text-[10px] font-semibold text-[#1F1916] shadow-sm backdrop-blur-md sm:text-xs">
+                <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-white/75 px-3 py-1.5 text-xs font-semibold text-[#1F1916] shadow-sm backdrop-blur-md">
                   {heroPhotos[0].tag}
                 </span>
               </div>
@@ -183,7 +190,7 @@ export default function HomePage() {
                       decoding="async"
                       className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-white/75 px-3 py-1.5 text-[10px] font-semibold text-[#1F1916] shadow-sm backdrop-blur-md sm:text-xs">
+                    <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-white/75 px-3 py-1.5 text-xs font-semibold text-[#1F1916] shadow-sm backdrop-blur-md">
                       {photo.tag}
                     </span>
                   </div>
@@ -204,7 +211,7 @@ export default function HomePage() {
           <div className="phd-offer-track" aria-hidden="true">
             {[0, 1, 2, 3].map((copy) => (
               <span key={copy} className="phd-offer-message text-xs font-medium tracking-wide sm:text-sm">
-                <span className="animate-pulse rounded-full bg-[#F5D08A] px-2.5 py-1 text-[9px] font-extrabold tracking-wider text-[#1F1916] sm:text-[10px]">
+                <span className="animate-pulse rounded-full bg-[#F5D08A] px-2.5 py-1 text-xs font-extrabold tracking-wider text-[#1F1916]">
                   NEW
                 </span>
                 <span>
@@ -244,46 +251,26 @@ export default function HomePage() {
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                to="/products"
-                className="inline-flex items-center gap-2 rounded-full bg-[#8B4F1F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
-              >
-                View All 26+ Products <ArrowRight size={16} />
-              </Link>
-              <Link
                 to="/estimate"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1F1916] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3E322C]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C48B3B] px-5 py-3 text-sm font-semibold text-[#1F1916] transition hover:bg-[#D8A653]"
               >
                 Get 4-Step Instant Quote <ArrowRight size={16} />
               </Link>
               <Link
-                to="/services"
-                className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#8B4F1F] px-5 py-3 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
+                to="/products"
+                className="inline-flex items-center gap-2 rounded-full border border-[#8B4F1F] px-5 py-3 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#FAF4EC]"
               >
-                Browse 60+ Design Samples
-                <span className="animate-pulse rounded-full bg-[#C48B3B] px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-[#1F1916]">
-                  NEW
-                </span>
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/#book-visit"
-                className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-[#FAF4EC] px-5 py-3 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#F1E5D6]"
-              >
-                Book A Home Visit
-                <span className="animate-pulse rounded-full bg-[#C48B3B] px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-[#1F1916]">
-                  OFFER
-                </span>
-                <ArrowRight size={16} />
+                View All 26+ Products <ArrowRight size={16} />
               </Link>
             </div>
           </Reveal>
 
           <Reveal className="grid overflow-hidden rounded-3xl border border-[#E8E3DD] bg-[#FAF4EC] shadow-lg lg:grid-cols-2">
             <div className="flex flex-col items-start justify-center p-6 sm:p-8">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">
                 COMPLETE INTERIOR SOLUTIONS
               </span>
-              <h2 className="mt-4 font-sans text-2xl font-bold leading-tight text-[#1F1916] sm:text-3xl">
+              <h2 className="mt-4 font-display text-2xl font-bold leading-tight text-[#1F1916] sm:text-3xl">
                 Premium Interiors, Crafted for Everyday Living
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#4A3F38]">
@@ -297,7 +284,7 @@ export default function HomePage() {
                 Explore Our Catalog <ArrowRight size={16} />
               </Link>
             </div>
-            <div className="min-h-[264px] bg-white p-3 sm:p-4 lg:min-h-[360px]">
+            <div className="aspect-[4/3] bg-white p-3 sm:p-4 lg:aspect-auto lg:min-h-[360px]">
               <img
                 src={shopExterior}
                 alt="Parth Home Decor showroom building"
@@ -316,7 +303,7 @@ export default function HomePage() {
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B4F1F]">
               REAL TRANSFORMATION
             </span>
-            <h2 className="mt-3 font-sans text-3xl font-bold text-[#1F1916] md:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold text-[#1F1916] md:text-4xl">
               Before &amp; After Makeover
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#5C5148] sm:text-base">
@@ -334,8 +321,8 @@ export default function HomePage() {
 
       <section className="bg-white px-0 py-12 md:py-16">
         <Reveal className="container-luxury">
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <article className="rounded-2xl border border-[#E8DDD0] bg-white p-5 shadow-lg lg:col-span-8">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+            <article className="flex h-full flex-col rounded-2xl border border-[#E8DDD0] bg-white p-5 shadow-lg lg:col-span-8">
               <HomeVideoPlayer
                 src={homeConfig.videos.showroom}
                 poster={shopExterior}
@@ -344,7 +331,7 @@ export default function HomePage() {
               />
               <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h2 className="font-sans text-xl font-bold text-[#1F1916] sm:text-2xl">
+                  <h2 className="font-display text-xl font-bold text-[#1F1916] sm:text-2xl">
                     Experience Our Etawah Showroom
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
@@ -363,7 +350,7 @@ export default function HomePage() {
               </div>
             </article>
 
-            <article className="flex flex-col items-center rounded-2xl border border-[#E8DDD0] bg-white p-5 text-center shadow-lg lg:col-span-4">
+            <article className="flex h-full flex-col items-center rounded-2xl border border-[#E8DDD0] bg-white p-5 text-center shadow-lg lg:col-span-4">
               <HomeVideoPlayer
                 src={homeConfig.videos.instagramReel}
                 poster={shopExterior}
@@ -391,12 +378,14 @@ export default function HomePage() {
         </Reveal>
       </section>
 
+      <CommercialBulkStrip />
+
       <section className="bg-[#FAF4EC] px-0 py-12 md:py-16">
         <Reveal className="container-luxury">
           <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-[#E8DDD0] bg-white p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <h2 className="font-sans text-xl font-bold text-[#1F1916] sm:text-2xl">
-                What Our Clients Say
+              <h2 className="font-display text-xl font-bold text-[#1F1916] sm:text-2xl">
+                Recent Etawah Installations
               </h2>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <span
@@ -416,8 +405,11 @@ export default function HomePage() {
                   360+ Verified Google Reviews
                 </span>
               </div>
+              <p className="mt-2 text-sm text-[#5C5148]">
+                Explore local project photos, then read customer feedback on Google.
+              </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Parth+Home+Decor%2C+Near+Bharthana+Chauraha%2C+Etawah%2C+Uttar+Pradesh+206001"
                 target="_blank"
@@ -426,70 +418,27 @@ export default function HomePage() {
               >
                 Read All Google Reviews <ArrowRight size={16} />
               </a>
-              <button
-                type="button"
-                aria-label="Previous review"
-                onClick={() =>
-                  setReviewIndex((index) => (index - 1 + reviews.length) % reviews.length)
-                }
-                className="rounded-full border border-[#E8DDD0] bg-white p-2.5 text-[#1F1916] transition hover:border-[#8B4F1F]"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                aria-label="Next review"
-                onClick={() => setReviewIndex((index) => (index + 1) % reviews.length)}
-                className="rounded-full border border-[#E8DDD0] bg-white p-2.5 text-[#1F1916] transition hover:border-[#8B4F1F]"
-              >
-                <ChevronRight size={18} />
-              </button>
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-3">
-            {visibleReviews.map((review) => (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {projectPhotos.map((photo) => (
               <article
-                key={review.name}
-                className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6"
+                key={photo.src}
+                className="overflow-hidden rounded-2xl border border-[#E8DDD0] bg-white p-3"
               >
-                <div className="flex items-center gap-3">
-                  <div className="relative h-11 w-11 shrink-0">
-                    <div
-                      className="flex h-full w-full items-center justify-center rounded-full text-sm font-bold text-white"
-                      style={{ backgroundColor: review.avatarColor }}
-                    >
-                      {review.initials}
-                    </div>
-                    <span
-                      aria-label="Verified on Google"
-                      className="absolute -bottom-1 -right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-white bg-white text-[11px] font-bold leading-none text-[#8B4F1F] shadow-sm"
-                    >
-                      G
-                    </span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-[#1F1916]">{review.name}</p>
-                    <p className="text-[10px] font-semibold text-[#8B4F1F]">
-                      ✓ Verified Google Review
-                    </p>
-                  </div>
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#FAF4EC]">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
-                <div className="mt-4 text-[#C48B3B]">
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <Star key={star} size={16} fill="currentColor" className="inline" />
-                  ))}
-                </div>
-                <blockquote className="mt-3 text-sm leading-relaxed text-[#5C5148]">
-                  “{review.quote}”
-                </blockquote>
-                <img
-                  src={review.projectPhoto}
-                  alt={`Project photo for ${review.name}'s review`}
-                  loading="lazy"
-                  decoding="async"
-                  className="mt-4 h-20 w-28 rounded-xl object-cover object-center"
-                />
+                <p className="px-2 pb-1 pt-3 text-sm font-semibold text-[#1F1916]">
+                  {photo.alt}
+                </p>
               </article>
             ))}
           </div>
@@ -503,7 +452,7 @@ export default function HomePage() {
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#C48B3B]">
                 START WITH A FREE VISIT
               </span>
-              <h2 className="mt-3 font-sans text-3xl font-bold text-white md:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-bold text-white md:text-4xl">
                 Book a Free Site Visit
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/75">
@@ -533,7 +482,7 @@ export default function HomePage() {
                   href="https://wa.me/917017237170"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1E8E4E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#187640]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#8B4F1F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
                 >
                   <MessageCircle size={16} /> Chat on WhatsApp
                 </a>
@@ -541,7 +490,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-white p-6 sm:p-8 lg:p-10">
-              <h3 className="font-sans text-xl font-bold text-[#1F1916] sm:text-2xl">
+              <h3 className="font-display text-xl font-bold text-[#1F1916] sm:text-2xl">
                 Get your free quotation
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
@@ -601,6 +550,7 @@ export default function HomePage() {
           </div>
         </Reveal>
       </section>
+      <ServiceDispatchStrip />
     </main>
   );
 }

@@ -4,23 +4,40 @@ import { PageShell, SectionHeading } from "../components/PageShell";
 import { ProductCard } from "../components/ProductCard";
 import { products, categoryGroups, type CategoryGroup } from "../data/siteData";
 import { useDocumentMetadata } from "../hooks/useDocumentMetadata";
-import { Link } from "react-router-dom";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
 
-const panelComparisons = [
+const materialComparisons = [
   {
-    eyebrow: "Budget & Damp Walls",
-    title: '10" PVC / Super Heavy Panels',
-    features: ["100% waterproof panel surface", "For damp walls once active seepage is repaired", "Budget-friendly"],
+    material: '10" Heavy PVC Panels',
+    waterproof: "100% Yes",
+    termiteProof: "Yes",
+    size: '10" × 10 ft',
+    bestFor: "Full Rooms & False Ceilings",
+    budget: "Value Starter (₹)",
   },
   {
-    eyebrow: "Warm Wood Texture",
-    title: '6" WPC Louvers (23mm / 17mm)',
-    features: ["Termite-proof WPC material", "Deep 3D fluted look", "Best for TV units & bedrooms"],
+    material: '6" WPC Louvers',
+    waterproof: "100% Yes",
+    termiteProof: "Yes",
+    size: '6" × 9.5 ft (17mm / 23mm)',
+    bestFor: "TV Units & Feature Walls",
+    budget: "Classic Mid-Range (₹₹)",
   },
   {
-    eyebrow: "Luxury Gloss Finish",
-    title: "UV Marble Sheet + LED Profile Lights",
-    features: ["Mirror-like marble look", "Scratch-resistant surface options", "Ideal for hall & reception walls"],
+    material: "High-Gloss UV Marble Sheet & Rolls",
+    waterproof: "100% Yes",
+    termiteProof: "Yes",
+    size: "8 × 4 ft Sheet / Flexible Roll (All-India Shipping)",
+    bestFor: "Living Rooms, Lobbies & Backdrops",
+    budget: "Classic Mid-Range (₹₹)",
+  },
+  {
+    material: "Charcoal & Fluted Panels",
+    waterproof: "100% Yes",
+    termiteProof: "Yes",
+    size: '5.5" × 9.5 ft Designer Ribs',
+    bestFor: "Bedrooms, Offices & Luxury Accents",
+    budget: "Grand Designer (₹₹₹)",
   },
 ] as const;
 
@@ -99,42 +116,51 @@ export default function ProductsPage() {
             </span>
             <h2
               id="panel-comparison-title"
-              className="mt-3 font-sans text-2xl font-bold text-[#1F1916] sm:text-3xl"
+              className="mt-3 font-display text-2xl font-bold text-[#1F1916] sm:text-3xl"
             >
-              Which Panel Is Right for You?
+              PVC vs WPC vs UV Marble vs Charcoal
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
-              Compare popular finishes by look, use and budget. Product performance varies by selection.
+              Compare common sizes, applications and budget ranges before choosing a finish.
             </p>
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {panelComparisons.map((panel) => (
-              <article
-                key={panel.title}
-                className="flex h-full flex-col rounded-2xl border border-[#E8DDD0] bg-[#FAF4EC] p-5 sm:p-6"
-              >
-                <span className="text-xs font-bold uppercase tracking-[0.15em] text-[#8B4F1F]">
-                  {panel.eyebrow}
-                </span>
-                <h3 className="mt-3 font-sans text-lg font-bold leading-snug text-[#1F1916]">
-                  {panel.title}
-                </h3>
-                <ul className="mt-4 flex-1 space-y-2 text-sm text-[#5C5148]">
-                  {panel.features.map((feature) => (
-                    <li key={feature} className="flex gap-2">
-                      <span className="font-bold text-[#C48B3B]">✓</span>
-                      {feature}
-                    </li>
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#E8DDD0]">
+            <table className="w-full min-w-[1040px] border-collapse text-left text-sm">
+              <caption className="sr-only">Comparison of PVC, WPC, UV marble, charcoal and fluted panels</caption>
+              <thead className="bg-[#1F1916] text-[#FAF4EC]">
+                <tr>
+                  {["Material", "Waterproof & Seelan-Safe", "Termite-Proof", "Standard Size", "Best For", "Budget"].map((heading) => (
+                    <th key={heading} scope="col" className="px-5 py-4 font-semibold">
+                      {heading}
+                    </th>
                   ))}
-                </ul>
-                <Link
-                  to="/estimate"
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#8B4F1F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
-                >
-                  Get a recommendation
-                </Link>
-              </article>
-            ))}
+                </tr>
+              </thead>
+              <tbody>
+                {materialComparisons.map((material) => (
+                  <tr key={material.material} className="border-t border-[#E8DDD0] odd:bg-white even:bg-[#FAF4EC]">
+                    <th scope="row" className="px-5 py-4 font-semibold text-[#1F1916]">
+                      {material.material}
+                    </th>
+                    <td className="px-5 py-4 text-[#5C5148]">{material.waterproof}</td>
+                    <td className="px-5 py-4 text-[#5C5148]">{material.termiteProof}</td>
+                    <td className="px-5 py-4 text-[#5C5148]">{material.size}</td>
+                    <td className="px-5 py-4 text-[#5C5148]">{material.bestFor}</td>
+                    <td className="px-5 py-4 font-semibold text-[#8B4F1F]">{material.budget}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-6 text-center">
+            <a
+              href={buildWhatsAppUrl("Hi Parth Home Decor, please help me choose the right material for my wall.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full bg-[#8B4F1F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6E3D16]"
+            >
+              Not Sure Which Material Fits Your Wall? Ask on WhatsApp →
+            </a>
           </div>
         </div>
       </section>
@@ -168,7 +194,7 @@ export default function ProductsPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className="mt-10 grid grid-cols-2 gap-8 text-center sm:grid-cols-3 lg:grid-cols-4"
+          className="mt-10 grid grid-cols-2 gap-8 text-center sm:grid-cols-3 lg:grid-cols-4 lg:[&>*:nth-child(25)]:col-start-2"
         >
           {filtered.map((p, i) => (
             <ProductCard key={p.name} product={p} index={i} />

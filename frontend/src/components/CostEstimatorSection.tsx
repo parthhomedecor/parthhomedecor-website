@@ -103,7 +103,7 @@ export function CostEstimatorSection() {
       <div className="container-luxury">
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
-            <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">
+            <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">
               Instant Cost Estimator
             </span>
             <h2 className="mt-4 font-display text-4xl leading-tight text-[#1F1916] md:text-6xl">
@@ -113,10 +113,10 @@ export function CostEstimatorSection() {
 
           <div className="mt-10 rounded-lg border border-[#E8E3DD] bg-white p-5 shadow-[0_24px_70px_-38px_rgba(31,25,22,.45)] md:p-9">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#5C5148]">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#5C5148]">
                 Step {step} / 4
               </span>
-              <span className="text-[10px] font-bold text-[#8B4F1F]">{Math.round((step / 4) * 100)}%</span>
+              <span className="text-xs font-bold text-[#8B4F1F]">{Math.round((step / 4) * 100)}%</span>
             </div>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#ECE8E3]">
               <div className="h-full rounded-full bg-[#8B4F1F] transition-all duration-500" style={{ width: `${(step / 4) * 100}%` }} />
@@ -145,14 +145,14 @@ export function CostEstimatorSection() {
                 <div className="mt-6 grid gap-6 md:grid-cols-[1fr_1.15fr] md:items-center">
                   <div>
                     <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
-                      <label className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#5C5148]">
+                      <label className="text-xs font-bold uppercase tracking-[0.15em] text-[#5C5148]">
                         Width (A)
                         <select value={width} onChange={(event) => setWidth(Number(event.target.value))} className="mt-2 w-full rounded-md border border-[#D9D3CD] bg-white px-3 py-3 text-sm text-[#1F1916]">
                           {[...Array(31)].map((_, index) => <option key={index} value={index + 1}>{index + 1} ft</option>)}
                         </select>
                       </label>
                       <span className="pb-3 font-display text-xl text-[#8B4F1F]">×</span>
-                      <label className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#5C5148]">
+                      <label className="text-xs font-bold uppercase tracking-[0.15em] text-[#5C5148]">
                         Height (B)
                         <select value={height} onChange={(event) => setHeight(Number(event.target.value))} className="mt-2 w-full rounded-md border border-[#D9D3CD] bg-white px-3 py-3 text-sm text-[#1F1916]">
                           {[...Array(31)].map((_, index) => <option key={index} value={index + 1}>{index + 1} ft</option>)}
@@ -164,13 +164,13 @@ export function CostEstimatorSection() {
                     </div>
                   </div>
                   <div className="relative flex aspect-[16/9] items-center justify-center rounded-md border border-[#D9D3CD] bg-[#FAF4EC]">
-                    <div className="absolute left-1/2 top-3 -translate-x-1/2 text-[10px] font-bold text-[#5C5148]">{width} ft</div>
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-[#5C5148]">{height} ft</div>
+                    <div className="absolute left-1/2 top-3 -translate-x-1/2 text-xs font-bold text-[#5C5148]">{width} ft</div>
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5C5148]">{height} ft</div>
                     <div className="h-[70%] w-[70%] border-2 border-[#8B4F1F] bg-white">
                       <div className="flex h-full items-center justify-center text-center">
                         <div>
                           <span className="block font-display text-3xl text-[#1F1916]">{area}</span>
-                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#5C5148]">sq.ft</span>
+                          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#5C5148]">sq.ft</span>
                         </div>
                       </div>
                     </div>
@@ -253,7 +253,7 @@ export function CostEstimatorSection() {
                   <input required value={name} onChange={(event) => setName(event.target.value)} placeholder="Name" className="rounded-md border border-[#D9D3CD] px-4 py-3 text-sm outline-none focus:border-[#8B4F1F]" />
                   <input required value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Phone" inputMode="tel" className="rounded-md border border-[#D9D3CD] px-4 py-3 text-sm outline-none focus:border-[#8B4F1F]" />
                   <input required value={city} onChange={(event) => setCity(event.target.value)} placeholder="City" className="rounded-md border border-[#D9D3CD] px-4 py-3 text-sm outline-none focus:border-[#8B4F1F]" />
-                  <button type="submit" className="sm:col-span-3 rounded-md bg-[#1F1916] px-6 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
+                  <button type="submit" className="sm:col-span-3 rounded-md bg-[#1F1916] px-6 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white">
                     Show My Approximate Quotation
                   </button>
                 </form>
@@ -271,7 +271,7 @@ export function CostEstimatorSection() {
                       href={`https://wa.me/917017237170?text=${encodeURIComponent(whatsappMessage)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 flex items-center justify-center gap-2 rounded-md bg-[#1F1916] px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white"
+                      className="mt-6 flex items-center justify-center gap-2 rounded-md bg-[#1F1916] px-5 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white"
                     >
                       <MessageCircle size={15} /> Send This Quotation on WhatsApp
                     </a>
@@ -286,7 +286,7 @@ export function CostEstimatorSection() {
                 type="button"
                 onClick={() => setStep((current) => Math.max(1, current - 1))}
                 disabled={step === 1}
-                className="inline-flex items-center gap-2 rounded-md border border-[#D9D3CD] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#1F1916] disabled:opacity-40"
+                className="inline-flex items-center gap-2 rounded-md border border-[#D9D3CD] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#1F1916] disabled:opacity-40"
               >
                 <ChevronLeft size={15} /> Back
               </button>
@@ -295,7 +295,7 @@ export function CostEstimatorSection() {
                   type="button"
                   onClick={next}
                   disabled={step === 2 && packageId === "custom" && customItems.length === 0}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#1F1916] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white disabled:opacity-40"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#1F1916] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white disabled:opacity-40"
                 >
                   Next <ChevronRight size={15} />
                 </button>

@@ -6,7 +6,7 @@ import { trackEvent } from "../utils/analytics";
 
 const INITIAL_SAMPLE_COUNT = 16;
 const SAMPLE_PAGE_SIZE = 16;
-const SHORTLIST_STORAGE_KEY = "parth-shortlisted-design-samples";
+const SHORTLIST_STORAGE_KEY = "parth-shortlisted-design-samples-v2";
 
 const sampleNumber = (index: number) => String(index + 1).padStart(2, "0");
 const readShortlist = () => {
@@ -315,6 +315,9 @@ export function DesignSamplesGallery() {
                 );
               })}
             </div>
+            <p className="mt-4 text-center text-xs font-semibold text-[#5C5148]" aria-live="polite">
+              {shortlisted.length} {shortlisted.length === 1 ? "Design" : "Designs"} Shortlisted
+            </p>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {filteredSamples.slice(0, visibleCount).map(({ sample, index }) => {
                 const isShortlisted = shortlisted.includes(index);
@@ -345,11 +348,11 @@ export function DesignSamplesGallery() {
                       decoding="async"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold tracking-wide text-[#1F1916] shadow sm:text-xs">
+                    <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold tracking-wide text-[#1F1916] shadow sm:text-xs">
                       Sample #{sampleNumber(index)}
                     </span>
                     {sample.featured && (
-                      <span className="absolute right-12 top-2 rounded-full bg-[#F5D08A] px-2.5 py-1 text-[9px] font-bold text-[#1F1916] shadow sm:text-[10px]">
+                      <span className="absolute right-12 top-2 rounded-full bg-[#F5D08A] px-2.5 py-1 text-xs font-bold text-[#1F1916] shadow sm:text-xs">
                         HD Featured
                       </span>
                     )}
@@ -358,7 +361,7 @@ export function DesignSamplesGallery() {
                         (category) => (
                           <span
                             key={category}
-                            className="rounded-full bg-white/95 px-2 py-1 text-[9px] font-semibold leading-none text-[#1F1916] sm:text-[10px]"
+                            className="rounded-full bg-white/95 px-2 py-1 text-xs font-semibold leading-none text-[#1F1916] sm:text-xs"
                           >
                             {category}
                           </span>
@@ -391,7 +394,7 @@ export function DesignSamplesGallery() {
                   }
                   className="rounded-full border border-[#8B4F1F] px-6 py-3 text-sm font-semibold text-[#8B4F1F] transition hover:bg-[#8B4F1F] hover:text-white"
                 >
-                  Load More Samples
+                  Load More Samples (Showing {Math.min(visibleCount, filteredSamples.length)} of {filteredSamples.length})
                 </button>
               </div>
             )}
@@ -465,7 +468,7 @@ export function DesignSamplesGallery() {
                             />
                           )}
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[10px] font-semibold text-[#8B4F1F] sm:text-xs">
+                            <span className="block text-xs font-semibold text-[#8B4F1F] sm:text-xs">
                               {direction === -1 ? "← Previous Sample" : "Next Sample →"}
                             </span>
                             <span className="mt-1 block truncate text-xs font-bold text-[#1F1916]">
@@ -533,7 +536,7 @@ export function DesignSamplesGallery() {
                       ].map(({ icon: Icon, label }) => (
                         <div key={label} className="flex flex-col items-center gap-2 rounded-xl border border-[#E8DDD0] bg-white p-3 text-center">
                           <Icon size={19} className="text-[#8B4F1F]" />
-                          <span className="text-[10px] font-semibold leading-tight text-[#5C4033] sm:text-xs">{label}</span>
+                          <span className="text-xs font-semibold leading-tight text-[#5C4033] sm:text-xs">{label}</span>
                         </div>
                       ))}
                     </div>
@@ -566,17 +569,17 @@ export function DesignSamplesGallery() {
                       Specifications are starting suggestions. Our team will confirm materials and measurements during your free site visit.
                     </p>
                   </div>
+                  <div className="sticky bottom-0 border-t border-[#E8DDD0] bg-white p-3 sm:p-4">
+                    <a
+                      href={quotationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-full items-center justify-center rounded-xl bg-[#1F1916] px-5 py-4 text-center text-sm font-bold tracking-wide text-white transition hover:bg-[#5C4033] sm:text-base"
+                    >
+                      GET FREE QUOTE ON WHATSAPP →
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="sticky bottom-0 border-t border-[#E8DDD0] bg-white p-3 sm:p-4">
-                <a
-                  href={quotationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center rounded-xl bg-[#1F1916] px-5 py-4 text-center text-sm font-bold tracking-wide text-white transition hover:bg-[#5C4033] sm:text-base"
-                >
-                  GET FREE QUOTE ON WHATSAPP →
-                </a>
               </div>
             </div>
           </motion.div>
@@ -593,7 +596,7 @@ export function DesignSamplesGallery() {
             className="fixed bottom-20 left-1/2 z-[80] flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-full border border-[#E8DDD0] bg-white/95 px-3 py-2 shadow-2xl backdrop-blur-md sm:bottom-6 sm:gap-3 sm:px-5"
           >
             <span className="whitespace-nowrap text-xs font-bold text-[#1F1916] sm:text-sm">
-              ❤️ {shortlisted.length} Designs Shortlisted
+              ❤️ {shortlisted.length} {shortlisted.length === 1 ? "Design" : "Designs"} Shortlisted
             </span>
             <a
               href={shortlistUrl}

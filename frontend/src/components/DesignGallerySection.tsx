@@ -105,7 +105,7 @@ export function DesignGallerySection() {
               key={option.value}
               type="button"
               onClick={() => chooseAxis(option.value)}
-              className={`rounded-full px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition ${
+              className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition ${
                 axis === option.value
                   ? "bg-espresso-deep text-ivory"
                   : "border border-gold/30 text-espresso-deep hover:bg-gold/10"
@@ -133,7 +133,7 @@ export function DesignGallerySection() {
               key={choice}
               type="button"
               onClick={() => chooseValue(choice)}
-              className={`rounded-full px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.11em] transition ${
+              className={`rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.11em] transition ${
                 selection === choice
                   ? "bg-gold text-espresso-deep"
                   : "border border-gold/25 bg-card text-espresso-deep hover:border-gold"
@@ -166,12 +166,12 @@ export function DesignGallerySection() {
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso-deep/75 via-transparent to-transparent" />
-              <span className="absolute left-4 top-4 rounded-full bg-ivory/90 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-espresso-deep backdrop-blur">
+              <span className="absolute left-4 top-4 rounded-full bg-ivory/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-espresso-deep backdrop-blur">
                 {entry.room}
               </span>
             </div>
             <div className="p-5">
-              <div className="text-[9px] font-bold uppercase tracking-[0.19em] text-gold-deep">
+              <div className="text-xs font-bold uppercase tracking-[0.19em] text-gold-deep">
                 {entry.style}
               </div>
               <h3 className="mt-2 font-display text-xl text-espresso-deep">{entry.title}</h3>
@@ -180,7 +180,7 @@ export function DesignGallerySection() {
               </p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {entry.materials.slice(0, 3).map((material) => (
-                  <span key={material} className="rounded-full bg-gold/10 px-2.5 py-1 text-[9px] font-semibold text-espresso-deep">
+                  <span key={material} className="rounded-full bg-gold/10 px-2.5 py-1 text-xs font-semibold text-espresso-deep">
                     {material}
                   </span>
                 ))}
@@ -231,7 +231,7 @@ export function DesignGallerySection() {
                   className="h-full min-h-[360px] w-full object-cover"
                 />
                 <div className="p-6 md:p-10">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold-deep">
+                  <div className="text-xs font-bold uppercase tracking-[0.22em] text-gold-deep">
                     {selectedEntry.room} · {selectedEntry.style}
                   </div>
                   <h3 className="mt-4 font-display text-3xl text-espresso-deep">{selectedEntry.title}</h3>
@@ -243,7 +243,7 @@ export function DesignGallerySection() {
                   </h4>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {selectedEntry.materials.map((material) => (
-                      <span key={material} className="rounded-full border border-gold/35 px-3 py-1.5 text-[10px] font-semibold text-espresso-deep">
+                      <span key={material} className="rounded-full border border-gold/35 px-3 py-1.5 text-xs font-semibold text-espresso-deep">
                         {material}
                       </span>
                     ))}
@@ -252,7 +252,7 @@ export function DesignGallerySection() {
                     href={whatsappLink(selectedEntry)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-10 flex items-center justify-center gap-2 rounded-full bg-espresso-deep px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ivory"
+                    className="mt-10 flex items-center justify-center gap-2 rounded-full bg-espresso-deep px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-ivory"
                   >
                     <MessageCircle size={15} /> Get This Look for Your Home
                   </a>

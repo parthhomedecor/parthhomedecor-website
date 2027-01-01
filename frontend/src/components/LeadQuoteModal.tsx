@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { LegalDisclosure } from "./LegalDisclosure";
 import { OPEN_LEAD_QUOTE_MODAL_EVENT } from "../lib/events";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
 
 const STORAGE_KEY = "parth_lead_popup_seen";
 
@@ -21,13 +22,36 @@ export function LeadQuoteModal() {
   }, []);
 
   useEffect(() => {
-    if (window.sessionStorage.getItem(STORAGE_KEY) !== "true") {
+    if (window.sessionStorage.getItem(STORAGE_KEY) === "true") return;
+
+    let triggered = false;
+    const showWelcome = () => {
+      if (triggered || window.sessionStorage.getItem(STORAGE_KEY) === "true") return;
+      triggered = true;
+      window.sessionStorage.setItem(STORAGE_KEY, "true");
       setOpen(true);
-    }
+    };
+    const onScroll = () => {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollableHeight > 0 && window.scrollY >= scrollableHeight * 0.35) {
+        showWelcome();
+      }
+    };
+
+    const timer = window.setTimeout(showWelcome, 10_000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
-    const openFromOffer = () => setOpen(true);
+    const openFromOffer = () => {
+      window.sessionStorage.setItem(STORAGE_KEY, "true");
+      setOpen(true);
+    };
     window.addEventListener(OPEN_LEAD_QUOTE_MODAL_EVENT, openFromOffer);
     return () => window.removeEventListener(OPEN_LEAD_QUOTE_MODAL_EVENT, openFromOffer);
   }, []);
@@ -52,11 +76,7 @@ export function LeadQuoteModal() {
     event.preventDefault();
     const message = `Hi Parth Home Decor, I would like a free quotation.\nName: ${form.name}\nMobile: ${form.mobile}\nRequirement: ${form.requirement}\nCity: ${form.city}`;
     window.sessionStorage.setItem(STORAGE_KEY, "true");
-    window.open(
-      `https://wa.me/917017237170?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
     setOpen(false);
   };
 

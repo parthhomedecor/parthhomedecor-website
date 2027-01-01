@@ -8,7 +8,7 @@ export function ProductCatalogSection() {
       <div className="container-luxury">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">
+            <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">
               Wall &amp; Ceiling Solutions
             </span>
             <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-[#1F1916] md:text-6xl">
@@ -34,7 +34,7 @@ export function ProductCatalogSection() {
                   loading="lazy"
                   className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-white/92 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#1F1916] backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-white/92 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#1F1916] backdrop-blur">
                   {product.price}
                 </span>
               </div>
@@ -46,7 +46,7 @@ export function ProductCatalogSection() {
                     href={catalogWhatsAppLink(product.title)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D9D3CD] px-3 py-3 text-[9px] font-bold uppercase tracking-[0.12em] text-[#1F1916] transition hover:border-[#8B4F1F] hover:text-[#8B4F1F]"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D9D3CD] px-3 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#1F1916] transition hover:border-[#8B4F1F] hover:text-[#8B4F1F]"
                   >
                     <MessageCircle size={14} /> Get Catalog on WhatsApp
                   </a>
@@ -56,7 +56,7 @@ export function ProductCatalogSection() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1F1916] px-3 py-3 text-[9px] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#6E3D16]"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1F1916] px-3 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#6E3D16]"
                   >
                     <MessageCircle size={14} /> Get Quote
                   </a>

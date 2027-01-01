@@ -170,7 +170,7 @@ export function Navbar() {
                     >
                       {item.label}
                       {"isNew" in item && item.isNew && (
-                        <span className="animate-pulse rounded-full bg-[#C48B3B] px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-[#1F1916]">
+                        <span className="animate-pulse rounded-full bg-[#C48B3B] px-2 py-0.5 text-xs font-extrabold tracking-wide text-[#1F1916]">
                           NEW
                         </span>
                       )}
@@ -227,7 +227,7 @@ export function Navbar() {
 
         <a
           href="tel:+917017237170"
-          className="hidden whitespace-nowrap rounded-full border border-[#E8DDD0] bg-[#FAF4EC] px-3 py-2 text-[11px] font-semibold leading-tight text-[#1F1916] transition hover:border-[#C48B3B] lg:inline-flex xl:px-4 xl:text-xs"
+          className="hidden whitespace-nowrap rounded-full border border-[#E8DDD0] bg-[#FAF4EC] px-3 py-2 text-xs font-semibold leading-tight text-[#1F1916] transition hover:border-[#C48B3B] lg:inline-flex xl:px-4 xl:text-xs"
         >
           Free Consultation <span className="mx-1 text-[#C48B3B]">•</span> +91 7017237170
         </a>

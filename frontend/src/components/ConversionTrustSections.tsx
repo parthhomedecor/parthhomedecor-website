@@ -90,9 +90,9 @@ export function CommercialBulkStrip() {
     <section className="bg-[#1F1916] py-10 text-white md:py-12">
       <div className="container-luxury flex flex-col gap-6 rounded-2xl border border-[#C48B3B]/35 bg-[#1F1916] sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C48B3B]">GeM REGISTERED</span>
-          <h2 className="mt-2 font-sans text-xl font-bold leading-snug sm:text-2xl">
-            Commercial, Hospital &amp; Wholesale Bulk Projects (GeM Registered)
+          <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#C48B3B]">GeM Registered • Commercial, Hospital &amp; Wholesale Projects</span>
+          <h2 className="mt-2 font-display text-xl font-bold leading-snug sm:text-2xl">
+            Procurement-ready interiors, materials and project support
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-white/75">
             Special wholesale pricing &amp; fast execution for Hospitals, Clinics, Offices, Schools,
@@ -108,6 +108,46 @@ export function CommercialBulkStrip() {
           Request Bulk / Commercial Quote on WhatsApp →
           <MessageCircle size={16} />
         </a>
+      </div>
+    </section>
+  );
+}
+
+export function ServiceDispatchStrip() {
+  return (
+    <section className="bg-[#FAF4EC] py-8 md:py-10" aria-labelledby="service-dispatch-title">
+      <div className="container-luxury">
+        <h2
+          id="service-dispatch-title"
+          className="mx-auto max-w-4xl text-center font-display text-2xl font-bold leading-tight text-[#1F1916] sm:text-3xl"
+        >
+          Installation in Etawah &amp; Nearby Districts • Pan-India Material Dispatch
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <article className="rounded-xl border border-[#E8DDD0] bg-white p-5 sm:p-6">
+            <h3 className="font-display text-xl font-bold text-[#8B4F1F]">
+              Turnkey Installation &amp; Site Visits
+            </h3>
+            <p className="mt-2 text-sm font-semibold text-[#1F1916]">Etawah &amp; Nearby Districts</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
+              Etawah, Bharthana, Saifai, Jaswantnagar, Ajitmal, Dibiyapur, Auraiya,
+              Mainpuri, Shikohabad, Firozabad, Kannauj, Bhind and nearby areas.
+            </p>
+          </article>
+          <article className="rounded-xl border border-[#E8DDD0] bg-white p-5 sm:p-6">
+            <h3 className="font-display text-xl font-bold text-[#8B4F1F]">
+              All-India Material Supply
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#5C5148]">
+              Safe pan-India dispatch for UV Marble Rolls, Wallpapers, Fancy &amp; LED Lights,
+              Mosaic Tiles and bulk interior supplies, wholesale and retail.
+            </p>
+          </article>
+        </div>
+        <p className="mt-5 rounded-lg bg-[#1F1916] px-4 py-3 text-center text-sm font-semibold leading-relaxed text-[#F5D08A]">
+          Seelan-Safe Wall &amp; Ceiling Makeovers • Free Site Visit in Etawah &amp; Nearby
+          Districts • All-India Dispatch Available
+        </p>
       </div>
     </section>
   );

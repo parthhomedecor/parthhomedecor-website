@@ -11,7 +11,7 @@ export default function TermsAndConditions() {
           title: "1. Business and acceptance",
           paragraphs: [
             "Parth Home Decor is a unit of Parth Traders, located at Near Bharthana Chauraha, NH-19 Service Road, Near Sai Cold Store, Etawah, Uttar Pradesh - 206001.",
-            "By using this website, submitting an enquiry, requesting an estimate, visiting the showroom, or placing an order, you accept these Terms & Conditions. If you do not accept them, please do not use the website or proceed with an order.",
+            "By using this website, submitting an inquiry, requesting an estimate, visiting the showroom, or placing an order, you accept these Terms & Conditions. If you do not accept them, please do not use the website or proceed with an order.",
           ],
         },
         {

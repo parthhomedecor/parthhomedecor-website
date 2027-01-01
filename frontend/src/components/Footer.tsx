@@ -19,7 +19,7 @@ export function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#5C5148]">
             Practical wall panels, false ceilings and selective lighting for fast, durable interiors.
           </p>
-          <h4 className="mt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Showroom</h4>
+          <h4 className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Showroom</h4>
           <ul className="mt-4 space-y-4 text-sm text-[#5C5148]">
             <li className="flex gap-3">
               <MapPin size={17} className="mt-0.5 shrink-0 text-[#8B4F1F]" />
@@ -45,12 +45,12 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Quick Links</h4>
+          <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Quick Links</h4>
           <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-[#5C5148]">
             <Link to="/about" className="hover:text-[#8B4F1F]">Company Profile</Link>
             <Link to="/faqs" className="hover:text-[#8B4F1F]">FAQs</Link>
             <Link to="/services" className="hover:text-[#8B4F1F]">60+ Design Samples</Link>
-            <a href="tel:+917017237170" className="hover:text-[#8B4F1F]">Complaints</a>
+            <Link to="/contact" className="hover:text-[#8B4F1F]">Free Consultation</Link>
             <Link to="/products" className="hover:text-[#8B4F1F]">Wall &amp; Ceiling</Link>
             <Link to="/design-ideas" className="hover:text-[#8B4F1F]">Design Ideas</Link>
           </div>
@@ -75,7 +75,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Showroom Map</h4>
+          <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B4F1F]">Showroom Map</h4>
           <iframe
             src={mapUrl}
             title="Parth Home Decor showroom map"
@@ -87,7 +87,7 @@ export function Footer() {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-md border border-[#8B4F1F] px-4 py-3 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8B4F1F] transition hover:bg-[#8B4F1F] hover:text-white"
+            className="mt-4 inline-flex items-center gap-2 rounded-md border border-[#8B4F1F] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#8B4F1F] transition hover:bg-[#8B4F1F] hover:text-white"
           >
             <Navigation size={14} /> Get Directions
           </a>
@@ -95,14 +95,14 @@ export function Footer() {
       </div>
       <div className="border-t border-[#E8E3DD]">
         <div className="container-luxury py-5">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] font-medium text-[#5C5148] md:justify-start">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#5C5148] md:justify-start">
             <Link to="/terms-and-conditions" className="hover:text-[#8B4F1F]">Terms &amp; Conditions</Link>
             <span aria-hidden="true">|</span>
             <Link to="/privacy-policy" className="hover:text-[#8B4F1F]">Privacy Policy</Link>
             <span aria-hidden="true">|</span>
             <Link to="/refund-cancellation-policy" className="hover:text-[#8B4F1F]">Refund &amp; Cancellation Policy</Link>
           </div>
-          <div className="mt-3 flex flex-col gap-2 text-[9px] uppercase tracking-[0.14em] text-[#5C5148] md:flex-row md:justify-between">
+          <div className="mt-3 flex flex-col gap-2 text-xs uppercase tracking-[0.14em] text-[#5C5148] md:flex-row md:justify-between">
             <span>© 2026–2027 Parth Home Decor (Parth Traders). All Rights Reserved.</span>
           </div>
         </div>

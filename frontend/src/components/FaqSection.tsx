@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-const faqs = [
+export const faqs = [
   {
     question: "How long does wall-panel or false-ceiling installation take?",
     answer:
@@ -61,7 +61,7 @@ export function FaqSection() {
     <div id="faqs" className="bg-white py-12 md:py-16">
       <div className="container-luxury max-w-4xl">
         <div className="text-center">
-          <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">FAQs</span>
+          <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">FAQs</span>
           <h2 className="mt-4 font-display text-4xl text-[#1F1916] md:text-5xl">Straight answers before you begin.</h2>
         </div>
         <div className="mt-10 divide-y divide-[#E8E3DD] border-y border-[#E8E3DD]">

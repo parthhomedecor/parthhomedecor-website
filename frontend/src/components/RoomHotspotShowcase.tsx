@@ -118,7 +118,7 @@ export function RoomHotspotShowcase() {
                   <span className="absolute inset-0 animate-ping rounded-full bg-gold/35" />
                   <span className="relative h-2.5 w-2.5 rounded-full bg-gold" />
                 </span>
-                <span className="absolute left-1/2 top-12 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-espresso-deep/90 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-ivory backdrop-blur sm:block">
+                <span className="absolute left-1/2 top-12 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-espresso-deep/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-ivory backdrop-blur sm:block">
                   {spot.label}
                 </span>
               </button>
@@ -134,7 +134,7 @@ export function RoomHotspotShowcase() {
             <div>
               <div className="flex items-center gap-2 text-gold-deep">
                 <Sparkles size={16} />
-                <span className="text-[10px] font-bold uppercase tracking-[0.28em]">
+                <span className="text-xs font-bold uppercase tracking-[0.28em]">
                   {active.label}
                 </span>
               </div>
@@ -143,7 +143,7 @@ export function RoomHotspotShowcase() {
                 {active.materials.map((material) => (
                   <span
                     key={material}
-                    className="rounded-full border border-gold/35 bg-gold/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em]"
+                    className="rounded-full border border-gold/35 bg-gold/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em]"
                   >
                     {material}
                   </span>
@@ -165,7 +165,7 @@ export function RoomHotspotShowcase() {
               <button
                 type="button"
                 onClick={viewMatching}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-espresso-deep px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-ivory transition hover:bg-espresso"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-espresso-deep px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-ivory transition hover:bg-espresso"
               >
                 View Designs <ArrowRight size={14} />
               </button>
@@ -173,7 +173,7 @@ export function RoomHotspotShowcase() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-gold px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-espresso-deep transition hover:bg-gold/10"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-espresso-deep transition hover:bg-gold/10"
               >
                 <MessageCircle size={14} /> Get Quote on WhatsApp
               </a>

@@ -83,7 +83,7 @@ export function ReferencePhotosSection() {
       <div className="container-luxury">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">
+            <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#8B4F1F]">
               Reference Photos
             </span>
             <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-[#1F1916] md:text-6xl">
@@ -101,7 +101,7 @@ export function ReferencePhotosSection() {
               key={item}
               type="button"
               onClick={() => setCategory(item)}
-              className={`rounded-full px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] transition ${
+              className={`rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] transition ${
                 category === item
                   ? "bg-[#1F1916] text-white"
                   : "border border-[#D9D3CD] text-[#1F1916] hover:border-[#8B4F1F]"
@@ -133,7 +133,7 @@ export function ReferencePhotosSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1F1916]/80 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#C48B3B]">
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C48B3B]">
                     {project.style}
                   </span>
                   <h3 className="mt-2 font-display text-xl text-white">{project.title}</h3>
@@ -203,10 +203,10 @@ export function ReferencePhotosSection() {
                     className="h-[420px] w-full rounded-md object-cover md:h-[620px]"
                   />
                   <div className="mt-4 flex justify-between">
-                    <button type="button" onClick={() => moveModal(-1)} className="inline-flex items-center gap-2 rounded-md border border-[#D9D3CD] px-4 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#1F1916]">
+                    <button type="button" onClick={() => moveModal(-1)} className="inline-flex items-center gap-2 rounded-md border border-[#D9D3CD] px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#1F1916]">
                       <ChevronLeft size={15} /> Previous Project
                     </button>
-                    <button type="button" onClick={() => moveModal(1)} className="inline-flex items-center gap-2 rounded-md border border-[#D9D3CD] px-4 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#1F1916]">
+                    <button type="button" onClick={() => moveModal(1)} className="inline-flex items-center gap-2 rounded-md border border-[#D9D3CD] px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#1F1916]">
                       Next Project <ChevronRight size={15} />
                     </button>
                   </div>
@@ -225,8 +225,8 @@ export function ReferencePhotosSection() {
                       <Share2 size={16} />
                     </button>
                   </div>
-                  {shareStatus && <p className="mt-2 text-right text-[10px] text-[#5C5148]">{shareStatus}</p>}
-                  <span className="mt-6 block text-[10px] font-bold uppercase tracking-[0.22em] text-[#8B4F1F]">
+                  {shareStatus && <p className="mt-2 text-right text-xs text-[#5C5148]">{shareStatus}</p>}
+                  <span className="mt-6 block text-xs font-bold uppercase tracking-[0.22em] text-[#8B4F1F]">
                     {activeProject.category}
                   </span>
                   <h3 className="mt-3 font-display text-3xl text-[#1F1916]">{activeProject.title}</h3>
@@ -261,7 +261,7 @@ export function ReferencePhotosSection() {
                       </div>
                     ))}
                   </dl>
-                  <button type="button" onClick={() => setReadMore((value) => !value)} className="mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#8B4F1F]">
+                  <button type="button" onClick={() => setReadMore((value) => !value)} className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-[#8B4F1F]">
                     {readMore ? "Read Less" : "Read More"}
                   </button>
                   {readMore && <p className="mt-3 text-sm leading-relaxed text-[#5C5148]">{activeProject.readMore}</p>}
@@ -271,7 +271,7 @@ export function ReferencePhotosSection() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-8 flex items-center justify-center gap-2 rounded-md bg-[#1F1916] px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white"
+                    className="mt-8 flex items-center justify-center gap-2 rounded-md bg-[#1F1916] px-5 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white"
                   >
                     <MessageCircle size={15} /> Get Free Quote
                   </a>

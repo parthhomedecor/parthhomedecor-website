@@ -18,6 +18,15 @@ import { Analytics } from "@vercel/analytics/react"
 import { MobileActionBar } from "./components/MobileActionBar";
 import { LeadQuoteModal } from "./components/LeadQuoteModal";
 import { FloatingQuickActions } from "./components/FloatingQuickActions";
+import { appendWhatsAppSource, captureWhatsAppSource } from "./utils/whatsapp";
+
+function WhatsAppSourceCapture() {
+  useEffect(() => {
+    captureWhatsAppSource();
+  }, []);
+
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
@@ -32,6 +41,19 @@ function ScrollToTop() {
     }, 0);
     return () => window.clearTimeout(timeout);
   }, [pathname, search, hash]);
+
+  return null;
+}
+
+function CanonicalUrl() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = `https://www.parthhomedecor.in${pathname}`;
+    }
+  }, [pathname]);
 
   return null;
 }
@@ -69,6 +91,12 @@ function RouteAnalytics() {
       if (clickable instanceof HTMLAnchorElement) {
         const url = new URL(clickable.href);
         if (url.hostname === "wa.me" && url.pathname.replace(/\/+$/, "") === "/917017237170") {
+          const message = url.searchParams.get("text") ?? "";
+          const sourcedMessage = appendWhatsAppSource(message);
+          if (sourcedMessage !== message) {
+            url.searchParams.set("text", sourcedMessage);
+            clickable.href = url.toString();
+          }
           trackEvent("whatsapp_lead_click", params);
           return;
         }
@@ -107,6 +135,8 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <CanonicalUrl />
+      <WhatsAppSourceCapture />
       <RouteAnalytics />
       <Navbar />
       <Routes>

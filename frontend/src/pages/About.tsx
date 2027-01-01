@@ -6,6 +6,7 @@ import { aboutValues, companyInfo } from "../data/siteData";
 import {
   CommercialBulkStrip,
   ProjectProcessStrip,
+  ServiceDispatchStrip,
   WhyChooseGrid,
 } from "../components/ConversionTrustSections";
 
@@ -67,8 +68,8 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="relative h-[80vh] min-h-[440px] overflow-hidden md:min-h-[560px]">
         <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80"
-          alt="Luxury interior"
+          src={counterImg}
+          alt="Parth Home Decor showroom interior"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/50 to-charcoal/85" />
@@ -77,7 +78,7 @@ export default function AboutPage() {
             initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
-            className="text-xs uppercase tracking-[0.4em] text-accent"
+            className="text-xs uppercase tracking-[0.4em] text-[#F5D08A]"
           >
             Our Story
           </motion.span>
@@ -468,6 +469,7 @@ export default function AboutPage() {
       <ProjectProcessStrip />
       <WhyChooseGrid />
       <CommercialBulkStrip />
+      <ServiceDispatchStrip />
     </PageShell>
   );
 }

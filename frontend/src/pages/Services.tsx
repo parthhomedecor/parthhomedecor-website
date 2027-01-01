@@ -246,7 +246,7 @@ export default function ServicesPage() {
                           }}
                           className="group/item flex items-start gap-3 rounded-sm border border-border/60 bg-card/60 p-4 backdrop-blur-sm transition-all duration-300 hover:border-accent/40 hover:bg-card hover:shadow-md"
                         >
-                          <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent/10 text-[10px] font-bold text-accent transition-colors group-hover/item:bg-accent/20">
+                          <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent/10 text-xs font-bold text-accent transition-colors group-hover/item:bg-accent/20">
                             {idx + 1}
                           </span>
                           <span className="text-sm leading-snug">{it}</span>
